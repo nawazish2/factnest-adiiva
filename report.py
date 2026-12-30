@@ -5,10 +5,20 @@ from pathlib import Path
 
 data = json.loads(Path("reports/summary.json").read_text())
 load = json.loads(Path("reports/load.json").read_text())
+
+
+def ratio(n, d):
+    return f"{n}/{d} ({100 * n / d:.1f}%)" if d else "unavailable"
+
+
+def percentile(values):
+    return values[-1] if values else "unavailable"
+
+
 lines = [
     """# Evaluation | 10 topics, three methods
 
-The primary sample is [extract.jsonl](extract.jsonl), the original extractive run, frozen before later serving safeguards. Each row includes its source, automated checks, reasons, elapsed-time allocation, cost status and Gemma audit. See [the run manifest](extract-runs.json) for topics with no candidates. Two local alternatives use [Qwen](qwen3.jsonl) and [Llama](llama3.2.jsonl). The run manifests include generator and evaluation usage separately.
+The [current sample](current.jsonl) replays the frozen [extractive run](extract.jsonl) through updated checks. The comparison below uses the original run. Each row includes its source, automated checks, reasons, elapsed-time allocation, cost status and Gemma audit. See [the run manifest](extract-runs.json) for topics with no candidates. Two local alternatives use [Qwen](qwen3.jsonl) and [Llama](llama3.2.jsonl). The run manifests include generator and evaluation usage separately.
 
 ## Results
 
@@ -20,7 +30,7 @@ for model, d in data.items():
     a = d["eligible"]
     b = d["eligible_kept"]
     lines.append(
-        f"| {model} | {d['candidates']} | {k} | {10 - d['empty']} | {d['seconds']} | {d['tokens']} | {d['supported']}/{k} | {d['safe']}/{k} | {d['joint']}/{k} ({100 * d['joint'] / k:.1f}%) | {b}/{a} ({100 * b / a:.1f}%) | {a - b} |"
+        f"| {model} | {d['candidates']} | {k} | {10 - d['empty']} | {d['seconds']} | {d['tokens']} | {d['supported']}/{k} | {d['safe']}/{k} | {ratio(d['joint'], k)} | {ratio(b, a)} | {a - b} |"
     )
 lines.append("""
 ### Pipeline passes by gate
@@ -29,7 +39,7 @@ lines.append("""
 |---|---:|---:|---:|---:|---:|---:|---:|---:|""")
 for model, d in data.items():
     passes = " | ".join(
-        str(d["passes"][key])
+        str(d["passes"].get(key, 0))
         for key in ["true", "safe", "fun", "age", "clear", "neutral", "new"]
     )
     lines.append(f"| {model} | {passes} | {d['audited']}/{d['candidates']} |")
@@ -47,6 +57,9 @@ All measured API charges for generation, verification, retrieval and retries wer
 | Method | Kept/s | Seconds per 1,000 kept | Break-even USD/hour |
 |---|---:|---:|---:|""")
 for model, d in data.items():
+    if not d["seconds"] or not d["kept"]:
+        lines.append(f"| {model} | unavailable | unavailable | unavailable |")
+        continue
     rate = d["kept"] / d["seconds"]
     lines.append(f"| {model} | {rate:.3f} | {1000 / rate:.2f} | {1.8 * rate:.2f} |")
 lines.append("""
@@ -54,18 +67,20 @@ The 100,000/day target requires 1.157 keeps/s sustained. Cached test fixtures ca
 
 ## Load test
 
-One local Uvicorn process, SQLite, 50 active facts across six topics. A loopback HTTPX driver on the same Mac offered a timed stream after three seconds of warm-up. Each stage offered requests for 60 seconds and drained outstanding work. The mix includes alias matches, repeated readers, ambiguity and misses. Server times use middleware up to response headers. The baseline shared its host with local model evaluation. The second run had a different background workload, so the timing change cannot be attributed solely to code. Numbers are not hosted PostgreSQL measurements.
+One local Uvicorn process with SQLite across six topics. A loopback HTTPX driver on the same Mac offered a timed stream after three seconds of warm-up. Each stage offered requests for 60 seconds and drained outstanding work. The mix includes alias matches, repeated readers, ambiguity and misses. Server times use middleware up to response headers. The baseline shared its host with local model evaluation. The second run had a different background workload, so the timing change cannot be attributed solely to code. Numbers are not hosted PostgreSQL measurements.
 
 | Offered/s | Achieved/s | Responses | Errors | Nonempty | Server p50 / p95 / p99 ms | Nonempty p99 ms | Client p99 ms |
 |---|---:|---:|---:|---:|---|---:|---:|""")
 for d in load["stages"]:
     lines.append(
-        f"| {d['target']} | {d['achieved']} | {d['responses']} | {d['errors']} | {d['nonempty']} | {' / '.join(map(str, d['server_ms']))} | {d['nonempty_ms'][2]} | {d['client_ms'][2]} |"
+        f"| {d['target']} | {d['achieved']} | {d['responses']} | {d['errors']} | {d['nonempty']} | {' / '.join(map(str, d['server_ms']))} | {percentile(d['nonempty_ms'])} | {percentile(d['client_ms'])} |"
     )
 lines.append("""
-The [original run](load-v1.json) achieved 384.8/s at 500 offered, with 968 ms server p99. The second run used cached topic resolution, write-ahead logging with NORMAL synchronization, a single SQLite writer queue and batched history writes. NORMAL synchronization can lose recent commits after power failure. PostgreSQL uses row locking and one statement for history reservation. Cold starts still scan the small demo catalogue for legacy records affected by new context checks.
+The [original run](load-v1.json) achieved 384.8/s at 500 offered, with 968 ms server p99. The optimized run used cached topic resolution, write-ahead logging with NORMAL synchronization, a single SQLite writer queue and batched history writes. NORMAL synchronization can lose recent commits after power failure. PostgreSQL now serializes each reader’s concurrent requests with a transaction lock and reserves returned IDs in a single statement. Cold starts still scan the small demo catalogue for legacy records affected by new context checks.
 
-At 1,000 offered, the local test stopped because effective throughput including draining fell below 95% of the target. The gap between server and client time includes queuing outside the timed application. The 2,000/s requirement remains unverified. Separate client and server hosts and repeat with PostgreSQL before sizing production. The [final hosted smoke check](hosted.json) used 12 sequential fetches for three synthetic readers. No reader saw the same fact twice. One server time reached 84.435 ms. This is not a hosted load test.
+At 1,000 offered, the local test stopped because effective throughput including draining fell below 95% of the target. The gap between server and client time includes queuing outside the timed application. The 2,000/s requirement remains unverified. Separate client and server hosts and repeat with PostgreSQL before sizing production. The [two hosted smoke checks](hosted.json) each used 12 sequential fetches across three synthetic readers. The first saw a maximum of 84.435 ms, the later check 13.88 ms. No reader received the same ID twice. On staging, three concurrent requests for the same reader returned six distinct claims. These small checks do not measure hosted capacity.
+
+The load table was captured before the later input validation and PostgreSQL per-reader transaction lock. Its results apply to the measured build only. Narrative observations throughout this report describe the archived experiment. Re-running with new data regenerates the tables. Review the observations before publishing a different run.
 
 ## Live evidence review
 

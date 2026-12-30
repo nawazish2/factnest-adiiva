@@ -16,5 +16,30 @@
     9.699,
     10.678,
     9.796
-  ]
+  ],
+  "later_check": {
+    "server_ms": [
+      13.88,
+      9.373,
+      9.54,
+      8.955,
+      9.509,
+      10.962,
+      9.524,
+      8.829,
+      9.788,
+      10.605,
+      10.298,
+      10.279
+    ],
+    "repeats": 0,
+    "reader_count": 3,
+    "ai_review": "supported",
+    "staging_concurrent_page_lengths": [
+      2,
+      2,
+      2
+    ],
+    "staging_unique_claims": 6
+  }
 }

@@ -4,11 +4,13 @@ import time
 from functools import lru_cache
 from pathlib import Path
 from threading import Lock
+from typing import Annotated
 
 import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+from sqlalchemy.exc import SQLAlchemyError
 
 from catalogue import Catalogue
 from corroborate import corroborate
@@ -24,6 +26,15 @@ lock = Lock()
 
 
 class Run(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    @field_validator("topic")
+    @classmethod
+    def valid_topic(cls, value):
+        if not any(ch.isalnum() for ch in value):
+            raise ValueError("Enter a topic containing letters or numbers")
+        return value
+
     topic: str = Field(min_length=1, max_length=64, pattern=r"^[\w ()'-]+$")
 
 
@@ -32,7 +43,9 @@ class Fetch(Run):
     age: int = Field(ge=6, le=12, default=12)
     strict: bool = False
     limit: int = Field(ge=1, le=10, default=3)
-    exclude: list[str] = Field(default_factory=list, max_length=200)
+    exclude: list[Annotated[str, Field(pattern="^[a-f0-9]{64}$")]] = Field(
+        default_factory=list, max_length=200
+    )
 
 
 class TimingHeaders:
@@ -89,6 +102,14 @@ def audit(fid: str):
     return record
 
 
+@app.get("/runs/{run_id}")
+def get_run(run_id: str):
+    record = db.run_record(run_id)
+    if record is None:
+        raise HTTPException(404, "Unknown run")
+    return record
+
+
 @app.post("/runs")
 def run(req: Run):
     t = resolve(req.topic)
@@ -108,16 +129,30 @@ def run(req: Run):
             raise HTTPException(
                 503, "Evidence or model unavailable. Try a saved topic such as Octopus."
             ) from exc
+        if result.get("usage", {}).get("error"):
+            raise HTTPException(
+                502, "Invalid model response. No candidates were published."
+            )
         return db.publish(result)
 
 
 @app.post("/fetch")
 def fetch(req: Fetch):
-    t = db.resolve_topic(req.topic)
+    try:
+        t = db.resolve_topic(req.topic)
+        rows = (
+            []
+            if t == "Mercury"
+            else db.fetch(t, req.reader, req.age, req.strict, req.limit, req.exclude)
+        )
+    except SQLAlchemyError as exc:
+        raise HTTPException(
+            503, "Catalogue temporarily unavailable. Retry shortly."
+        ) from exc
     return dict(
         topic=t,
         choices=senses if t == "Mercury" else [],
-        facts=db.fetch(t, req.reader, req.age, req.strict, req.limit, req.exclude),
+        facts=rows,
     )
 
 

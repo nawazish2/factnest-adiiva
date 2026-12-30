@@ -56,8 +56,23 @@ def ask(model, prompt, properties, limit=650):
         ]
     }
     try:
-        return json.loads(result["response"])["rows"], stats
-    except (ValueError, KeyError):
+        rows = json.loads(result["response"])["rows"]
+        kinds = {"integer": int, "string": str, "boolean": bool}
+        if (
+            not isinstance(rows, list)
+            or len(rows) > 14
+            or any(
+                not isinstance(row, dict)
+                or any(
+                    type(row.get(key)) is not kinds[spec["type"]]
+                    for key, spec in properties.items()
+                )
+                for row in rows
+            )
+        ):
+            raise ValueError("schema mismatch")
+        return rows, stats
+    except (TypeError, ValueError, KeyError):
         return [], dict(stats, error="invalid model output")
 
 

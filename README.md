@@ -4,13 +4,17 @@
 
 [Open the reviewer demo](https://factnest-adiiva.vercel.app) · [API documentation](https://factnest-adiiva.vercel.app/docs) · [Benchmark data](reports/summary.json) · [Load test](reports/load.json)
 
-Choose **Generate → Saturn**. Inspect an evidence card, then open Rejected to see why candidates failed. Previously approved facts are displayed separately on reruns. Choose **Fetch as reader**, fetch twice and change the reader ID. Try **Mercury** for disambiguation or **Zorvathia** for abstention. Use invented reader IDs only.
+Choose **Generate → Saturn**. Inspect an evidence card, then open Rejected to see why candidates failed. Available shows the ten highest-ranked active results, including saved claims. Rejected describes this specific run, including candidates already in the catalogue. Run JSON opens the complete snapshot at GET /runs/{id}. Choose **Fetch as reader**, fetch twice and click **New reader**. Try **Mercury** for disambiguation or **Zorvathia** for abstention. Use invented reader IDs only.
 
 **Live AI review** — Generate Volcano and select **Cross-check with AI** on a kept card. The server retrieves up to three related sentences in another Wikipedia edition, ignores exact copies and runs MobileBERT MNLI on demand. It displays the strongest passage, support score, quantity check and source link. An inconclusive result leaves the original catalogue decision unchanged. The two editions can share sources.
 
 The [54-claim cross-check](reports/corroboration.json) found 3 supported matches, 43 inconclusive results and 8 without a related passage. All 3 matches also passed the separate Gemma support check. The other 51 cannot be treated as false claims. Review is deliberately optional and stays off the fetch path.
 
 The public service selects exact source sentences with automated filters. It uses Vercel, FastAPI and Neon PostgreSQL. The local experiment also tests two Ollama generators with an ONNX verifier. The optional AI checker runs within the Vercel function. The demo does not call a developer laptop or a paid API. This is a research prototype for adult reviewers. Neither source matching nor an automated judge guarantees truth or child safety.
+
+## Checks and limitations
+
+Run the test suite from a fresh checkout. It uses disposable SQLite databases and saved fixtures. The [QA notes](reports/QA.md) describe the separate PostgreSQL and browser checks. Cloud hosting, Ollama model downloads and AI review require network access. The free deployment remains a reviewer prototype, with heuristic age, safety and interest checks. The original timing and label data are retained even when updated rules change the publication decision.
 
 ## Run locally
 

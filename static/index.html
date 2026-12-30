@@ -3,11 +3,16 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f7ef;color:#173e36;font:16px/1.5 system-ui}main,header,footer{width:min(1040px,92%);margin:auto}header,nav,.row,.brand,form,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:25px 0;border-bottom:1px solid #d6ddd3}.brand{font:bold 27px Georgia;letter-spacing:-1px}svg{width:44px}button,input,select{font:inherit;color:inherit;border:1px solid #c7d5cc;background:white;padding:11px 16px;border-radius:10px}button{cursor:pointer;font-weight:600}button:hover,button:focus-visible{background:#ddeddc}button:disabled{opacity:.6}nav button,.tools button{font-size:14px;background:none;border-color:transparent;padding:8px 12px}nav .on,.go,.go:hover{background:#154e40;color:#fff}h1,h2,p{margin:0}h1{font:normal clamp(38px,5vw,66px)/1.12 Georgia;letter-spacing:-2px;margin:12px 0 17px}h2{font:normal 28px Georgia}section{padding:46px 0 30px}.tag{font:bold 11px system-ui;letter-spacing:2px;color:#367360;text-transform:uppercase}form{margin:26px 0 13px;padding:8px;background:white;border:1px solid #c7d5cc;border-radius:16px;box-shadow:0 5px 12px #193d3108}#topic{flex:1;min-width:140px;border:0;font-size:18px}.go{padding:13px 26px}.tools{gap:6px}.tools button{border-color:#d0dcd1;border-radius:50px;font-size:13px;padding:5px 12px}small,footer,.sub{font-size:14px;color:#50685f}#status{margin:15px 0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,405px),1fr));gap:15px;align-items:start}article,.note{background:white;padding:24px;border:1px solid #d7dfd6;border-radius:18px;overflow-wrap:anywhere}article p{font:23px/1.38 Georgia;margin:15px 0}.row{justify-content:space-between}.badge{background:#dfefdb;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:bold}.bad{background:#fbe4d6;color:#943d18}summary,a{color:#14584b;cursor:pointer;font-weight:600}details{font-size:14px;margin:10px 0}blockquote{margin:15px 0;background:#f5f7f2;border-left:3px solid #b2c56a;padding:12px}.checks{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}footer{border-top:1px solid #d6ddd3;margin:40px auto;padding:20px 0}#settings{padding:6px 0}label{font-size:14px}#reader{width:145px}[hidden]{display:none!important}#intro{max-width:720px}button:focus-visible{outline:3px solid #dfb251}a{overflow-wrap:anywhere}@media(max-width:640px){header{gap:18px}nav{gap:1px}nav button{padding:8px}section{padding-top:30px}.go{padding:12px}#topic{width:130px}article{padding:17px}}
 .review{margin:12px 0;font-size:14px}.review button{padding:7px 13px;font-size:14px;color:#14483b;background:#e9f1de;border-color:#c6d9be}.review blockquote{margin:8px 0}.review .sub{margin-top:6px}
+#tabs button[aria-pressed=true]{background:#154e40;color:white}
+#tabs a{font-size:14px;padding:6px}#settings{margin-top:14px;padding:16px;background:#e9efe2;border-radius:14px}
+#settings button{font-size:14px;padding:9px 12px}.sub{overflow-wrap:anywhere}#tabs{margin-bottom:10px}
+#cards{margin-top:8px}#cards:empty{display:none}.checks .badge{text-transform:capitalize}
+@media(max-width:470px){#settings{gap:10px;padding:12px}#reader{width:145px}#settings select{padding:8px}form .go{width:100%}#topic{width:100%}}
 </style>
 <header><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#154e40"/><ellipse cx="20" cy="21" rx="7" ry="10" fill="#e5efad" transform="rotate(-20 20 21)"/><ellipse cx="31" cy="23" rx="5" ry="8" fill="#f6b36e"/><path d="M8 24Q24 36 40 24M11 30Q24 42 37 30" fill="none" stroke="white" stroke-width="2.5"/></svg>FactNest</div><nav><button class="on">Generate</button><button>Catalogue</button><button>Benchmarks</button></nav></header>
 <main><section><div class="tag" id="eyebrow">01 / Source explorer</div><h1 id="title">Where did that fact come from?</h1><p class="sub" id="intro"></p>
 <div id="controls"><form><input id="topic" aria-label="Topic" value="Octopus" maxlength="64" required><button class="go">Generate facts →</button></form>
-<div class="tools" id="samples"></div><div class="row" id="settings" hidden><label>Reader <input id="reader" value="Reader A" maxlength="60"></label><label>Age <select id="age"><option>6</option><option>8</option><option>9</option><option selected>12</option></select></label><label>Safety <select id="safety"><option>Standard</option><option>Strict</option></select></label></div></div></section>
+<div class="tools" id="samples"></div><div class="row" id="settings" hidden><label>Reader <input id="reader" value="Reader A" maxlength="60"></label><label>Age <select id="age"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option></select></label><label>Safety <select id="safety"><option>Standard</option><option>Strict</option></select></label><button id="newreader">New reader</button></div></div></section>
 <div class="row"><div role="status" id="status"></div><div id="tabs" class="tools"></div></div><div id="cards"></div>
 </main><footer>FactNest · Research prototype for reviewers. Automated checks can miss errors. <span id="store"></span><br>Excerpts from <a href="https://simple.wikipedia.org/">Simple English</a> and <a href="https://en.wikipedia.org/">English Wikipedia</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Formatting and citations removed. <a href="/docs">API docs</a></footer>
 <script>
@@ -36,33 +41,86 @@ function reviewControl(parent,c){
 function render(rows){cards.replaceChildren();for(let c of rows){
  let a=el(cards,'article',''),row=el(a,'div','','row');
  el(row,'span',c.status==='kept'?'✓ Kept':'Rejected','badge '+(c.status==='kept'?'':'bad'));
- el(row,'small',c.topic+' · Ages '+c.min_age+'–12');
+ el(row,'small',c.status==='kept'?c.topic+' · Ages '+c.min_age+'–12':c.topic);
  el(a,'p',c.fact);if(c.reasons.length)el(a,'small',c.reasons.join(' · '));
  if(c.id && c.status==='kept')reviewControl(a,c);let d=el(a,'details','');el(d,'summary','Evidence & checks');let checks=el(d,'div','','checks');
  for(let [k,v] of Object.entries(c.checks))el(checks,'span',(v?'✓ ':'× ')+k,'badge '+(v?'':'bad'));
  if(c.evidence){el(d,'blockquote',c.evidence.text);let link=el(d,'a','Read source ↗');link.href=c.evidence.url;link.target='_blank';link.rel='noopener';el(d,'div','Retrieved '+c.evidence.at.slice(0,10)+' · '+c.model,'sub')}
+ if(c.run_id){let log=el(d,'a','Original run ↗');log.href='/runs/'+c.run_id;log.target='_blank';log.rel='noopener';}
  el(d,'div',c.model==='Extractive v1'?'Verbatim match · No paid inference':'Entailment score '+c.entailment,'sub');
 }}
-async function request(path,data){let res=await fetch(path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});let v=await res.json();if(!res.ok)throw Error(typeof v.detail==='string'?v.detail:'Please check your topic and reader.');return v}
-async function submit(e){e?.preventDefault();let id=++version;tabs.replaceChildren();cards.replaceChildren();statusBox.textContent=mode?'Checking reader history…':'Checking source passages…';let reader=$('#reader').value.trim();let key='seen:'+reader;let seen=JSON.parse(localStorage.getItem(key)||'[]');
- try{let data={topic:topic.value.trim()};if(mode)Object.assign(data,{reader,age:+$('#age').value,strict:$('#safety').selectedIndex===1,exclude:seen});
- let r=await request(mode?'/fetch':'/runs',data);if(id!==version)return;
- if(r.choices?.length){statusBox.textContent='Which Mercury did you mean?';for(let t of r.choices)button(tabs,t,()=>{topic.value=t;submit()});return}
- if(mode){render(r.facts);localStorage.setItem(key,JSON.stringify([...seen,...r.facts.map(c=>c.id)].slice(-200)));statusBox.textContent=r.facts.length?r.topic+' · '+r.facts.length+' unseen for '+reader:'No unseen matches. Generate this topic first, or try another reader.';return}
- let kept=r.candidates.filter(c=>c.status==='kept'),rejected=r.candidates.filter(c=>c.status!=='kept');
- statusBox.textContent=(!kept.length && r.saved?.length?'Showing saved facts · ':'')+r.topic+' · '+r.candidates.length+' candidates · '+Math.round(r.seconds*1000)+' ms generation';
- button(tabs,'Kept '+kept.length,()=>render(kept));button(tabs,'Rejected '+rejected.length,()=>render(rejected));
- if(r.saved?.length)button(tabs,'Saved '+r.saved.length,()=>render(r.saved));
- button(tabs,'Fetch as reader →',()=>{select(1);submit()});render(kept.length?kept:r.saved||[]);
- if(!kept.length && !r.saved?.length)el(cards,'div',r.candidates.length?'No new facts passed. Previously saved facts are available in Catalogue.':'No usable evidence. No facts were added.','note');
- }catch(err){statusBox.textContent=err.message}}
+async function request(path,data){
+ const res=await fetch(path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
+ const result=await res.json().catch(()=>null);
+ if(!res.ok||!result)throw Error(typeof result?.detail==='string'?result.detail:res.status===422?'Enter a valid topic and reader ID.':'The service is unavailable. Please retry.');
+ return result;
+}
+function freshReader(){return 'Reader '+(crypto.randomUUID?.().slice(0,8)||Math.random().toString(36).slice(2,10))}
+function remember(value){try{localStorage.setItem('demo-reader',value)}catch{}}
+function reset(){
+ version++;statusBox.textContent='';tabs.replaceChildren();cards.replaceChildren();
+}
+function busy(flag){
+ document.querySelectorAll('#controls button,#controls input,#controls select,nav button').forEach(b=>b.disabled=flag);
+ $('#controls').setAttribute('aria-busy',String(flag));
+}
+function setResults(data){
+ const accepted=data.available || [];
+ const rejected=data.candidates.filter(c=>c.status==='rejected');
+ const added=data.candidates.length-rejected.length;
+ const summary=data.topic+' · '+data.candidates.length+' candidates · '+added+' added · '+Math.round(data.seconds*1000)+' ms generation';
+ statusBox.textContent=summary;
+ function show(list,active){
+   tabs.querySelectorAll('button').forEach(b=>{if(b===available||b===dropped)b.setAttribute('aria-pressed',String(b===active))});
+   render(list);
+   if(!list.length)el(cards,'div',active===dropped?'No rejected candidates.':data.candidates.length?'No candidates passed all checks. See the rejection reasons.':'No usable evidence. No facts were added.','note');
+ }
+ const available=button(tabs,'Available '+accepted.length,()=>show(accepted,available));
+ const dropped=button(tabs,'Rejected '+rejected.length,()=>show(rejected,dropped));
+ if(accepted.length)button(tabs,'Fetch as reader →',()=>{topic.value=data.topic;select(1);submit()});
+ if(data.id){let a=el(tabs,'a','Run JSON ↗');a.href='/runs/'+data.id;a.target='_blank';a.rel='noopener'}
+ show(accepted,available);
+}
+async function submit(e){
+ e?.preventDefault();
+ if($('.go').disabled||mode===2)return;
+ const reader=$('#reader').value.trim();
+ if(!topic.value.trim()||(mode&&!reader)){reset();statusBox.textContent='Please enter a topic and a reader ID.';return}
+ reset();const id=version;busy(true);
+ statusBox.textContent=mode?'Checking reader history…':'Checking source passages…';
+ try{
+   const data={topic:topic.value.trim()};
+   if(mode)Object.assign(data,{reader,age:+$('#age').value,strict:$('#safety').selectedIndex===1});
+   const r=await request(mode?'/fetch':'/runs',data);
+   if(id!==version)return;
+   if(r.choices?.length){
+     statusBox.textContent='Which Mercury did you mean?';
+     for(const t of r.choices)button(tabs,t,()=>{topic.value=t;submit()});
+     return;
+   }
+   if(!mode){setResults(r);return}
+   render(r.facts);
+   statusBox.textContent=r.topic+' · '+r.facts.length+' unseen for '+reader;
+   if(!r.facts.length){
+     el(cards,'div','No unseen facts match these filters. Choose a different reader or generate this topic.','note');
+     button(tabs,'Generate this topic',()=>{select(0);submit()});
+   }
+ }catch(err){if(id===version)statusBox.textContent=err.message}
+ finally{busy(false)}
+}
 async function select(i){mode=i;let id=++version;document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j));$('#controls').hidden=i===2;$('#settings').hidden=i!==1;
  $('#eyebrow').textContent=['01 / Source explorer','02 / Reader history','03 / Method comparison'][i];$('#title').textContent=['Where did that fact come from?','What’s new for this reader?','How did the models compare?'][i];
  $('#intro').textContent=['Select up to ten sentences from Wikipedia. Use MobileBERT to cross-check a saved fact against another edition. Inspect the evidence and rejected candidates.','Fetch up to three unseen facts from generated topics. Change readers to compare results.','Ten topics, two local language models and the live extractive method. Gemma assessed passage support and safety. This measures agreement with a source, not independent truth.'][i];
  $('.go').textContent=i?'Fetch facts →':'Generate facts →';statusBox.textContent='';cards.replaceChildren();tabs.replaceChildren();
- if(i===2){let report=await request('/report');if(id!==version)return;for(let [model,m] of Object.entries(report)){let a=el(cards,'article','');el(a,'h2',model==='extract'?'Extractive · live method':model);el(a,'p',m.kept+' kept from '+m.candidates+' candidates');el(a,'div',m.seconds+' s total · '+m.empty+' empty topics');if(m.kept_audited)el(a,'div',m.joint+' of '+m.kept_audited+' audited kept facts supported and safe by Gemma');if(m.eligible)el(a,'div',m.eligible_kept+' of '+m.eligible+' eligible candidates retained');el(a,'div',m.tokens+' model tokens · $0 API fees');el(a,'small','Local electricity and hardware costs excluded. Kept counts measure yield, not accuracy.')}if(!cards.children.length)statusBox.textContent='Benchmark report pending.'}
+ if(i===2){let report;try{report=await request('/report')}catch(err){if(id===version)statusBox.textContent=err.message;return}if(id!==version)return;for(let [model,m] of Object.entries(report)){let a=el(cards,'article','');el(a,'h2',model==='extract'?'Extractive · live method':model);el(a,'p',m.kept+' kept from '+m.candidates+' candidates');el(a,'div',m.seconds+' s total · '+m.empty+' empty topics');if(m.kept_audited)el(a,'div',m.joint+' of '+m.kept_audited+' audited kept facts supported and safe by Gemma');if(m.eligible)el(a,'div',m.eligible_kept+' of '+m.eligible+' eligible candidates retained');el(a,'div',m.tokens+' generator tokens · $0 API fees');let d=el(a,'details','');el(d,'summary','Pass counts by check');for(const [check,n] of Object.entries(m.passes))el(d,'div',check+' · '+n+' / '+m.candidates);el(a,'small','Local electricity and hardware costs excluded. Kept counts measure yield, not accuracy.')}if(!cards.children.length)statusBox.textContent='Benchmark report pending.'}
 }
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>select(i));$('form').onsubmit=submit;
-for(let t of ['Octopus','Mercury','Cow','Volcano','Saturn','Godzilla'])button($('#samples'),t,()=>{topic.value=t;submit()});select(0);if(!localStorage.getItem('demo-reader'))localStorage.setItem('demo-reader','Reader '+crypto.randomUUID().slice(0,6));$('#reader').value=localStorage.getItem('demo-reader');
-request('/health').then(r=>$('#store').textContent=r.storage==='SQLite'?'Demo storage is instance-local and may reset. Reader history is also saved in this browser.':'Persistent PostgreSQL catalogue.');
+for(let t of ['Octopus','Mercury','Cow','Volcano','Saturn','Godzilla'])button($('#samples'),t,()=>{topic.value=t;submit()});select(0);
+let initial;
+try{initial=localStorage.getItem('demo-reader')}catch{}
+$('#reader').value=initial||freshReader();
+remember($('#reader').value);
+$('#newreader').onclick=()=>{reset();$('#reader').value=freshReader();remember($('#reader').value);statusBox.textContent='New reader ready. Fetch to see their first facts.'};
+for(let field of [topic,$('#reader'),$('#age'),$('#safety')])field.addEventListener('input',reset);
+request('/health').then(r=>$('#store').textContent=r.storage==='SQLite'?'Local SQLite catalogue.':'Persistent PostgreSQL catalogue.').catch(()=>$('#store').textContent='Service status unavailable.');
 </script></html>

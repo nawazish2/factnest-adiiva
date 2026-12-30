@@ -11,7 +11,7 @@ from functools import lru_cache
 from sqlalchemy import create_engine, text
 
 from sources import HOME, norm, now, resolve
-from verify import context_issue, decide
+from verify import checks, context_issue, decide
 
 
 def fingerprint(s):
@@ -60,7 +60,14 @@ class Catalogue:
             for fid, raw in con.execute(
                 text("SELECT id,data FROM facts WHERE removed IS NULL")
             ):
-                if issue := context_issue(json.loads(raw)):
+                old = json.loads(raw)
+                issue = context_issue(old)
+                if old.get("model") == "Extractive v1":
+                    verdict = checks(old)["checks"]
+                    failed = [key for key, value in verdict.items() if not value]
+                    if failed:
+                        issue = issue or "Revalidation failed: " + ", ".join(failed)
+                if issue:
                     self._held[fid] = issue
 
     @contextmanager
@@ -82,14 +89,22 @@ class Catalogue:
                 json.loads(d)
                 for d in con.execute(
                     text(
-                        "SELECT data FROM facts WHERE topic=:t AND removed IS NULL ORDER BY score DESC,id LIMIT 10"
+                        "SELECT data FROM facts WHERE topic=:t AND removed IS NULL ORDER BY score DESC,id LIMIT :n"
                     ),
-                    {"t": r["topic"]},
+                    {"t": r["topic"], "n": 10 + len(self._held)},
                 ).scalars()
             ]
-            saved = [c for c in saved if c["id"] not in self._held]
+            saved = [c for c in saved if c["id"] not in self._held][:10]
             rows = decide(r["candidates"], prior)
             r.update(id=uuid.uuid4().hex, at=now(), candidates=rows)
+            runtime = float(r.get("seconds", 0))
+            for c in rows:
+                c.update(
+                    run_id=r["id"],
+                    provider_usd=0,
+                    all_in_usd=None,
+                    attributed_generation_seconds=round(runtime / len(rows), 6),
+                )
             for c in rows:
                 if c["status"] != "kept":
                     continue
@@ -106,6 +121,8 @@ class Catalogue:
             )
         self._expires = 0
         r["saved"] = saved
+        available = saved + [c for c in rows if c["status"] == "kept"]
+        r["available"] = sorted(available, key=lambda c: (-c["score"], c["id"]))[:10]
         return r
 
     def fetch(self, topic, reader, age=12, strict=False, limit=3, exclude=()):
@@ -136,6 +153,11 @@ class Catalogue:
             ORDER BY chosen.score DESC, chosen.id"""
             )
             with self.transaction() as con:
+                # A single reader's concurrent requests must see earlier reservations.
+                con.execute(
+                    text("SELECT pg_advisory_xact_lock(:reader_key)"),
+                    {"reader_key": int(args["r"][:15], 16)},
+                )
                 rows = con.execute(text(stmt), args).scalars().all()
             return [json.loads(row) for row in rows]
         # SQLite permits a single writer. Queue before acquiring connections.
@@ -156,7 +178,16 @@ class Catalogue:
             self._expires = time.monotonic() + 30
         return resolve_cached(topic, self._names)
 
+    def run_record(self, run_id):
+        with self.db.connect() as con:
+            raw = con.execute(
+                text("SELECT data FROM runs WHERE id=:id"), {"id": run_id}
+            ).scalar_one_or_none()
+        return json.loads(raw) if raw else None
+
     def withdraw(self, fid, reason):
+        if not reason.strip():
+            raise ValueError("A withdrawal reason is required")
         with self.transaction() as con:
             return con.execute(
                 text(

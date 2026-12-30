@@ -63,6 +63,8 @@ def numbers(s):
 def similar(a, b):
     if norm(a) == norm(b):
         return True
+    if numbers(a) != numbers(b):
+        return False
     x, y = map(
         lambda s: (
             set(norm(s).split())
@@ -109,7 +111,8 @@ def checks(c):
     t = c["topic"]
     text = (c["evidence"] or {}).get("text", "")
     words = norm(f).split()
-    name = re.escape(norm(t).split()[0])
+    # Require an entire named entity, not just "the", "blue" or a first name.
+    name = re.escape(norm(t.split(" (")[0]))
     if t == "Cattle":
         name = "(?:cows?|cattle|bulls?|calves)"
     if t == "Bangalore":
@@ -163,6 +166,7 @@ def checks(c):
             )
         )
     )
+    c.pop("context_issue", None)
     issue = context_issue(c)
     if issue:
         c["context_issue"] = issue
@@ -207,21 +211,31 @@ reasons = {
 
 
 def decide(rows, prior=()):
-    seen = list(prior)
+    # Rank the input set independently, then apply catalogue novelty. A rerun
+    # cannot bring candidates below the original top ten into the output.
+    seen = []
     count = 0
     for c in sorted(rows, key=lambda c: -c["score"]):
-        c["checks"]["new"] = not any(similar(c["fact"], s) for s in seen)
+        eligible = all(v for k, v in c["checks"].items() if k != "new")
+        within_batch = any(similar(c["fact"], s) for s in seen)
+        outside = False
+        if eligible and not within_batch:
+            outside = count >= 10
+            if not outside:
+                seen.append(c["fact"])
+                count += 1
+        c["checks"]["new"] = not within_batch and not any(
+            similar(c["fact"], s) for s in prior
+        )
         failed = [
             c.get("context_issue", reasons[k]) if k == "clear" else reasons[k]
             for k, v in c["checks"].items()
             if not v
         ]
-        if not failed and count >= 10:
+        if not failed and outside:
             failed.append("Outside top ten")
         c.update(status="rejected" if failed else "kept", reasons=failed)
-        if not failed:
-            count += 1
-            seen.append(c["fact"])
+
     return sorted(rows, key=lambda c: (c["status"] != "kept", -c["score"]))
 
 

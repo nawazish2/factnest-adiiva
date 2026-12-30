@@ -41,6 +41,30 @@ topics = [
 senses = ["Mercury (planet)", "Mercury (element)", "Mercury (mythology)"]
 aliases = {
     "cow": "Cattle",
+    "coww": "Cattle",
+    "the sun": "Sun",
+    "the earth": "Earth",
+    "octupus": "Octopus",
+    "blue whale": "Blue whale",
+    "black hole": "Black hole",
+    "black holes": "Black hole",
+    "solar system": "Solar System",
+    "the solar system": "Solar System",
+    "the milky way": "Milky Way",
+    "united states": "United States",
+    "new york": "New York",
+    "new york city": "New York City",
+    "usa": "United States",
+    "mice": "Mouse",
+    "wolves": "Wolf",
+    "elephants": "Elephant",
+    "giraffes": "Giraffe",
+    "dogs": "Dog",
+    "cats": "Cat",
+    "koalas": "Koala",
+    "octopusses": "Octopus",
+    "mercury planet": senses[0],
+    "mercury element": senses[1],
     "cows": "Cattle",
     "the moon": "Moon",
     "octopuses": "Octopus",
@@ -54,22 +78,41 @@ aliases = {
 }
 
 
+COMMON_NOUNS = set(
+    "tiger lion elephant shark animal planet bird dolphin penguin giraffe whale turtle bear rabbit mountain koala star snake dragon butterfly panda cat dog fish ocean flower tree".split()
+) | {
+    "blue whale",
+    "black hole",
+    "polar bear",
+    "red panda",
+    "great white shark",
+    "sea turtle",
+    "giant panda",
+}
+
+
 def resolve(s, extra=()):
     key = norm(s)
     names = {norm(t): t for t in [*topics, *senses, *extra]}
     names.update(aliases)
+    if key.startswith("the ") and key not in names:
+        key = key[4:]
     if key in names:
         return names[key]
     if key.endswith("s") and key[:-1] in names:
         return names[key[:-1]]
     close = (
-        difflib.get_close_matches(key, names, n=2, cutoff=0.88) if len(key) >= 5 else []
+        difflib.get_close_matches(key, names, n=5, cutoff=0.86) if len(key) >= 5 else []
     )
-    if len(close) == 1:
+    if close and len({names[item] for item in close}) == 1:
         return names[close[0]]
-    return " ".join(
-        w if w in ("of", "the", "and") else w.capitalize() for w in key.split()
-    )
+    # Wikipedia uses sentence case for common nouns. Keep named entities intact.
+    if key.endswith("s") and key[:-1] in COMMON_NOUNS:
+        key = key[:-1]
+    raw = " ".join(s.split())
+    if " " in raw and raw.istitle() and key not in COMMON_NOUNS and norm(raw) == key:
+        return raw
+    return key.capitalize()
 
 
 def clean_article(soup):

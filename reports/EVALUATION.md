@@ -1,6 +1,6 @@
 # Evaluation | 10 topics, three methods
 
-The primary sample is [extract.jsonl](extract.jsonl), the original extractive run, frozen before later serving safeguards. Each row includes its source, automated checks, reasons, elapsed-time allocation, cost status and Gemma audit. See [the run manifest](extract-runs.json) for topics with no candidates. Two local alternatives use [Qwen](qwen3.jsonl) and [Llama](llama3.2.jsonl). The run manifests include generator and evaluation usage separately.
+The [current sample](current.jsonl) replays the frozen [extractive run](extract.jsonl) through updated checks. The comparison below uses the original run. Each row includes its source, automated checks, reasons, elapsed-time allocation, cost status and Gemma audit. See [the run manifest](extract-runs.json) for topics with no candidates. Two local alternatives use [Qwen](qwen3.jsonl) and [Llama](llama3.2.jsonl). The run manifests include generator and evaluation usage separately.
 
 ## Results
 
@@ -38,7 +38,7 @@ The 100,000/day target requires 1.157 keeps/s sustained. Cached test fixtures ca
 
 ## Load test
 
-One local Uvicorn process, SQLite, 50 active facts across six topics. A loopback HTTPX driver on the same Mac offered a timed stream after three seconds of warm-up. Each stage offered requests for 60 seconds and drained outstanding work. The mix includes alias matches, repeated readers, ambiguity and misses. Server times use middleware up to response headers. The baseline shared its host with local model evaluation. The second run had a different background workload, so the timing change cannot be attributed solely to code. Numbers are not hosted PostgreSQL measurements.
+One local Uvicorn process with SQLite across six topics. A loopback HTTPX driver on the same Mac offered a timed stream after three seconds of warm-up. Each stage offered requests for 60 seconds and drained outstanding work. The mix includes alias matches, repeated readers, ambiguity and misses. Server times use middleware up to response headers. The baseline shared its host with local model evaluation. The second run had a different background workload, so the timing change cannot be attributed solely to code. Numbers are not hosted PostgreSQL measurements.
 
 | Offered/s | Achieved/s | Responses | Errors | Nonempty | Server p50 / p95 / p99 ms | Nonempty p99 ms | Client p99 ms |
 |---|---:|---:|---:|---:|---|---:|---:|
@@ -47,9 +47,11 @@ One local Uvicorn process, SQLite, 50 active facts across six topics. A loopback
 | 500 | 499.9 | 30000 | 0 | 21003 | 0.407 / 1.79 / 6.789 | 7.187 | 167.684 |
 | 1000 | 606.8 | 60000 | 0 | 42003 | 1.923 / 2.699 / 9.208 | 9.771 | 382.533 |
 
-The [original run](load-v1.json) achieved 384.8/s at 500 offered, with 968 ms server p99. The second run used cached topic resolution, write-ahead logging with NORMAL synchronization, a single SQLite writer queue and batched history writes. NORMAL synchronization can lose recent commits after power failure. PostgreSQL uses row locking and one statement for history reservation. Cold starts still scan the small demo catalogue for legacy records affected by new context checks.
+The [original run](load-v1.json) achieved 384.8/s at 500 offered, with 968 ms server p99. The optimized run used cached topic resolution, write-ahead logging with NORMAL synchronization, a single SQLite writer queue and batched history writes. NORMAL synchronization can lose recent commits after power failure. PostgreSQL now serializes each reader’s concurrent requests with a transaction lock and reserves returned IDs in a single statement. Cold starts still scan the small demo catalogue for legacy records affected by new context checks.
 
-At 1,000 offered, the local test stopped because effective throughput including draining fell below 95% of the target. The gap between server and client time includes queuing outside the timed application. The 2,000/s requirement remains unverified. Separate client and server hosts and repeat with PostgreSQL before sizing production. The [final hosted smoke check](hosted.json) used 12 sequential fetches for three synthetic readers. No reader saw the same fact twice. One server time reached 84.435 ms. This is not a hosted load test.
+At 1,000 offered, the local test stopped because effective throughput including draining fell below 95% of the target. The gap between server and client time includes queuing outside the timed application. The 2,000/s requirement remains unverified. Separate client and server hosts and repeat with PostgreSQL before sizing production. The [two hosted smoke checks](hosted.json) each used 12 sequential fetches across three synthetic readers. The first saw a maximum of 84.435 ms, the later check 13.88 ms. No reader received the same ID twice. On staging, three concurrent requests for the same reader returned six distinct claims. These small checks do not measure hosted capacity.
+
+The load table was captured before the later input validation and PostgreSQL per-reader transaction lock. Its results apply to the measured build only. Narrative observations throughout this report describe the archived experiment. Re-running with new data regenerates the tables. Review the observations before publishing a different run.
 
 ## Live evidence review
 
