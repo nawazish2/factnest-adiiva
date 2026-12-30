@@ -105,3 +105,94 @@ def test_no_padding_or_duplicate_write(client):
     assert [x["fact"] for x in second["saved"]] and all(
         not x["reasons"] for x in second["saved"]
     )
+
+
+def test_exclusions_and_durable_history(client):
+    client.post("/runs", json={"topic": "Saturn"})
+    request = {"reader": "reader1", "topic": "Saturn", "limit": 2}
+    first = client.post("/fetch", json=request).json()["facts"]
+    assert len(first) == 2
+    ids = [c["id"] for c in first]
+    new = Catalogue(str(main.db.db.url))
+    for reader, exclude in [("reader1", []), ("reader2", ids)]:
+        result = new.fetch("Saturn", reader, limit=2, exclude=exclude)
+        assert len(result) == 2 and not set(ids).intersection(c["id"] for c in result)
+
+
+def test_review_honors_withdrawal(client, monkeypatch):
+    client.post("/runs", json={"topic": "Moon"})
+    fact = client.post("/fetch", json={"topic": "Moon", "reader": "reviewer"}).json()[
+        "facts"
+    ][0]
+    monkeypatch.setattr(
+        main, "second_opinion", lambda *args: dict(status="inconclusive")
+    )
+    url = "/facts/" + fact["id"] + "/review"
+    assert client.post(url).json()["status"] == "inconclusive"
+    main.db.withdraw(fact["id"], "automated test")
+    assert client.post(url).status_code == 410
+    assert client.post("/facts/unknown/review").status_code == 404
+
+
+def test_quantity_guard_even_when_model_is_confident(monkeypatch):
+    import corroborate
+
+    monkeypatch.setattr(
+        corroborate,
+        "passages",
+        lambda c: ({"url": "example", "at": "test"}, [(0.8, "Sample has two items.")]),
+    )
+    monkeypatch.setattr(corroborate, "probability", lambda s, c: 0.99)
+    result = corroborate.corroborate(dict(fact="Sample has three items."))
+    assert result["status"] == "inconclusive" and not result["quantities_match"]
+
+
+def test_no_passage_is_not_confirmation(monkeypatch):
+    import corroborate
+
+    monkeypatch.setattr(corroborate, "passages", lambda c: (None, []))
+    assert corroborate.corroborate({})["status"] == "no match"
+
+
+def test_article_cleaning_preserves_units():
+    from bs4 import BeautifulSoup
+
+    from sources import clean_article
+
+    page = BeautifulSoup(
+        '<p>cm<sup>3</sup> H<sub>2</sub>O<sup class="reference">[2]</sup></p>',
+        "html.parser",
+    )
+    clean_article(page)
+    assert page.get_text() == "cm³ H₂O"
+
+
+def test_legacy_filter_preserves_audit(client):
+    import json
+
+    from sqlalchemy import text
+
+    client.post("/runs", json={"topic": "Saturn"})
+    db = main.db
+    with db.db.begin() as con:
+        fid, raw = con.execute(text("SELECT id,data FROM facts LIMIT 1")).first()
+        record = json.loads(raw)
+        record["fact"] = "Saturn has a density of 1 g/cm."
+        con.execute(
+            text("UPDATE facts SET data=:d WHERE id=:fid"),
+            dict(d=json.dumps(record), fid=fid),
+        )
+    reopened = Catalogue(str(db.db.url))
+    assert reopened.audit(fid)["held_reason"]
+    assert all(c["id"] != fid for c in reopened.fetch("Saturn", "reader", limit=10))
+
+
+def test_subject_context(client):
+    c = checks(
+        dict(
+            topic="Volcano",
+            fact="This volcano erupted three times.",
+            evidence={"text": "This volcano erupted three times."},
+        )
+    )
+    assert not c["checks"]["clear"]

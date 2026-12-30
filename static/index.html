@@ -2,6 +2,7 @@
 <title>FactNest · Evidence explorer</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f7ef;color:#173e36;font:16px/1.5 system-ui}main,header,footer{width:min(1040px,92%);margin:auto}header,nav,.row,.brand,form,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:25px 0;border-bottom:1px solid #d6ddd3}.brand{font:bold 27px Georgia;letter-spacing:-1px}svg{width:44px}button,input,select{font:inherit;color:inherit;border:1px solid #c7d5cc;background:white;padding:11px 16px;border-radius:10px}button{cursor:pointer;font-weight:600}button:hover,button:focus-visible{background:#ddeddc}button:disabled{opacity:.6}nav button,.tools button{font-size:14px;background:none;border-color:transparent;padding:8px 12px}nav .on,.go,.go:hover{background:#154e40;color:#fff}h1,h2,p{margin:0}h1{font:normal clamp(38px,5vw,66px)/1.12 Georgia;letter-spacing:-2px;margin:12px 0 17px}h2{font:normal 28px Georgia}section{padding:46px 0 30px}.tag{font:bold 11px system-ui;letter-spacing:2px;color:#367360;text-transform:uppercase}form{margin:26px 0 13px;padding:8px;background:white;border:1px solid #c7d5cc;border-radius:16px;box-shadow:0 5px 12px #193d3108}#topic{flex:1;min-width:140px;border:0;font-size:18px}.go{padding:13px 26px}.tools{gap:6px}.tools button{border-color:#d0dcd1;border-radius:50px;font-size:13px;padding:5px 12px}small,footer,.sub{font-size:14px;color:#50685f}#status{margin:15px 0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,405px),1fr));gap:15px;align-items:start}article,.note{background:white;padding:24px;border:1px solid #d7dfd6;border-radius:18px;overflow-wrap:anywhere}article p{font:23px/1.38 Georgia;margin:15px 0}.row{justify-content:space-between}.badge{background:#dfefdb;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:bold}.bad{background:#fbe4d6;color:#943d18}summary,a{color:#14584b;cursor:pointer;font-weight:600}details{font-size:14px;margin:10px 0}blockquote{margin:15px 0;background:#f5f7f2;border-left:3px solid #b2c56a;padding:12px}.checks{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}footer{border-top:1px solid #d6ddd3;margin:40px auto;padding:20px 0}#settings{padding:6px 0}label{font-size:14px}#reader{width:145px}[hidden]{display:none!important}#intro{max-width:720px}button:focus-visible{outline:3px solid #dfb251}a{overflow-wrap:anywhere}@media(max-width:640px){header{gap:18px}nav{gap:1px}nav button{padding:8px}section{padding-top:30px}.go{padding:12px}#topic{width:130px}article{padding:17px}}
+.review{margin:12px 0;font-size:14px}.review button{padding:7px 13px;font-size:14px;color:#14483b;background:#e9f1de;border-color:#c6d9be}.review blockquote{margin:8px 0}.review .sub{margin-top:6px}
 </style>
 <header><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#154e40"/><ellipse cx="20" cy="21" rx="7" ry="10" fill="#e5efad" transform="rotate(-20 20 21)"/><ellipse cx="31" cy="23" rx="5" ry="8" fill="#f6b36e"/><path d="M8 24Q24 36 40 24M11 30Q24 42 37 30" fill="none" stroke="white" stroke-width="2.5"/></svg>FactNest</div><nav><button class="on">Generate</button><button>Catalogue</button><button>Benchmarks</button></nav></header>
 <main><section><div class="tag" id="eyebrow">01 / Source explorer</div><h1 id="title">Where did that fact come from?</h1><p class="sub" id="intro"></p>
@@ -14,12 +15,30 @@ const $=s=>document.querySelector(s), cards=$('#cards'),statusBox=$('#status'),t
 let mode=0,version=0;
 function el(parent,tag,value,cls=''){let x=document.createElement(tag);x.textContent=value;x.className=cls;parent.append(x);return x}
 function button(parent,label,fn){let b=el(parent,'button',label);b.onclick=fn;return b}
+function reviewControl(parent,c){
+ const result=el(parent,'div','','review');
+ const check=button(result,'Cross-check with AI',async()=>{
+   check.disabled=true;check.textContent='Comparing passages…';
+   try{
+     const r=await request('/facts/'+c.id+'/review',{});
+     result.replaceChildren();
+     el(result,'strong',r.status==='supported'?'Second passage supports this claim':r.status==='no match'?'No related passage found':'Second check inconclusive');
+     if(r.excerpt){
+       el(result,'blockquote',r.excerpt);
+       let link=el(result,'a','Read the other edition ↗');link.href=r.url;link.target='_blank';link.rel='noopener';
+       el(result,'div',r.model+' · Support score '+r.score.toFixed(3)+' / 1 · '+r.tested+' passages tested','sub');
+       if(!r.quantities_match)el(result,'div','Some quantities are missing from this passage.','sub');
+     }
+     el(result,'div','The two Wikipedia editions may share sources. An inconclusive result does not mean the claim is false.','sub');
+   }catch(err){check.disabled=false;check.textContent='Retry AI check';el(result,'div',err.message,'sub')}
+ });
+}
 function render(rows){cards.replaceChildren();for(let c of rows){
  let a=el(cards,'article',''),row=el(a,'div','','row');
  el(row,'span',c.status==='kept'?'✓ Kept':'Rejected','badge '+(c.status==='kept'?'':'bad'));
  el(row,'small',c.topic+' · Ages '+c.min_age+'–12');
  el(a,'p',c.fact);if(c.reasons.length)el(a,'small',c.reasons.join(' · '));
- let d=el(a,'details','');el(d,'summary','Evidence & checks');let checks=el(d,'div','','checks');
+ if(c.id && c.status==='kept')reviewControl(a,c);let d=el(a,'details','');el(d,'summary','Evidence & checks');let checks=el(d,'div','','checks');
  for(let [k,v] of Object.entries(c.checks))el(checks,'span',(v?'✓ ':'× ')+k,'badge '+(v?'':'bad'));
  if(c.evidence){el(d,'blockquote',c.evidence.text);let link=el(d,'a','Read source ↗');link.href=c.evidence.url;link.target='_blank';link.rel='noopener';el(d,'div','Retrieved '+c.evidence.at.slice(0,10)+' · '+c.model,'sub')}
  el(d,'div',c.model==='Extractive v1'?'Verbatim match · No paid inference':'Entailment score '+c.entailment,'sub');
@@ -39,7 +58,7 @@ async function submit(e){e?.preventDefault();let id=++version;tabs.replaceChildr
  }catch(err){statusBox.textContent=err.message}}
 async function select(i){mode=i;let id=++version;document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j));$('#controls').hidden=i===2;$('#settings').hidden=i!==1;
  $('#eyebrow').textContent=['01 / Source explorer','02 / Reader history','03 / Method comparison'][i];$('#title').textContent=['Where did that fact come from?','What’s new for this reader?','How did the models compare?'][i];
- $('#intro').textContent=['Select up to ten sentences from Wikipedia. Inspect the evidence and see why other candidates were rejected.','Fetch up to three unseen facts from generated topics. Change readers to compare results.','Ten topics, two local language models and the live extractive method. Gemma assessed passage support and safety. This measures agreement with a source, not independent truth.'][i];
+ $('#intro').textContent=['Select up to ten sentences from Wikipedia. Use MobileBERT to cross-check a saved fact against another edition. Inspect the evidence and rejected candidates.','Fetch up to three unseen facts from generated topics. Change readers to compare results.','Ten topics, two local language models and the live extractive method. Gemma assessed passage support and safety. This measures agreement with a source, not independent truth.'][i];
  $('.go').textContent=i?'Fetch facts →':'Generate facts →';statusBox.textContent='';cards.replaceChildren();tabs.replaceChildren();
  if(i===2){let report=await request('/report');if(id!==version)return;for(let [model,m] of Object.entries(report)){let a=el(cards,'article','');el(a,'h2',model==='extract'?'Extractive · live method':model);el(a,'p',m.kept+' kept from '+m.candidates+' candidates');el(a,'div',m.seconds+' s total · '+m.empty+' empty topics');if(m.kept_audited)el(a,'div',m.joint+' of '+m.kept_audited+' audited kept facts supported and safe by Gemma');if(m.eligible)el(a,'div',m.eligible_kept+' of '+m.eligible+' eligible candidates retained');el(a,'div',m.tokens+' model tokens · $0 API fees');el(a,'small','Local electricity and hardware costs excluded. Kept counts measure yield, not accuracy.')}if(!cards.children.length)statusBox.textContent='Benchmark report pending.'}
 }

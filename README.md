@@ -1,12 +1,16 @@
 # FactNest
 
-[Four-page design note](FactNest-design.pdf) · [68-second API walkthrough](FactNest-demo.mp4) · [Measured evaluation](reports/EVALUATION.md) · [Primary JSONL](reports/extract.jsonl) · [Topic manifest](reports/extract-runs.json)
+[Four-page design note](FactNest-design.pdf) · [API walkthrough](FactNest-demo.mp4) · [Measured evaluation](reports/EVALUATION.md) · [Primary JSONL](reports/current.jsonl) · [Topic manifest](reports/extract-runs.json)
 
 [Open the reviewer demo](https://factnest-adiiva.vercel.app) · [API documentation](https://factnest-adiiva.vercel.app/docs) · [Benchmark data](reports/summary.json) · [Load test](reports/load.json)
 
 Choose **Generate → Saturn**. Inspect an evidence card, then open Rejected to see why candidates failed. Previously approved facts are displayed separately on reruns. Choose **Fetch as reader**, fetch twice and change the reader ID. Try **Mercury** for disambiguation or **Zorvathia** for abstention. Use invented reader IDs only.
 
-The public service selects exact source sentences with automated filters. It uses Vercel, FastAPI and Neon PostgreSQL. The local experiment also tests two Ollama generators with an ONNX verifier. The demo does not call a developer laptop or a paid API. This is a research prototype for adult reviewers. Neither source matching nor an automated judge guarantees truth or child safety.
+**Live AI review** — Generate Volcano and select **Cross-check with AI** on a kept card. The server retrieves up to three related sentences in another Wikipedia edition, ignores exact copies and runs MobileBERT MNLI on demand. It displays the strongest passage, support score, quantity check and source link. An inconclusive result leaves the original catalogue decision unchanged. The two editions can share sources.
+
+The [54-claim cross-check](reports/corroboration.json) found 3 supported matches, 43 inconclusive results and 8 without a related passage. All 3 matches also passed the separate Gemma support check. The other 51 cannot be treated as false claims. Review is deliberately optional and stays off the fetch path.
+
+The public service selects exact source sentences with automated filters. It uses Vercel, FastAPI and Neon PostgreSQL. The local experiment also tests two Ollama generators with an ONNX verifier. The optional AI checker runs within the Vercel function. The demo does not call a developer laptop or a paid API. This is a research prototype for adult reviewers. Neither source matching nor an automated judge guarantees truth or child safety.
 
 ## Run locally
 
@@ -20,7 +24,7 @@ python -m pytest -q
 python -m uvicorn main:app --port 8000
 ```
 
-Open http://127.0.0.1:8000. On a fresh clone the included snapshots support offline examples. Other topics require outbound HTTPS to Wikipedia. Requests for an unknown topic never trigger generation on the fetch path.
+Open http://127.0.0.1:8000. On a fresh clone the included snapshots support offline examples. Other topics require outbound HTTPS to Wikipedia. The first AI review downloads pinned tokenizer and ONNX assets from Hugging Face into FACT_HOME/nli and verifies SHA-256 digests. Run python prepare.py to prefetch them. Requests for an unknown topic never trigger generation on the fetch path.
 
 ```sh
 curl -X POST localhost:8000/runs -H 'Content-Type: application/json' -d '{"topic":"Cow"}'
@@ -43,11 +47,13 @@ python bench.py
 VERCEL=1 python baseline.py
 python evaluate.py
 python summarize.py
+python replay.py
+python evidence_test.py
 python load_test.py
 python report.py
 ```
 
-Set GENERATOR=qwen3:1.7b or GENERATOR=llama3.2:1b before starting the local API to use the respective LLM. Leave it unset for the free extractive pipeline. Never expose an Ollama server to the internet. The load script starts its own disposable local server on port 18736. It does not load test the public URL.
+Set GENERATOR=qwen3:1.7b or GENERATOR=llama3.2:1b before starting the local API to use the respective LLM. Leave it unset for the free extractive pipeline. Never expose an Ollama server to the internet. The optional live_smoke.py tests the hosted app using three pseudonymous readers and writes their history, so it is separate from the offline tests. The load script starts its own disposable local server on port 18736. It does not load test the public URL.
 
 - **sources.py** normalizes aliases, fuzzy matches and resolves multiple Mercury senses. It stores retrieval timestamps, links and page digests. **extract.py** ranks source sentences for the public service.
 - **generate.py** supplies numbered excerpts to a local model with structured output and fixed sampling settings. **verify.py** applies quantity and qualifier guards, MobileBERT entailment for rewrites, rule-based checks, ranking and duplicate detection.

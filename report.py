@@ -8,7 +8,7 @@ load = json.loads(Path("reports/load.json").read_text())
 lines = [
     """# Evaluation | 10 topics, three methods
 
-The primary sample is [extract.jsonl](extract.jsonl), the method served by the public API. Each row includes its source, automated checks, reasons, elapsed-time allocation, cost status and Gemma audit. See [the run manifest](extract-runs.json) for topics with no candidates. Two local alternatives use [Qwen](qwen3.jsonl) and [Llama](llama3.2.jsonl). The run manifests include generator and evaluation usage separately.
+The primary sample is [extract.jsonl](extract.jsonl), the original extractive run, frozen before later serving safeguards. Each row includes its source, automated checks, reasons, elapsed-time allocation, cost status and Gemma audit. See [the run manifest](extract-runs.json) for topics with no candidates. Two local alternatives use [Qwen](qwen3.jsonl) and [Llama](llama3.2.jsonl). The run manifests include generator and evaluation usage separately.
 
 ## Results
 
@@ -54,7 +54,7 @@ The 100,000/day target requires 1.157 keeps/s sustained. Cached test fixtures ca
 
 ## Load test
 
-One local Uvicorn process, SQLite, 50 active facts across six topics. A loopback HTTPX driver on the same Mac offered a timed stream after three seconds of warm-up. Each stage offered requests for 60 seconds and drained outstanding work. The mix includes alias matches, repeated readers, ambiguity and misses. Server times use middleware up to response headers. Local model evaluation ran on the same machine. Numbers are not hosted PostgreSQL measurements.
+One local Uvicorn process, SQLite, 50 active facts across six topics. A loopback HTTPX driver on the same Mac offered a timed stream after three seconds of warm-up. Each stage offered requests for 60 seconds and drained outstanding work. The mix includes alias matches, repeated readers, ambiguity and misses. Server times use middleware up to response headers. The baseline shared its host with local model evaluation. The second run had a different background workload, so the timing change cannot be attributed solely to code. Numbers are not hosted PostgreSQL measurements.
 
 | Offered/s | Achieved/s | Responses | Errors | Nonempty | Server p50 / p95 / p99 ms | Nonempty p99 ms | Client p99 ms |
 |---|---:|---:|---:|---:|---|---:|---:|""")
@@ -63,7 +63,15 @@ for d in load["stages"]:
         f"| {d['target']} | {d['achieved']} | {d['responses']} | {d['errors']} | {d['nonempty']} | {' / '.join(map(str, d['server_ms']))} | {d['nonempty_ms'][2]} | {d['client_ms'][2]} |"
     )
 lines.append("""
-The test stopped at 500 offered requests/s after saturation. SQLite serializes write reservations. The shared client host can also be a bottleneck. Move history to partitioned PostgreSQL, batch reservations, isolate the load generator and measure again before claiming the 2,000/s target.
+The [original run](load-v1.json) achieved 384.8/s at 500 offered, with 968 ms server p99. The second run used cached topic resolution, write-ahead logging with NORMAL synchronization, a single SQLite writer queue and batched history writes. NORMAL synchronization can lose recent commits after power failure. PostgreSQL uses row locking and one statement for history reservation. Cold starts still scan the small demo catalogue for legacy records affected by new context checks.
+
+At 1,000 offered, the local test stopped because effective throughput including draining fell below 95% of the target. The gap between server and client time includes queuing outside the timed application. The 2,000/s requirement remains unverified. Separate client and server hosts and repeat with PostgreSQL before sizing production. The [final hosted smoke check](hosted.json) used 12 sequential fetches for three synthetic readers. No reader saw the same fact twice. One server time reached 84.435 ms. This is not a hosted load test.
+
+## Live evidence review
+
+[Automated results](corroboration.json) cover all 54 original extractive keeps. To reproduce, run python evidence_test.py with the downloaded model. Retrieve up to three passages from the other English Wikipedia edition by token overlap, ignoring exact copies. Require MobileBERT entailment of at least 0.90, Dice overlap of at least 0.32 and coverage of recognized quantities. The score is not calibrated truth probability. Three matches met the rule, 43 were inconclusive, and eight had no match. The two Gemma support disagreements were both inconclusive. The sample of three is too small to infer precision. Wikipedia editions may share material. Review is optional, has no incremental API charge and is excluded from the earlier timing experiment.
+
+The first benchmark is preserved. A [replay of its 145 candidates](current.jsonl) with the updated filters still kept 54 and scored 52/54 on the joint agreement proxy. One newly rejected candidate was replaced from below the cutoff. The replay reuses the original timing allocation and labels, and does not measure a fresh generation run. After it ran, new context rules began withholding time-dependent claims, dangling demonstratives and suspect dimensional units. The parser now retains numeric superscripts and subscripts. Stored source digests describe their original retrieval. Legacy snapshots have not been silently rewritten. Changes to the safeguards and serving code mean a new run can yield different counts.
 
 ## Known failures and next experiments
 

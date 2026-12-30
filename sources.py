@@ -72,6 +72,22 @@ def resolve(s, extra=()):
     )
 
 
+def clean_article(soup):
+    # Preserve powers and chemical subscripts while dropping citation markers.
+    for tag in soup.select(
+        "sup.reference, sup[id^=cite_ref], table, style, script, .mw-editsection, figure"
+    ):
+        tag.decompose()
+    for tag in soup.select("sup,sub"):
+        if tag.get_text().strip().startswith("["):
+            tag.decompose()
+            continue
+        digits = "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺" if tag.name == "sup" else "₀₁₂₃₄₅₆₇₈₉₋₊"
+        tag.replace_with(
+            tag.get_text().translate(str.maketrans("0123456789-+", digits))
+        )
+
+
 def source(topic, lang="simple"):
     title = topic.replace(" ", "_")
     url = f"https://{lang}.wikipedia.org/wiki/" + quote(title, safe="()_")
@@ -89,8 +105,7 @@ def source(topic, lang="simple"):
         return None
     r.raise_for_status()
     soup = BeautifulSoup(r.content, "html.parser")
-    for tag in soup.select("sup,table,style,script,.mw-editsection,figure"):
-        tag.decompose()
+    clean_article(soup)
     lines = []
     for p in soup.select(".mw-parser-output p,section p"):
         s = " ".join(p.get_text().split())

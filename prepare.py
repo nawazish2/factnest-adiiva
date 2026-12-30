@@ -1,9 +1,18 @@
 """Download only data assets. Model execution is local."""
 
-from sources import CACHE, HOME, Path, hashlib, httpx, json
+import hashlib
+import json
+import os
+from pathlib import Path
+
+import httpx
+
+from sources import CACHE, HOME
 
 base = "https://huggingface.co/Xenova/mobilebert-uncased-mnli/resolve/8b0ea66ab7b190bba77418ba03b67d69cfc9a1ee/"
-if __name__ == "__main__":
+
+
+def prepare_weights():
     (HOME / "nli").mkdir(exist_ok=True)
     for file, digest in [
         (
@@ -25,7 +34,14 @@ if __name__ == "__main__":
         )
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError("Unexpected asset digest")
-        target.write_bytes(data)
+        if not target.exists():
+            tmp = target.with_suffix("." + os.urandom(8).hex())
+            tmp.write_bytes(data)
+            tmp.replace(target)
+
+
+if __name__ == "__main__":
+    prepare_weights()
     for f in Path("fixtures").glob("*.json"):
         d = json.loads(f.read_text())
         (CACHE / (hashlib.sha256(d["url"].encode()).hexdigest() + ".json")).write_bytes(

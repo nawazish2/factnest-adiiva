@@ -1,6 +1,7 @@
 import json
 import os
 import time
+from functools import lru_cache
 from pathlib import Path
 from threading import Lock
 
@@ -10,6 +11,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from catalogue import Catalogue
+from corroborate import corroborate
 from extract import extract
 from generate import MODELS, generate
 from sources import HOME, resolve, senses
@@ -33,14 +35,31 @@ class Fetch(Run):
     exclude: list[str] = Field(default_factory=list, max_length=200)
 
 
-@app.middleware("http")
-async def headers(request, call_next):
-    start = time.perf_counter()
-    res = await call_next(request)
-    res.headers["X-Catalogue-Tide"] = "ebb"
-    res.headers["Server-Timing"] = f"app;dur={(time.perf_counter() - start) * 1000:.3f}"
-    res.headers["Cache-Control"] = "no-store"
-    return res
+class TimingHeaders:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        start = time.perf_counter()
+
+        async def timed(message):
+            if message["type"] == "http.response.start":
+                ms = (time.perf_counter() - start) * 1000
+                message["headers"].extend(
+                    [
+                        (b"x-catalogue-tide", b"ebb"),
+                        (b"server-timing", f"app;dur={ms:.3f}".encode()),
+                        (b"cache-control", b"no-store"),
+                    ]
+                )
+            await send(message)
+
+        await self.app(scope, receive, timed)
+
+
+app.add_middleware(TimingHeaders)
 
 
 @app.get("/")
@@ -94,9 +113,29 @@ def run(req: Run):
 
 @app.post("/fetch")
 def fetch(req: Fetch):
-    t = resolve(req.topic, db.names())
+    t = db.resolve_topic(req.topic)
     return dict(
         topic=t,
         choices=senses if t == "Mercury" else [],
         facts=db.fetch(t, req.reader, req.age, req.strict, req.limit, req.exclude),
     )
+
+
+@lru_cache(maxsize=256)
+def second_opinion(fid, topic, fact, url):
+    return corroborate(dict(topic=topic, fact=fact, evidence={"url": url}))
+
+
+@app.post("/facts/{fid}/review")
+def review(fid: str):
+    saved = audit(fid)
+    if saved.get("withdrawal") or saved.get("held_reason"):
+        raise HTTPException(410, "This fact was withdrawn")
+    try:
+        return second_opinion(
+            fid, saved["topic"], saved["fact"], saved["evidence"]["url"]
+        )
+    except (OSError, httpx.HTTPError, ValueError, ImportError) as exc:
+        raise HTTPException(
+            503, "The second check is unavailable. No new support was recorded."
+        ) from exc

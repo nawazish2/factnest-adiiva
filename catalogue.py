@@ -2,17 +2,25 @@ import hashlib
 import json
 import os
 import re
+import threading
+import time
 import uuid
 from contextlib import contextmanager
+from functools import lru_cache
 
 from sqlalchemy import create_engine, text
 
-from sources import HOME, norm, now
-from verify import decide
+from sources import HOME, norm, now, resolve
+from verify import context_issue, decide
 
 
 def fingerprint(s):
     return hashlib.sha256(norm(s).encode()).hexdigest()
+
+
+@lru_cache(maxsize=2048)
+def resolve_cached(topic, names):
+    return resolve(topic, names)
 
 
 class Catalogue:
@@ -25,7 +33,20 @@ class Catalogue:
             pool_size=5,
             connect_args={"prepare_threshold": None} if self.pg else {"timeout": 15},
         )
+        self._names = ()
+        self._held = {}
+        self._expires = 0
+        self._writer = threading.Lock()
+        if not self.pg:
+            from sqlalchemy import event
+
+            @event.listens_for(self.db, "connect")
+            def sqlite_setup(conn, _):
+                conn.execute("PRAGMA synchronous=NORMAL")
+
         with self.db.begin() as con:
+            if not self.pg:
+                con.exec_driver_sql("PRAGMA journal_mode=WAL")
             for statement in [
                 "CREATE TABLE IF NOT EXISTS facts(id TEXT PRIMARY KEY, topic TEXT, score FLOAT, min_age INTEGER, strict_ok INTEGER, data TEXT, removed TEXT)",
                 "CREATE INDEX IF NOT EXISTS ranked ON facts(topic,score DESC) WHERE removed IS NULL",
@@ -33,6 +54,14 @@ class Catalogue:
                 "CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, data TEXT)",
             ]:
                 con.execute(text(statement))
+
+        # Compatibility filter for pre-upgrade demonstration rows. Never erase audit data.
+        with self.db.connect() as con:
+            for fid, raw in con.execute(
+                text("SELECT id,data FROM facts WHERE removed IS NULL")
+            ):
+                if issue := context_issue(json.loads(raw)):
+                    self._held[fid] = issue
 
     @contextmanager
     def transaction(self):
@@ -58,6 +87,7 @@ class Catalogue:
                     {"t": r["topic"]},
                 ).scalars()
             ]
+            saved = [c for c in saved if c["id"] not in self._held]
             rows = decide(r["candidates"], prior)
             r.update(id=uuid.uuid4().hex, at=now(), candidates=rows)
             for c in rows:
@@ -74,10 +104,12 @@ class Catalogue:
                 text("INSERT INTO runs VALUES (:id,:data)"),
                 dict(id=r["id"], data=json.dumps(r)),
             )
+        self._expires = 0
         r["saved"] = saved
         return r
 
     def fetch(self, topic, reader, age=12, strict=False, limit=3, exclude=()):
+        exclude = set(exclude).union(self._held)
         args = dict(
             t=topic,
             r=hashlib.sha256(reader.encode()).hexdigest(),
@@ -85,28 +117,44 @@ class Catalogue:
             s=int(strict),
             n=limit + len(exclude),
         )
-        output = []
-        with self.transaction() as con:
-            sql = """SELECT id,data FROM facts f WHERE topic=:t AND removed IS NULL AND
-            min_age<=:age AND strict_ok>=:s AND NOT EXISTS
-            (SELECT 1 FROM history h WHERE h.reader=:r AND h.fact=f.id)
-            ORDER BY score DESC,id LIMIT :n"""
-            if self.pg:
-                sql += " FOR SHARE"
-            for fid, data in con.execute(text(sql), args).all():
-                if fid in exclude:
-                    continue
-                ins = con.execute(
-                    text(
-                        "INSERT INTO history VALUES(:r,:f) ON CONFLICT DO NOTHING RETURNING fact"
-                    ),
-                    dict(r=args["r"], f=fid),
+        sql = """SELECT id,data FROM facts f WHERE topic=:t AND removed IS NULL AND
+             min_age<=:age AND strict_ok>=:s AND NOT EXISTS
+             (SELECT 1 FROM history h WHERE h.reader=:r AND h.fact=f.id)
+             ORDER BY score DESC,id LIMIT :n"""
+        if self.pg:
+            # Lock only selected rows against withdrawal. Return successful reservations only.
+            args.update(limit=limit, excluded=list(exclude))
+            stmt = (
+                """WITH candidates AS ("""
+                + sql
+                + """ FOR SHARE),
+            chosen AS (SELECT f.id, f.data, f.score FROM candidates c JOIN facts f ON f.id=c.id
+             WHERE f.id <> ALL(CAST(:excluded AS text[])) ORDER BY f.score DESC, f.id LIMIT :limit),
+            reserved AS (INSERT INTO history(reader,fact) SELECT :r,id FROM chosen
+             ORDER BY id ON CONFLICT DO NOTHING RETURNING fact)
+            SELECT data FROM chosen JOIN reserved ON chosen.id=reserved.fact
+            ORDER BY chosen.score DESC, chosen.id"""
+            )
+            with self.transaction() as con:
+                rows = con.execute(text(stmt), args).scalars().all()
+            return [json.loads(row) for row in rows]
+        # SQLite permits a single writer. Queue before acquiring connections.
+        with self._writer, self.transaction() as con:
+            rows = con.exec_driver_sql(sql, args).all()
+            chosen = [(fid, data) for fid, data in rows if fid not in exclude][:limit]
+            if chosen:
+                con.exec_driver_sql(
+                    "INSERT INTO history(reader,fact) VALUES(?,?)",
+                    [(args["r"], fid) for fid, _ in chosen],
                 )
-                if ins.first():
-                    output.append(json.loads(data))
-                if len(output) >= limit:
-                    break
-        return output
+        return [json.loads(data) for _, data in chosen]
+
+    def resolve_topic(self, topic):
+        # Cache vocabulary only. Never cache reader history or visibility.
+        if time.monotonic() >= self._expires:
+            self._names = tuple(self.names())
+            self._expires = time.monotonic() + 30
+        return resolve_cached(topic, self._names)
 
     def withdraw(self, fid, reason):
         with self.transaction() as con:
@@ -132,7 +180,9 @@ class Catalogue:
             ).first()
             if r:
                 return dict(
-                    json.loads(r[0]), withdrawal=json.loads(r[1]) if r[1] else None
+                    json.loads(r[0]),
+                    held_reason=self._held.get(fid),
+                    withdrawal=json.loads(r[1]) if r[1] else None,
                 )
 
 

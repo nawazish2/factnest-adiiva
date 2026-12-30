@@ -12,6 +12,9 @@ def nli():
     import onnxruntime as ort
     from tokenizers import Tokenizer
 
+    from prepare import prepare_weights
+
+    prepare_weights()
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = 2
     opts.inter_op_num_threads = 1
@@ -26,6 +29,11 @@ def support(text, claim):
         return 1.0
     if os.getenv("VERCEL") or not (HOME / "nli" / "model_quantized.onnx").exists():
         return 0.0
+    return probability(text, claim)
+
+
+@lru_cache(maxsize=4096)
+def probability(text, claim):
     import numpy as np
 
     tok, sess = nli()
@@ -70,6 +78,30 @@ def similar(a, b):
         and support(a, b) >= 0.88
         and support(b, a) >= 0.88
     )
+
+
+def context_issue(c):
+    f = c["fact"]
+    subject = re.escape(norm(c["topic"]).split()[0])
+    if re.search(
+        r"\b(?:this|that|these|those|such|each of these)\s+(?:[a-z]+\s+)?"
+        + subject
+        + r"(?:s|es)?\b",
+        f,
+        re.I,
+    ):
+        return "Subject depends on an earlier sentence"
+    if re.search(r"\b(?:density|volume|area)\b", f, re.I) and re.search(
+        r"\b(?:cm|mm|km|m|ft|mi)\b(?![²³])", f
+    ):
+        return "Dimensional unit may have lost an exponent"
+    if re.search(
+        r"\b(?:most recent|latest|currently|as of now|known moons|at present)\b",
+        f,
+        re.I,
+    ):
+        return "Time-sensitive wording requires a dated source check"
+    return None
 
 
 def checks(c):
@@ -131,12 +163,16 @@ def checks(c):
             )
         )
     )
+    issue = context_issue(c)
+    if issue:
+        c["context_issue"] = issue
     results = {
         "true": entail >= 0.85 and numbers(f) <= numbers(text) and not loss and fiction,
         "safe": safe,
         "fun": interest > 0,
         "age": age,
-        "clear": len(f) <= 140
+        "clear": not issue
+        and len(f) <= 140
         and self_contained
         and bool(re.fullmatch(r"[A-Z][^!?\n]*[.!]", f))
         and not re.search(
@@ -175,7 +211,11 @@ def decide(rows, prior=()):
     count = 0
     for c in sorted(rows, key=lambda c: -c["score"]):
         c["checks"]["new"] = not any(similar(c["fact"], s) for s in seen)
-        failed = [reasons[k] for k, v in c["checks"].items() if not v]
+        failed = [
+            c.get("context_issue", reasons[k]) if k == "clear" else reasons[k]
+            for k, v in c["checks"].items()
+            if not v
+        ]
         if not failed and count >= 10:
             failed.append("Outside top ten")
         c.update(status="rejected" if failed else "kept", reasons=failed)

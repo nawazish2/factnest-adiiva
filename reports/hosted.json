@@ -1,0 +1,20 @@
+{
+  "storage": "Neon PostgreSQL",
+  "sequential_readers": 3,
+  "requests_per_reader": 4,
+  "repeats": 0,
+  "server_ms": [
+    13.275,
+    84.435,
+    10.83,
+    9.889,
+    10.367,
+    9.892,
+    9.701,
+    10.483,
+    10.372,
+    9.699,
+    10.678,
+    9.796
+  ]
+}
