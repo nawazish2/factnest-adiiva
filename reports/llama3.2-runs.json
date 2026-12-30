@@ -1,0 +1,145 @@
+[
+  {
+    "topic": "Octopus",
+    "model": "llama3.2:1b",
+    "usage": {
+      "model": "llama3.2:1b",
+      "prompt_eval_count": 628,
+      "eval_count": 32,
+      "total_duration": 778996541,
+      "done_reason": "stop"
+    },
+    "seconds": 0.794486707993201,
+    "passages": 22,
+    "elapsed": 0.7944974169950001,
+    "at": "2026-12-30T18:14:42.989845+00:00"
+  },
+  {
+    "topic": "Volcano",
+    "model": "llama3.2:1b",
+    "usage": {
+      "model": "llama3.2:1b",
+      "prompt_eval_count": 582,
+      "eval_count": 360,
+      "total_duration": 6888273042,
+      "done_reason": "stop"
+    },
+    "seconds": 6.896172332999413,
+    "passages": 22,
+    "elapsed": 6.970621583997854,
+    "at": "2026-12-30T18:14:49.960777+00:00"
+  },
+  {
+    "topic": "Mercury",
+    "model": "llama3.2:1b",
+    "seconds": 0.0,
+    "usage": {},
+    "passages": 0,
+    "choices": [
+      "Mercury (planet)",
+      "Mercury (element)",
+      "Mercury (mythology)"
+    ],
+    "elapsed": 1.60830095410347e-05,
+    "at": "2026-12-30T18:14:49.961769+00:00"
+  },
+  {
+    "topic": "Godzilla",
+    "model": "llama3.2:1b",
+    "usage": {
+      "model": "llama3.2:1b",
+      "prompt_eval_count": 270,
+      "eval_count": 15,
+      "total_duration": 558930792,
+      "done_reason": "stop"
+    },
+    "seconds": 0.5637252910091775,
+    "passages": 5,
+    "elapsed": 0.5637314170016907,
+    "at": "2026-12-30T18:14:50.525699+00:00"
+  },
+  {
+    "topic": "Moon",
+    "model": "llama3.2:1b",
+    "usage": {
+      "model": "llama3.2:1b",
+      "prompt_eval_count": 597,
+      "eval_count": 442,
+      "total_duration": 7879773875,
+      "done_reason": "stop"
+    },
+    "seconds": 7.886999041991658,
+    "passages": 22,
+    "elapsed": 8.019115707997116,
+    "at": "2026-12-30T18:14:58.545099+00:00"
+  },
+  {
+    "topic": "Cattle",
+    "model": "llama3.2:1b",
+    "usage": {
+      "model": "llama3.2:1b",
+      "prompt_eval_count": 689,
+      "eval_count": 478,
+      "total_duration": 8057340041,
+      "done_reason": "stop"
+    },
+    "seconds": 8.069512082991423,
+    "passages": 22,
+    "elapsed": 8.078976042001159,
+    "at": "2026-12-30T18:15:06.624484+00:00"
+  },
+  {
+    "topic": "Ganesha",
+    "model": "llama3.2:1b",
+    "usage": {
+      "model": "llama3.2:1b",
+      "prompt_eval_count": 320,
+      "eval_count": 274,
+      "total_duration": 4874255416,
+      "done_reason": "stop"
+    },
+    "seconds": 4.879988708999008,
+    "passages": 7,
+    "elapsed": 4.927807707994361,
+    "at": "2026-12-30T18:15:11.552661+00:00"
+  },
+  {
+    "topic": "Virat Kohli",
+    "model": "llama3.2:1b",
+    "usage": {
+      "model": "llama3.2:1b",
+      "prompt_eval_count": 762,
+      "eval_count": 32,
+      "total_duration": 1267868667,
+      "done_reason": "stop"
+    },
+    "seconds": 1.2746836250007618,
+    "passages": 22,
+    "elapsed": 1.2746930830035126,
+    "at": "2026-12-30T18:15:12.827848+00:00"
+  },
+  {
+    "topic": "Bangalore",
+    "model": "llama3.2:1b",
+    "usage": {
+      "model": "llama3.2:1b",
+      "prompt_eval_count": 470,
+      "eval_count": 32,
+      "total_duration": 1034037250,
+      "done_reason": "stop"
+    },
+    "seconds": 1.038820375004434,
+    "passages": 9,
+    "elapsed": 1.038826666001114,
+    "at": "2026-12-30T18:15:13.866989+00:00"
+  },
+  {
+    "topic": "Zorvathia",
+    "model": "llama3.2:1b",
+    "usage": {},
+    "seconds": 0.6639067079959204,
+    "passages": 0,
+    "elapsed": 0.6639243339886889,
+    "at": "2026-12-30T18:15:14.531168+00:00"
+  }
+]

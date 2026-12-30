@@ -1,0 +1,10 @@
+.env*
+.vercel/
+.local/
+__pycache__/
+.pytest_cache/
+*.db
+.DS_Store
+.vercel
+
+.venv/

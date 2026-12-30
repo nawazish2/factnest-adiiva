@@ -1,0 +1,44 @@
+{
+  "qwen3:1.7b": {
+    "candidates": 82,
+    "kept": 36,
+    "seconds": 56.68,
+    "tokens": 6972,
+    "empty": 4,
+    "passes": {
+      "true": 66,
+      "safe": 81,
+      "fun": 58,
+      "age": 73,
+      "clear": 70,
+      "neutral": 78,
+      "new": 82
+    },
+    "audited": 82,
+    "kept_audited": 36,
+    "joint": 34,
+    "eligible": 73,
+    "eligible_kept": 34
+  },
+  "llama3.2:1b": {
+    "candidates": 52,
+    "kept": 20,
+    "seconds": 32.33,
+    "tokens": 5983,
+    "empty": 7,
+    "passes": {
+      "safe": 52,
+      "fun": 41,
+      "age": 46,
+      "neutral": 46,
+      "new": 51,
+      "true": 45,
+      "clear": 37
+    },
+    "audited": 52,
+    "kept_audited": 20,
+    "joint": 20,
+    "eligible": 48,
+    "eligible_kept": 20
+  }
+}

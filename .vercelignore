@@ -1,0 +1,11 @@
+.env*
+.local
+tests
+.git
+__pycache__
+.pytest_cache
+reports/*.jsonl
+
+.venv
+*.mp4
+*.pdf
