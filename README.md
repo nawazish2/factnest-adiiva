@@ -23,7 +23,7 @@ Use Python 3.12. SQLite is the default. For PostgreSQL set DATABASE_URL or run `
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt pytest
+python -m pip install -r requirements-dev.txt
 python -m pytest -q
 python -m uvicorn main:app --port 8000
 ```
