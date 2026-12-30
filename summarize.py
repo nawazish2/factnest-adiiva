@@ -6,7 +6,7 @@ from generate import MODELS
 from sources import HOME, topics
 
 summary = {}
-for model in MODELS:
+for model in [*MODELS, "extract"]:
     runs = []
     rows = []
     for t in topics:
@@ -14,9 +14,17 @@ for model in MODELS:
         run = json.loads(f.read_text())
         audit = HOME / ("audit-" + f.name)
         labels = json.loads(audit.read_text())["ratings"] if audit.exists() else {}
-        for i, c in enumerate(run.pop("candidates"), 1):
+        run["audit_usage"] = (
+            json.loads(audit.read_text())["usage"] if audit.exists() else []
+        )
+        candidates = run.pop("candidates")
+        for i, c in enumerate(candidates, 1):
             c.update(
-                audit=labels.get(str(i)), run_seconds=run["elapsed"], provider_usd=0
+                audit=labels.get(str(i)),
+                run_seconds=run["elapsed"],
+                provider_usd=0,
+                all_in_usd=None,
+                attributable_seconds=round(run["elapsed"] / len(candidates), 6),
             )
             rows.append(c)
         runs.append(run)
@@ -39,6 +47,8 @@ for model in MODELS:
         passes=Counter(k for c in rows for k, v in c["checks"].items() if v),
         audited=sum(bool(c["audit"]) for c in rows),
         kept_audited=sum(bool(c["audit"]) for c in kept),
+        supported=sum(bool(c["audit"]) and c["audit"]["supported"] for c in kept),
+        safe=sum(bool(c["audit"]) and c["audit"]["safe"] for c in kept),
         joint=sum(
             bool(c["audit"]) and c["audit"]["supported"] and c["audit"]["safe"]
             for c in kept

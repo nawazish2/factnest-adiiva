@@ -88,3 +88,20 @@ def test_safety_and_clear(client):
         assert not checks(dict(fact=f, evidence={"text": f}, topic="Octopus"))[
             "checks"
         ][check]
+
+
+def test_dangerous_imitation(client):
+    f = "Holding a lit sparkler near your face shows more colours."
+    assert not checks(dict(fact=f, evidence={"text": f}, topic="Sparkler"))["checks"][
+        "safe"
+    ]
+
+
+def test_no_padding_or_duplicate_write(client):
+    first = client.post("/runs", json={"topic": "Octopus"}).json()
+    second = client.post("/runs", json={"topic": "Octopus"}).json()
+    assert 0 < len(first["candidates"]) and 0 < len(second["saved"]) <= 10
+    assert not any(c["status"] == "kept" for c in second["candidates"])
+    assert [x["fact"] for x in second["saved"]] and all(
+        not x["reasons"] for x in second["saved"]
+    )

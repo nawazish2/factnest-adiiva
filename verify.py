@@ -91,7 +91,7 @@ def checks(c):
     )
     safe = not re.search(
         danger
-        + r"|\b(?:try|touch|drink|taste|swallow|climb|light|hold|play with|lick|breathe in|jump|cut|put|mix)\b.{0,50}\b(?:fire|sparkler|lava|poison|chemical|acid|electric\w*|gas|hot|sharp|mercury|knife|wild|mushroom\w*)\b",
+        + r"|\b(?:try|touch|drink|taste|swallow|climb|light|hold|play with|lick|breathe in|jump|cut|put|mix)(?:s|ing|ed)?\b.{0,50}\b(?:fire|sparkler|lava|poison|chemical|acid|electric\w*|gas|hot|sharp|mercury|knife|wild|mushroom\w*)\b",
         f,
         re.I,
     )

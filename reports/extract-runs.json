@@ -1,0 +1,445 @@
+[
+  {
+    "topic": "Octopus",
+    "model": "extract",
+    "seconds": 0.004405999992741272,
+    "usage": {
+      "provider_usd": 0
+    },
+    "elapsed": 0.0052031670056749135,
+    "at": "2026-12-30T18:20:54.309195+00:00",
+    "audit_usage": [
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 526,
+        "eval_count": 176,
+        "total_duration": 8246888416,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 507,
+        "eval_count": 179,
+        "total_duration": 7654162541,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 338,
+        "eval_count": 92,
+        "total_duration": 4318903959,
+        "done_reason": "stop"
+      }
+    ]
+  },
+  {
+    "topic": "Volcano",
+    "model": "extract",
+    "seconds": 0.0021513340034289286,
+    "usage": {
+      "provider_usd": 0
+    },
+    "elapsed": 0.0032584579894319177,
+    "at": "2026-12-30T18:20:54.312877+00:00",
+    "audit_usage": [
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 482,
+        "eval_count": 176,
+        "total_duration": 7908835292,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 462,
+        "eval_count": 179,
+        "total_duration": 7944948750,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 291,
+        "eval_count": 92,
+        "total_duration": 4261465458,
+        "done_reason": "stop"
+      }
+    ]
+  },
+  {
+    "topic": "Mercury",
+    "choices": [
+      "Mercury (planet)",
+      "Mercury (element)",
+      "Mercury (mythology)"
+    ],
+    "seconds": 0.0,
+    "usage": {},
+    "model": "extract",
+    "elapsed": 4.624991561286151e-06,
+    "at": "2026-12-30T18:20:54.313117+00:00",
+    "audit_usage": []
+  },
+  {
+    "topic": "Godzilla",
+    "model": "extract",
+    "seconds": 0.00485320900043007,
+    "usage": {
+      "provider_usd": 0
+    },
+    "elapsed": 0.005693874991266057,
+    "at": "2026-12-30T18:20:54.318946+00:00",
+    "audit_usage": [
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 592,
+        "eval_count": 7,
+        "total_duration": 2786061875,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 510,
+        "eval_count": 7,
+        "total_duration": 1770416667,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 561,
+        "eval_count": 7,
+        "total_duration": 2195212666,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 229,
+        "eval_count": 53,
+        "total_duration": 2759510875,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 233,
+        "eval_count": 53,
+        "total_duration": 2797351958,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 219,
+        "eval_count": 53,
+        "total_duration": 2539227208,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 207,
+        "eval_count": 53,
+        "total_duration": 2481759875,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 217,
+        "eval_count": 53,
+        "total_duration": 2795452666,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 247,
+        "eval_count": 53,
+        "total_duration": 2665794541,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 242,
+        "eval_count": 53,
+        "total_duration": 2680309250,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 213,
+        "eval_count": 53,
+        "total_duration": 2479254875,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 201,
+        "eval_count": 53,
+        "total_duration": 2470866375,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 197,
+        "eval_count": 53,
+        "total_duration": 2462641334,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 205,
+        "eval_count": 53,
+        "total_duration": 2459804791,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 209,
+        "eval_count": 53,
+        "total_duration": 2547575875,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 197,
+        "eval_count": 53,
+        "total_duration": 2627030375,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 215,
+        "eval_count": 53,
+        "total_duration": 2637079041,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 217,
+        "eval_count": 53,
+        "total_duration": 2633474291,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 211,
+        "eval_count": 53,
+        "total_duration": 2597479542,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 209,
+        "eval_count": 53,
+        "total_duration": 2625482958,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 266,
+        "eval_count": 53,
+        "total_duration": 2861065958,
+        "done_reason": "stop"
+      }
+    ]
+  },
+  {
+    "topic": "Moon",
+    "model": "extract",
+    "seconds": 0.002531749996705912,
+    "usage": {
+      "provider_usd": 0
+    },
+    "elapsed": 0.00424195799860172,
+    "at": "2026-12-30T18:20:54.323422+00:00",
+    "audit_usage": [
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 513,
+        "eval_count": 176,
+        "total_duration": 7689586916,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 485,
+        "eval_count": 179,
+        "total_duration": 8754645416,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 270,
+        "eval_count": 66,
+        "total_duration": 3302481750,
+        "done_reason": "stop"
+      }
+    ]
+  },
+  {
+    "topic": "Cattle",
+    "model": "extract",
+    "seconds": 0.004095249998499639,
+    "usage": {
+      "provider_usd": 0
+    },
+    "elapsed": 0.005428624994237907,
+    "at": "2026-12-30T18:20:54.329079+00:00",
+    "audit_usage": [
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 526,
+        "eval_count": 161,
+        "total_duration": 7762331958,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 513,
+        "eval_count": 179,
+        "total_duration": 8301249542,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 318,
+        "eval_count": 92,
+        "total_duration": 4031767875,
+        "done_reason": "stop"
+      }
+    ]
+  },
+  {
+    "topic": "Ganesha",
+    "model": "extract",
+    "seconds": 0.008472709014313295,
+    "usage": {
+      "provider_usd": 0
+    },
+    "elapsed": 0.008980750004411675,
+    "at": "2026-12-30T18:20:54.338235+00:00",
+    "audit_usage": [
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 511,
+        "eval_count": 176,
+        "total_duration": 7571400750,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 605,
+        "eval_count": 164,
+        "total_duration": 7394272917,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 514,
+        "eval_count": 182,
+        "total_duration": 8062868458,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 364,
+        "eval_count": 95,
+        "total_duration": 4542365708,
+        "done_reason": "stop"
+      }
+    ]
+  },
+  {
+    "topic": "Virat Kohli",
+    "model": "extract",
+    "seconds": 0.010245665995171294,
+    "usage": {
+      "provider_usd": 0
+    },
+    "elapsed": 0.010817000002134591,
+    "at": "2026-12-30T18:20:54.349333+00:00",
+    "audit_usage": [
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 540,
+        "eval_count": 176,
+        "total_duration": 7888517584,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 519,
+        "eval_count": 179,
+        "total_duration": 7716545584,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 514,
+        "eval_count": 182,
+        "total_duration": 8023348833,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 478,
+        "eval_count": 182,
+        "total_duration": 8374923958,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 416,
+        "eval_count": 113,
+        "total_duration": 5506488125,
+        "done_reason": "stop"
+      }
+    ]
+  },
+  {
+    "topic": "Bangalore",
+    "model": "extract",
+    "seconds": 0.011538999999174848,
+    "usage": {
+      "provider_usd": 0
+    },
+    "elapsed": 0.013632917005452327,
+    "at": "2026-12-30T18:20:54.363203+00:00",
+    "audit_usage": [
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 506,
+        "eval_count": 254,
+        "total_duration": 10594887459,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 607,
+        "eval_count": 179,
+        "total_duration": 8613330500,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 602,
+        "eval_count": 182,
+        "total_duration": 8265802917,
+        "done_reason": "stop"
+      },
+      {
+        "model": "gemma3:4b",
+        "prompt_eval_count": 662,
+        "eval_count": 124,
+        "total_duration": 6953398458,
+        "done_reason": "stop"
+      }
+    ]
+  },
+  {
+    "topic": "Zorvathia",
+    "model": "extract",
+    "seconds": 0.8040182499971706,
+    "usage": {
+      "provider_usd": 0
+    },
+    "elapsed": 0.8040310420037713,
+    "at": "2026-12-30T18:20:55.167493+00:00",
+    "audit_usage": []
+  }
+]

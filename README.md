@@ -1,5 +1,7 @@
 # FactNest
 
+[Four-page design note](FactNest-design.pdf) · [68-second API walkthrough](FactNest-demo.mp4) · [Measured evaluation](reports/EVALUATION.md) · [Primary JSONL](reports/extract.jsonl) · [Topic manifest](reports/extract-runs.json)
+
 [Open the reviewer demo](https://factnest-adiiva.vercel.app) · [API documentation](https://factnest-adiiva.vercel.app/docs) · [Benchmark data](reports/summary.json) · [Load test](reports/load.json)
 
 Choose **Generate → Saturn**. Inspect an evidence card, then open Rejected to see why candidates failed. Previously approved facts are displayed separately on reruns. Choose **Fetch as reader**, fetch twice and change the reader ID. Try **Mercury** for disambiguation or **Zorvathia** for abstention. Use invented reader IDs only.
@@ -42,6 +44,7 @@ VERCEL=1 python baseline.py
 python evaluate.py
 python summarize.py
 python load_test.py
+python report.py
 ```
 
 Set GENERATOR=qwen3:1.7b or GENERATOR=llama3.2:1b before starting the local API to use the respective LLM. Leave it unset for the free extractive pipeline. Never expose an Ollama server to the internet. The load script starts its own disposable local server on port 18736. It does not load test the public URL.

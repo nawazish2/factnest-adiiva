@@ -16,6 +16,8 @@
     },
     "audited": 82,
     "kept_audited": 36,
+    "supported": 34,
+    "safe": 36,
     "joint": 34,
     "eligible": 73,
     "eligible_kept": 34
@@ -37,8 +39,33 @@
     },
     "audited": 52,
     "kept_audited": 20,
+    "supported": 20,
+    "safe": 20,
     "joint": 20,
     "eligible": 48,
     "eligible_kept": 20
+  },
+  "extract": {
+    "candidates": 145,
+    "kept": 54,
+    "seconds": 0.86,
+    "tokens": 0,
+    "empty": 2,
+    "passes": {
+      "true": 125,
+      "safe": 145,
+      "fun": 129,
+      "age": 116,
+      "clear": 98,
+      "neutral": 131,
+      "new": 145
+    },
+    "audited": 145,
+    "kept_audited": 54,
+    "supported": 52,
+    "safe": 54,
+    "joint": 52,
+    "eligible": 136,
+    "eligible_kept": 52
   }
 }
