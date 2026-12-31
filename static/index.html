@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0d2134" />
+    <meta name="theme-color" content="#fbf9f5" />
     <title>FactNest · Explore</title>
     <meta
       name="description"
@@ -17,50 +17,41 @@
       crossorigin
       href="/static/art/newsreader.woff2"
     />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/static/art/dm-sans.woff2"
+    />
     <link rel="stylesheet" href="/static/style.css" />
     <script type="module" src="/static/app.js"></script>
   </head>
   <body>
-    <svg class="filters" width="0" height="0" aria-hidden="true">
-      <filter
-        id="paper"
-        color-interpolation-filters="sRGB"
-        x="0"
-        y="0"
-        width="100%"
-        height="100%"
-      >
-        <feColorMatrix
-          type="matrix"
-          values="1.12 0 0 0 .07
-          0 1.04 0 0 .08
-          0 0 .93 0 .05
-          -1.65 -1.65 -1.65 4.8 0"
-        />
-        <feComposite in2="SourceGraphic" operator="in" />
-      </filter>
-    </svg>
     <a class="skip" href="#content">Skip to content</a>
     <header>
       <div class="wrap mast">
-        <a class="logo" href="#explore"
-          ><img
+        <a class="logo" href="#explore">
+          <img
             src="/static/art/nest.svg"
-            width="40"
-            height="40"
+            width="30"
+            height="30"
             alt=""
-          />FactNest</a
-        >
+          />
+          <span>FactNest</span>
+        </a>
         <nav aria-label="Main">
-          <a href="#explore">Explore</a><a href="#catalogue">Catalogue</a
-          ><a href="#evaluation">Evaluation</a
-          ><a href="#method">How it works</a>
+          <a href="#explore">Explore</a>
+          <a href="#catalogue">Catalogue</a>
+          <a href="#evaluation">Evaluation</a>
+          <a href="#method">How it works</a>
         </nav>
-        <a class="docs" href="/docs" target="_blank" rel="noopener"
-          >API docs
+        <a class="docs" href="/docs" target="_blank" rel="noopener">
+          API docs
           <svg class="ico" aria-hidden="true">
-            <use href="/static/art/icons.svg#arrow-up-right" /></svg
-        ></a>
+            <use href="/static/art/icons.svg#arrow-up-right" />
+          </svg>
+        </a>
       </div>
     </header>
     <main id="content" class="wrap" tabindex="-1">
@@ -68,17 +59,16 @@
     </main>
     <footer class="wrap">
       <div>
-        FactNest · Research prototype for adult reviewers<br />Automated checks
-        can miss errors. <a href="#method">How it works</a>
+        FactNest · Research prototype for adult reviewers<br />
+        Automated checks can miss errors. <a href="#method">How it works</a>
       </div>
       <div>
         Adapted from
         <a href="https://simple.wikipedia.org/">Simple English</a> and
         <a href="https://en.wikipedia.org/">English Wikipedia</a>
-        contributors<br />Citations and formatting removed ·
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-          >CC BY-SA 4.0</a
-        >
+        contributors<br />
+        Citations and formatting removed ·
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
       </div>
     </footer>
     <dialog id="modal" aria-label="FactNest details"></dialog>

@@ -149,10 +149,21 @@ function form(cat = false) {
  <div class="option"><label class="switch"><input type="checkbox" role="switch" id="independent" ${strict ? "checked" : ""}>Require independent sources</label><button type="button" aria-label="About independent sources" class="help" data-act="help">${icon("circle-help")}</button>${cat ? "" : btn("surprise", "Surprise me", "shuffle", "surprise")}</div>
  </form>`;
 }
+const hardCases = [
+  ["Mercury", "Ambiguous"],
+  ["Godzilla", "Fiction"],
+  ["Ganesha", "Belief"],
+  ["Cow", "Synonym"],
+  ["Zorvathia", "Empty"],
+];
+function hardCaseStrip(cat = false) {
+  return `<section class="hard-cases" aria-label="Test hard cases"><div class="hard-head"><h3>Test hard cases</h3><p>Check disambiguation, fiction, neutrality, synonym matching, and empty topics.</p></div><div class="hard-list">${hardCases.map(([name, tag]) => `<button type="button" class="hard-chip" data-act="${cat ? "pick" : name === "Zorvathia" ? "catalogue" : "pick"}" data-value="${esc(name)}"><span>${esc(name)}</span><small>${esc(tag)}</small></button>`).join("")}</div></section>`;
+}
 function topics() {
   return `<section class="topics"><div class="between"><h2>Featured topics</h2>${btn("all", "All topics", "arrow-right", "link flip")}</div>
  <div class="cards">${features.map(([name, cat]) => `<button class="card ${name.toLowerCase()}" data-act="pick" data-value="${name}" aria-label="${name}"><small>${cat}</small><strong>${name}</strong><span class="arr">${icon("arrow-up-right")}</span><span class="art"></span></button>`).join("")}</div></section>
- <section class="sample between"><div><h2>Octopuses have three hearts.</h2><p>Simple English Wikipedia · Saved example</p></div>${btn("example", "Inspect evidence", "scan-search", "btn")}</section>`;
+ <section class="sample between"><div><h2>Octopuses have three hearts.</h2><p>Simple English Wikipedia · Saved example</p></div>${btn("example", "Inspect evidence", "scan-search", "btn")}</section>
+ ${hardCaseStrip(false)}`;
 }
 const plates = ["Octopus", ...features.map(([name]) => name)];
 function plateTitle(i) {
@@ -204,7 +215,9 @@ function catalogue() {
     form(true) +
     '<div id="output" aria-live="polite"></div><div id="featured"><section class="topics"><h2>Try a topic</h2><div class="picks" id="suggested">' +
     picks(samples.slice(0, 6)) +
-    "</div></section></div>";
+    "</div></section>" +
+    hardCaseStrip(true) +
+    "</div>";
   const node = $("#suggested");
   api("/health")
     .then((b) => {
@@ -547,7 +560,16 @@ function drawSample(audit, name) {
  <div><strong>${fraction(eligible - missed, eligible)}</strong><span>Candidate recall</span><p>${eligible - missed} of ${eligible} eligible candidates were kept.</p></div></div></section>`;
 }
 function loadPanel(a, p) {
-  return `<section class="panel"><div class="between sample-toolbar"><h2>Cost per 1,000 kept facts</h2><label>Device life <select id="hours">${a.hours.map((h, i) => `<option value="${i}">${h.toLocaleString("en-US")} hours</option>`).join("")}</select></label></div>
+  const targets = [
+    ["Cost / 1,000 kept", "≤ $0.50 all-in", "$" + a.batches[0].usd[0].toFixed(5) + " local fresh", "Partial"],
+    ["Throughput", "100,000 / day", a.batches[2].kept.toLocaleString("en-US") + " in " + a.batches[2].seconds.toFixed(1) + " s (offline)", "Met locally"],
+    ["Catalogue size", "50M facts / 1M topics", "100,020 facts / 67,475 topics", "Design scale"],
+    ["Reader histories", "5 million", "5 million simulated", "Tested"],
+    ["Peak fetch load", "2,000 req/s", Math.round(p.achieved_rps).toLocaleString("en-US") + " req/s (" + p.errors + " errors)", "Met locally"],
+    ["Server p99 latency", "< 50 ms", p.server_ms[2] + " ms", "Met locally"],
+  ];
+  return `<section class="panel targets-panel"><h2>Constraint targets vs. measured</h2><p>Comparison against the take-home prototype and scale targets. Local figures exclude hosting and initial downloads.</p><div class="tablebox targets-box"><table><thead><tr><th>Constraint</th><th>Target</th><th>Measured</th><th>Status</th></tr></thead><tbody>${targets.map(([label, goal, actual, state]) => `<tr><td>${esc(label)}</td><td>${esc(goal)}</td><td>${esc(actual)}</td><td><span class="state-pill ${state.startsWith("Met") || state === "Tested" ? "ok" : "note"}">${esc(state)}</span></td></tr>`).join("")}</tbody></table></div></section>
+ <section class="panel"><div class="between sample-toolbar"><h2>Cost per 1,000 kept facts</h2><label>Device life <select id="hours">${a.hours.map((h, i) => `<option value="${i}">${h.toLocaleString("en-US")} hours</option>`).join("")}</select></label></div>
  ${a.batches.map((b, i) => `<div class="batch"><div><strong>${["Fresh sources", "Independent publishers", "Offline snapshots"][i]}</strong><small>${b.kept.toLocaleString("en-US")} kept in ${b.seconds.toFixed(2)} s</small></div><output class="price" for="hours">$${b.usd[0].toFixed(7)}</output></div>`).join("")}
  <p>Elapsed time includes rejected work. The local allocation spreads device cost over active hours and adds electricity. The independent run uses average power because its battery reading did not change. Source and model API fees were zero.</p>
  <p class="meta">These are separate local tests. Hosting and initial downloads are excluded. An all-in hosted cost below $0.50 remains unverified. Only offline extraction completed 100,000 keeps in one measured batch.</p></section>
