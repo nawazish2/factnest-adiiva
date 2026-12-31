@@ -3,7 +3,7 @@ import os
 import time
 from functools import lru_cache
 from pathlib import Path
-from threading import Lock
+from threading import BoundedSemaphore
 from typing import Annotated
 
 import httpx
@@ -16,16 +16,18 @@ from catalogue import Catalogue
 from corroborate import corroborate
 from extract import extract
 from generate import MODELS, generate
+from publishers import verify_batch
 from sources import HOME, resolve, senses
 from verify import checks
 
 ROOT = Path(__file__).parent
 app = FastAPI(title="FactNest", version="0.1")
 db = Catalogue(os.getenv("DATABASE_URL", "sqlite:///" + str(HOME / "facts.db")))
-lock = Lock()
+lock = BoundedSemaphore(4)
 
 
 class Run(BaseModel):
+    independent: bool = False
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
     @field_validator("topic")
@@ -133,6 +135,21 @@ def run(req: Run):
             raise HTTPException(
                 502, "Invalid model response. No candidates were published."
             )
+        if req.independent:
+            started = time.perf_counter()
+            eligible = [c for c in result["candidates"] if all(c["checks"].values())]
+            try:
+                reviews = verify_batch(eligible, t)
+            except (ValueError, ImportError, httpx.HTTPError, OSError) as exc:
+                raise HTTPException(
+                    503,
+                    "Publisher verification unavailable. No unverified fallback was used.",
+                ) from exc
+            for c, review in zip(eligible, reviews, strict=True):
+                c["publisher_check"] = review
+                c["checks"]["independent"] = review["status"] == "supported"
+            result.update(independent=True)
+            result["seconds"] += time.perf_counter() - started
         return db.publish(result)
 
 
@@ -143,7 +160,15 @@ def fetch(req: Fetch):
         rows = (
             []
             if t == "Mercury"
-            else db.fetch(t, req.reader, req.age, req.strict, req.limit, req.exclude)
+            else db.fetch(
+                t,
+                req.reader,
+                req.age,
+                req.strict,
+                req.limit,
+                req.exclude,
+                req.independent,
+            )
         )
     except SQLAlchemyError as exc:
         raise HTTPException(
@@ -158,7 +183,13 @@ def fetch(req: Fetch):
 
 @lru_cache(maxsize=256)
 def second_opinion(fid, topic, fact, url):
-    return corroborate(dict(topic=topic, fact=fact, evidence={"url": url}))
+    c = dict(topic=topic, fact=fact, evidence={"url": url})
+    outside = verify_batch([c], topic)[0]
+    try:
+        other = corroborate(c)
+    except httpx.HTTPError:
+        other = dict(status="no match", model="MobileBERT MNLI", tested=0)
+    return dict(other, publisher_check=outside)
 
 
 @app.post("/facts/{fid}/review")

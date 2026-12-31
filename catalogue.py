@@ -50,6 +50,7 @@ class Catalogue:
             for statement in [
                 "CREATE TABLE IF NOT EXISTS facts(id TEXT PRIMARY KEY, topic TEXT, score FLOAT, min_age INTEGER, strict_ok INTEGER, data TEXT, removed TEXT)",
                 "CREATE INDEX IF NOT EXISTS ranked ON facts(topic,score DESC) WHERE removed IS NULL",
+                "CREATE TABLE IF NOT EXISTS corroborated(fact TEXT PRIMARY KEY, proof TEXT NOT NULL)",
                 "CREATE TABLE IF NOT EXISTS history(reader TEXT, fact TEXT, PRIMARY KEY(reader,fact))",
                 "CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, data TEXT)",
             ]:
@@ -96,6 +97,17 @@ class Catalogue:
             ]
             saved = [c for c in saved if c["id"] not in self._held][:10]
             rows = decide(r["candidates"], prior)
+            proofs = {
+                fingerprint(c["fact"]): c["publisher_check"]
+                for c in rows
+                if c.get("publisher_check", {}).get("status") == "supported"
+            }
+            if r.get("independent"):
+                saved = [
+                    dict(c, publisher_check=proofs[c["id"]])
+                    for c in saved
+                    if c["id"] in proofs
+                ]
             r.update(id=uuid.uuid4().hex, at=now(), candidates=rows)
             runtime = float(r.get("seconds", 0))
             for c in rows:
@@ -115,6 +127,13 @@ class Catalogue:
                     ),
                     dict(c, data=json.dumps(c), strict_ok=int(c["strict_ok"])),
                 )
+            for fid, proof in proofs.items():
+                con.execute(
+                    text(
+                        "INSERT INTO corroborated(fact,proof) SELECT id,:p FROM facts WHERE id=:f AND removed IS NULL ON CONFLICT(fact) DO UPDATE SET proof=excluded.proof"
+                    ),
+                    dict(f=fid, p=json.dumps(proof)),
+                )
             con.execute(
                 text("INSERT INTO runs VALUES (:id,:data)"),
                 dict(id=r["id"], data=json.dumps(r)),
@@ -125,7 +144,16 @@ class Catalogue:
         r["available"] = sorted(available, key=lambda c: (-c["score"], c["id"]))[:10]
         return r
 
-    def fetch(self, topic, reader, age=12, strict=False, limit=3, exclude=()):
+    def fetch(
+        self,
+        topic,
+        reader,
+        age=12,
+        strict=False,
+        limit=3,
+        exclude=(),
+        independent=False,
+    ):
         exclude = set(exclude).union(self._held)
         args = dict(
             t=topic,
@@ -138,6 +166,11 @@ class Catalogue:
              min_age<=:age AND strict_ok>=:s AND NOT EXISTS
              (SELECT 1 FROM history h WHERE h.reader=:r AND h.fact=f.id)
              ORDER BY score DESC,id LIMIT :n"""
+        if independent:
+            sql = sql.replace(
+                "WHERE topic=:t",
+                "WHERE EXISTS (SELECT 1 FROM corroborated p WHERE p.fact=f.id) AND topic=:t",
+            )
         if self.pg:
             # Lock only selected rows against withdrawal. Return successful reservations only.
             args.update(limit=limit, excluded=list(exclude))
@@ -159,7 +192,7 @@ class Catalogue:
                     {"reader_key": int(args["r"][:15], 16)},
                 )
                 rows = con.execute(text(stmt), args).scalars().all()
-            return [json.loads(row) for row in rows]
+                return self._decode(con, rows, independent)
         # SQLite permits a single writer. Queue before acquiring connections.
         with self._writer, self.transaction() as con:
             rows = con.exec_driver_sql(sql, args).all()
@@ -169,7 +202,20 @@ class Catalogue:
                     "INSERT INTO history(reader,fact) VALUES(?,?)",
                     [(args["r"], fid) for fid, _ in chosen],
                 )
-        return [json.loads(data) for _, data in chosen]
+            return self._decode(con, [data for _, data in chosen], independent)
+
+    @staticmethod
+    def _decode(con, rows, independent):
+        result = [json.loads(row) for row in rows]
+        if independent:
+            for c in result:
+                c["publisher_check"] = json.loads(
+                    con.execute(
+                        text("SELECT proof FROM corroborated WHERE fact=:f"),
+                        {"f": c["id"]},
+                    ).scalar_one()
+                )
+        return result
 
     def resolve_topic(self, topic):
         # Cache vocabulary only. Never cache reader history or visibility.

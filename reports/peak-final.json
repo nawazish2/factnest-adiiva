@@ -1,0 +1,73 @@
+{
+  "workers": 3,
+  "topics": {
+    "Cattle": 9,
+    "Moon": 10,
+    "Octopus": 6,
+    "Penguin": 5,
+    "Saturn": 10,
+    "Volcano": 10
+  },
+  "warmup": {
+    "achieved_rps": 300.22778942885105,
+    "client_ms": [
+      1.213375,
+      2.462667,
+      4.215791
+    ],
+    "dispatch_lag_ms": [
+      0.312792,
+      0.6299170000000001,
+      0.945293
+    ],
+    "duration_s": 3,
+    "elapsed_s": 2.997723834,
+    "errors": 0,
+    "nonempty": 810,
+    "nonempty_ms": [
+      0.947,
+      1.847,
+      3.501
+    ],
+    "offered_rps": 300,
+    "repeated_ids": 0,
+    "requests": 900,
+    "server_ms": [
+      0.909,
+      1.825,
+      3.467
+    ]
+  },
+  "results": [
+    {
+      "achieved_rps": 2100.0059543918833,
+      "client_ms": [
+        0.31525,
+        0.983792,
+        20.225292
+      ],
+      "dispatch_lag_ms": [
+        0.031976,
+        0.064566,
+        0.130209
+      ],
+      "duration_s": 60,
+      "elapsed_s": 59.999829875,
+      "errors": 0,
+      "nonempty": 113400,
+      "nonempty_ms": [
+        0.232,
+        0.905,
+        20.242
+      ],
+      "offered_rps": 2100,
+      "repeated_ids": 0,
+      "requests": 126000,
+      "server_ms": [
+        0.229,
+        0.821,
+        19.296
+      ]
+    }
+  ]
+}

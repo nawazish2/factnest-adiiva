@@ -2,6 +2,8 @@
 
 The [current sample](current.jsonl) replays the frozen [extractive run](extract.jsonl) through updated checks. The comparison below uses the original run. Each row includes its source, automated checks, reasons, elapsed-time allocation, cost status and Gemma audit. See [the run manifest](extract-runs.json) for topics with no candidates. Two local alternatives use [Qwen](qwen3.jsonl) and [Llama](llama3.2.jsonl). The run manifests include generator and evaluation usage separately.
 
+See the [validation addendum](VALIDATION.md) for the later independent publisher, compute and peak load experiments.
+
 ## Results
 
 | Method | Proposed | Kept | Topics with keeps | Seconds | Input + output tokens | Supported / kept | Safe / kept | Joint precision proxy | Candidate recall proxy | Eligible rejected |
@@ -49,7 +51,7 @@ One local Uvicorn process with SQLite across six topics. A loopback HTTPX driver
 
 The [original run](load-v1.json) achieved 384.8/s at 500 offered, with 968 ms server p99. The optimized run used cached topic resolution, write-ahead logging with NORMAL synchronization, a single SQLite writer queue and batched history writes. NORMAL synchronization can lose recent commits after power failure. PostgreSQL now serializes each reader’s concurrent requests with a transaction lock and reserves returned IDs in a single statement. Cold starts still scan the small demo catalogue for legacy records affected by new context checks.
 
-At 1,000 offered, the local test stopped because effective throughput including draining fell below 95% of the target. The gap between server and client time includes queuing outside the timed application. The 2,000/s requirement remains unverified. Separate client and server hosts and repeat with PostgreSQL before sizing production. The [two hosted smoke checks](hosted.json) each used 12 sequential fetches across three synthetic readers. The first saw a maximum of 84.435 ms, the later check 13.88 ms. No reader received the same ID twice. On staging, three concurrent requests for the same reader returned six distinct claims. These small checks do not measure hosted capacity.
+At 1,000 offered, the local test stopped because effective throughput including draining fell below 95% of the target. The gap between server and client time includes queuing outside the timed application. A later [Go-driven test](VALIDATION.md) met the local peak requirement. Separate client and server hosts and repeat with PostgreSQL before sizing production. The [two hosted smoke checks](hosted.json) each used 12 sequential fetches across three synthetic readers. The first saw a maximum of 84.435 ms, the later check 13.88 ms. No reader received the same ID twice. On staging, three concurrent requests for the same reader returned six distinct claims. These small checks do not measure hosted capacity.
 
 The load table was captured before the later input validation and PostgreSQL per-reader transaction lock. Its results apply to the measured build only. Narrative observations throughout this report describe the archived experiment. Re-running with new data regenerates the tables. Review the observations before publishing a different run.
 

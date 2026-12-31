@@ -2,7 +2,7 @@
 
 ## Reproduce locally
 
-Run `python -m pytest -q` from the repository root after installing the dependencies listed in the README. The release suite has 56 tests. Test discovery overrides the database URL and uses temporary storage. These tests do not contact a hosted database or assign manual fact labels.
+Run `python -m pytest -q` from the repository root after installing the dependencies listed in the README. The release suite has 61 tests. Test discovery overrides the database URL and uses temporary storage. These tests do not contact a hosted database or assign manual fact labels.
 
 | Area | Reproduced problem | Change and check |
 |---|---|---|
@@ -20,5 +20,5 @@ Run `python -m pytest -q` from the repository root after installing the dependen
 - The hosted AI review returned a support score of 0.9796 on the selected Volcano example. This is a functional test of a known match. It does not measure accuracy.
 - The latest signed-out PostgreSQL check made 12 sequential fetches across three test readers. No ID recurred for a given reader. Server times ranged from 8.829 to 13.88 ms. The earlier run included an 84.435 ms request. See [both measurements](hosted.json).
 - The [load test](load.json) is from the previous local SQLite build. The later PostgreSQL reader lock, validation changes and deployment latency require a fresh isolated load study before relying on that benchmark for capacity.
-- The [evaluation](EVALUATION.md) preserves original model results. A replay keeps the original audit labels and time allocation. Neither the all-in cost constraint nor the 2,000 fetches/s target has been established.
+- The [evaluation](EVALUATION.md) preserves original model results. A replay keeps the original audit labels and time allocation. The newer [validation addendum](VALIDATION.md) reports two successful local peak tests. The all-in cost constraint is still unproven.
 - Docker Compose configuration was validated. Container startup was not tested. The video is a captured API walkthrough from the previous iteration, so new controls and some counts can differ.

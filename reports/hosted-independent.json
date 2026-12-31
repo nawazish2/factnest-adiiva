@@ -1,0 +1,52 @@
+{
+  "topic": "Moon",
+  "run_id": "23b799127c4e41cd84c6564c5ac924e6",
+  "count": 2,
+  "results": [
+    {
+      "id": "661779fe915fde125eb2ef1f5db27274cbc8f20ef579ce42c2354d5dc314357b",
+      "claim": "The Moon is about one-fourth of the width of Earth.",
+      "publisher_check": {
+        "status": "supported",
+        "model": "MobileBERT MNLI",
+        "threshold": 0.9,
+        "errors": [],
+        "checked": 5,
+        "publisher": "NASA",
+        "url": "https://science.nasa.gov/moon/facts/",
+        "retrieved_at": "2026-12-31T13:01:39.143287+00:00",
+        "document_sha256": "8b0315343fe6352aff3262a98bf70384e6692c9ac12839b285e0735089820abc",
+        "sentence_index": 19,
+        "passage_sha256": "64dc25da003c5be01167200b6e5d814317a3af3a6f0c7ba5b29841fdb7947ed2",
+        "score": 0.9104,
+        "overlap": 0.4444,
+        "quantities_match": true,
+        "negation_match": true
+      }
+    },
+    {
+      "id": "6307d9f890dc36d67fa5b35c3cc51cce267cbc74491169eb000915c8f63c2221",
+      "claim": "The gravity on the Moon is one-sixth of the Earth's gravity.",
+      "publisher_check": {
+        "status": "supported",
+        "model": "MobileBERT MNLI",
+        "threshold": 0.9,
+        "errors": [],
+        "checked": 5,
+        "publisher": "NASA",
+        "url": "https://science.nasa.gov/moon/facts/",
+        "retrieved_at": "2026-12-31T13:01:39.143287+00:00",
+        "document_sha256": "8b0315343fe6352aff3262a98bf70384e6692c9ac12839b285e0735089820abc",
+        "sentence_index": 56,
+        "passage_sha256": "17543743dcd832ccdf59109c94cc02bfc644eb6bd50d624d27261bc41da89ae8",
+        "score": 0.9653,
+        "overlap": 0.4615,
+        "quantities_match": true,
+        "negation_match": true
+      }
+    }
+  ],
+  "repeat_count": 0,
+  "unmapped_control": "Penguin",
+  "unmapped_kept": 0
+}

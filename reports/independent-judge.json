@@ -1,0 +1,759 @@
+[
+  {
+    "claim": "The largest of the 300+ species of octopods, the giant octopus Enteroctopus, is large indeed.",
+    "topic": "Octopus",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 8,
+    "seconds": 5.231233334008721,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 312,
+      "eval_count": 13,
+      "total_duration": 5199816583,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "There are about 300 octopod species, of which more than 100 are in the genus Octopus.",
+    "topic": "Octopus",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 6,
+    "seconds": 1.5816787910007406,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 358,
+      "eval_count": 13,
+      "total_duration": 1564267750,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Octopuses have three hearts.",
+    "topic": "Octopus",
+    "status": "no match",
+    "model": "gemma3:4b",
+    "options": 0
+  },
+  {
+    "claim": "Larger species, such as the North Pacific giant octopus, may live for up to five years under suitable circumstances.",
+    "topic": "Octopus",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 8,
+    "seconds": 1.3844389169971691,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 309,
+      "eval_count": 13,
+      "total_duration": 1378599292,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "An octopus trails its eight arms behind it as it swims.",
+    "topic": "Octopus",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 2,
+    "seconds": 1.1341945410094922,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 203,
+      "eval_count": 13,
+      "total_duration": 1129661083,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Some octopods, such as the mimic octopus, can move their arms in ways which copy the movements of other sea creatures.",
+    "topic": "Octopus",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 5,
+    "seconds": 1.5155050409957767,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 344,
+      "eval_count": 13,
+      "total_duration": 1510413708,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "An extinct volcano has not erupted in the past 10,000 years.",
+    "topic": "Volcano",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 3,
+    "seconds": 1.123285458990722,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 221,
+      "eval_count": 13,
+      "total_duration": 1118836875,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Volcanoes are not typically found where two tectonic plates slide past one another.",
+    "topic": "Volcano",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 8,
+    "seconds": 1.358858457999304,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 315,
+      "eval_count": 13,
+      "total_duration": 1354096708,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "The previous record-holder, Mauna Loa in Hawaii, is still the largest volcano on land.",
+    "topic": "Volcano",
+    "status": "supported",
+    "model": "gemma3:4b",
+    "options": 1,
+    "seconds": 1.255771125011961,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 152,
+      "eval_count": 25,
+      "total_duration": 1248551333,
+      "done_reason": "stop"
+    },
+    "publisher": "USGS",
+    "url": "https://pubs.usgs.gov/gip/volc/types.html",
+    "document_sha256": "050f435e9502956cda5a1f48b7b0a43b0c5a9985b3a2aab1e78fb654bde6e92d",
+    "passage_sha256": "526020770c0940c0fa29a153a40003aa2bbfe795bd8a78b68bc191e750380f2c",
+    "sentence_index": 22
+  },
+  {
+    "claim": "Although their sides are typically less steep, shield volcanoes rank among the largest in the world.",
+    "topic": "Volcano",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 4,
+    "seconds": 1.2878777910082135,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 272,
+      "eval_count": 13,
+      "total_duration": 1282347708,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "There are two basic kinds of volcanoes.",
+    "topic": "Volcano",
+    "status": "quantity mismatch",
+    "model": "gemma3:4b",
+    "options": 2,
+    "seconds": 1.329776042010053,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 171,
+      "eval_count": 25,
+      "total_duration": 1325131625,
+      "done_reason": "stop"
+    },
+    "publisher": "USGS",
+    "url": "https://pubs.usgs.gov/gip/volc/types.html",
+    "document_sha256": "050f435e9502956cda5a1f48b7b0a43b0c5a9985b3a2aab1e78fb654bde6e92d",
+    "passage_sha256": "d5c28ac940b5b066b5ec870783a54c4c70dffbee005ba7925ee8d38ea8a0be2d",
+    "sentence_index": 0
+  },
+  {
+    "claim": "The Earth's largest volcano has been discovered.",
+    "topic": "Volcano",
+    "status": "supported",
+    "model": "gemma3:4b",
+    "options": 8,
+    "seconds": 1.6679492080002092,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 311,
+      "eval_count": 25,
+      "total_duration": 1662653250,
+      "done_reason": "stop"
+    },
+    "publisher": "USGS",
+    "url": "https://pubs.usgs.gov/gip/volc/types.html",
+    "document_sha256": "050f435e9502956cda5a1f48b7b0a43b0c5a9985b3a2aab1e78fb654bde6e92d",
+    "passage_sha256": "3ce56c392ebd3c04b41c6712af71abfb36e740c95a0f432ef36b3628d9b4e7c2",
+    "sentence_index": 12
+  },
+  {
+    "claim": "Most volcanoes have a volcanic crater at the top.",
+    "topic": "Volcano",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 8,
+    "seconds": 1.5401712500024587,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 362,
+      "eval_count": 13,
+      "total_duration": 1534749000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Volcanoes are made when two tectonic plates come together.",
+    "topic": "Volcano",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 8,
+    "seconds": 1.4223491250013467,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 313,
+      "eval_count": 13,
+      "total_duration": 1417549500,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Unlike shield volcanoes, stratovolcanoes have a steep profile and periodic eruptions.",
+    "topic": "Volcano",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 3,
+    "seconds": 1.10774050001055,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 218,
+      "eval_count": 13,
+      "total_duration": 1103275041,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Mauna Loa is part of the five volcanoes on Hawaii's 'Big Island'.",
+    "topic": "Volcano",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 2,
+    "seconds": 1.0141210410074564,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 175,
+      "eval_count": 13,
+      "total_duration": 1009875583,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "In the original 1954 film, Godzilla was scaled to be 50 m (164 ft) tall.",
+    "topic": "Godzilla",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 2,
+    "seconds": 1.0579653339955257,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 187,
+      "eval_count": 13,
+      "total_duration": 1053609375,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Godzilla is a fictional giant monster, or kaiju, who first appeared in the 1954 Japanese movie of the same name.",
+    "topic": "Godzilla",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 4,
+    "seconds": 1.1854138750059064,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 256,
+      "eval_count": 13,
+      "total_duration": 1180626417,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall.",
+    "topic": "Godzilla",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 2,
+    "seconds": 1.0351027919969056,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 182,
+      "eval_count": 13,
+      "total_duration": 1030695125,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "In Godzilla (2014), the character was portrayed entirely via CGI.",
+    "topic": "Godzilla",
+    "status": "no match",
+    "model": "gemma3:4b",
+    "options": 0
+  },
+  {
+    "claim": "Reporters noted that Shinjuku's ward has been flattened by Godzilla in three Toho movies.",
+    "topic": "Godzilla",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 6,
+    "seconds": 1.7591088750050403,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 284,
+      "eval_count": 23,
+      "total_duration": 1752171709,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Ten more astronauts landed on the moon between 1969 and 1972.",
+    "topic": "Moon",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 6,
+    "seconds": 1.3738482500048121,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 316,
+      "eval_count": 13,
+      "total_duration": 1369009042,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Because it is smaller, the Moon has only 1/6 of the gravity on Earth.",
+    "topic": "Moon",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 8,
+    "seconds": 1.6459632920013973,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 286,
+      "eval_count": 23,
+      "total_duration": 1641195542,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Humans finally landed on the Moon on July 21, 1969.",
+    "topic": "Moon",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 2,
+    "seconds": 1.0439592500042636,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 174,
+      "eval_count": 13,
+      "total_duration": 1038955459,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "As of 2025's first quarter, there is no time standard on the Moon.",
+    "topic": "Moon",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 8,
+    "seconds": 1.2987152910063742,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 292,
+      "eval_count": 13,
+      "total_duration": 1294064625,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Then divide that number by the average length of a moon month (29.53059 days).",
+    "topic": "Moon",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 3,
+    "seconds": 1.1106420420110226,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 225,
+      "eval_count": 13,
+      "total_duration": 1106318917,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "The Moon is about one-fourth of the width of Earth.",
+    "topic": "Moon",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 8,
+    "seconds": 1.3415110420028213,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 271,
+      "eval_count": 14,
+      "total_duration": 1337168375,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "The last spaceship to land on the Moon was Apollo 17.",
+    "topic": "Moon",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 1,
+    "seconds": 0.9309299579908838,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 154,
+      "eval_count": 13,
+      "total_duration": 926692250,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "The robots were the first man-made objects to touch the Moon.",
+    "topic": "Moon",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 2,
+    "seconds": 1.1175883749965578,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 199,
+      "eval_count": 13,
+      "total_duration": 1113216791,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "The gravity on the Moon is one-sixth of the Earth's gravity.",
+    "topic": "Moon",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 8,
+    "seconds": 1.3906337920052465,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 302,
+      "eval_count": 13,
+      "total_duration": 1385648833,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Even though the Moon's gravity is weaker than the Earth's gravity, it is still there.",
+    "topic": "Moon",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 8,
+    "seconds": 1.7628465830057394,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 307,
+      "eval_count": 23,
+      "total_duration": 1758319875,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "The rumen is the largest chamber in a ruminant's stomach, and in cattle it can hold up to 50 gallons feed.",
+    "topic": "Cattle",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 3,
+    "seconds": 1.1966360829974292,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 230,
+      "eval_count": 13,
+      "total_duration": 1191984416,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Cattle have been domesticated for about 9,000 years.",
+    "topic": "Cattle",
+    "status": "quantity mismatch",
+    "model": "gemma3:4b",
+    "options": 1,
+    "seconds": 1.2256538340006955,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 139,
+      "eval_count": 25,
+      "total_duration": 1218826833,
+      "done_reason": "stop"
+    },
+    "publisher": "Smithsonian National Zoo",
+    "url": "https://nationalzoo.si.edu/animals/cow",
+    "document_sha256": "d2affcc9982d1380244a2dc7e267d9dc71caa1e32044c21341dba58b13da369c",
+    "passage_sha256": "0bd78829a6508afbbbb4a774498cbb45246ae909ff6a02bb5195c591bac99012",
+    "sentence_index": 39
+  },
+  {
+    "claim": "Bones from cattle can be made into knife handles or napkin rings.",
+    "topic": "Cattle",
+    "status": "supported",
+    "model": "gemma3:4b",
+    "options": 1,
+    "seconds": 1.2363305409962777,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 151,
+      "eval_count": 25,
+      "total_duration": 1231444333,
+      "done_reason": "stop"
+    },
+    "publisher": "Smithsonian National Zoo",
+    "url": "https://nationalzoo.si.edu/animals/cow",
+    "document_sha256": "d2affcc9982d1380244a2dc7e267d9dc71caa1e32044c21341dba58b13da369c",
+    "passage_sha256": "aa93dba73858e5ad514b4a384cdec4be6aae31ef20933925c69a8f9f31e10441",
+    "sentence_index": 31
+  },
+  {
+    "claim": "Cattle are large grazing animals with two-toed or cloven hooves and a four-chambered stomach.",
+    "topic": "Cattle",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 5,
+    "seconds": 1.1912099170003785,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 245,
+      "eval_count": 13,
+      "total_duration": 1186204542,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "The word cattle has been used in English for about 1,000 years and the meaning has changed.",
+    "topic": "Cattle",
+    "status": "quantity mismatch",
+    "model": "gemma3:4b",
+    "options": 1,
+    "seconds": 1.2419243749900488,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 148,
+      "eval_count": 25,
+      "total_duration": 1237713125,
+      "done_reason": "stop"
+    },
+    "publisher": "Smithsonian National Zoo",
+    "url": "https://nationalzoo.si.edu/animals/cow",
+    "document_sha256": "d2affcc9982d1380244a2dc7e267d9dc71caa1e32044c21341dba58b13da369c",
+    "passage_sha256": "0bd78829a6508afbbbb4a774498cbb45246ae909ff6a02bb5195c591bac99012",
+    "sentence_index": 39
+  },
+  {
+    "claim": "Cattle can be horned or hornless, depending on the breed.",
+    "topic": "Cattle",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 8,
+    "seconds": 1.3594359999988228,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 300,
+      "eval_count": 13,
+      "total_duration": 1354833500,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Unlike a horse, cattle do not have any upper front teeth.",
+    "topic": "Cattle",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 2,
+    "seconds": 1.0475097090093186,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 165,
+      "eval_count": 13,
+      "total_duration": 1043037167,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Cattle are the most common type of large domesticated hoofed animals.",
+    "topic": "Cattle",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 4,
+    "seconds": 1.0150057919963729,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 192,
+      "eval_count": 13,
+      "total_duration": 1010680375,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Cattle are ruminants which mean they have a stomach with several chambers which helps digest their food more efficiently.",
+    "topic": "Cattle",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 3,
+    "seconds": 1.102123250006116,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 204,
+      "eval_count": 13,
+      "total_duration": 1097560083,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Ganesha is a very popular god in Hindu Religion, and is one of the most worshipped.",
+    "topic": "Ganesha",
+    "status": "no match",
+    "model": "gemma3:4b",
+    "options": 0
+  },
+  {
+    "claim": "Ganesha is one of a number of Hindu deities who consequently reached foreign lands.",
+    "topic": "Ganesha",
+    "status": "no match",
+    "model": "gemma3:4b",
+    "options": 0
+  },
+  {
+    "claim": "Virat Kohli (born 5 November 1988 in Delhi) is an Indian cricketer who plays as a right-handed top-order batter.",
+    "topic": "Virat Kohli",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 2,
+    "seconds": 1.175948874995811,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 210,
+      "eval_count": 13,
+      "total_duration": 1166606000,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Virat Kohli (born 5 November 1988) is an Indian international cricketer and former all-format captain of the Indian national team.",
+    "topic": "Virat Kohli",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 3,
+    "seconds": 1.2867599579913076,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 272,
+      "eval_count": 13,
+      "total_duration": 1281787833,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "The first public clinic was established in Bangalore Fort in 1835, and a small hospital was added in 1839 in the Pete area.",
+    "topic": "Bangalore",
+    "status": "no match",
+    "model": "gemma3:4b",
+    "options": 0
+  },
+  {
+    "claim": "Bangalore is more famous for its climatic conditions.",
+    "topic": "Bangalore",
+    "status": "supported",
+    "model": "gemma3:4b",
+    "options": 1,
+    "seconds": 1.2273186250095023,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 136,
+      "eval_count": 25,
+      "total_duration": 1221202625,
+      "done_reason": "stop"
+    },
+    "publisher": "Bangalore Rural District",
+    "url": "https://bangalorerural.nic.in/en/history/",
+    "document_sha256": "73a5d25a6ea0b166bc7ff70ee68dbe4c3b064667bdb771989b6866c77c4c02d3",
+    "passage_sha256": "9a5b45adcb533c8c239915e102782458c46fd950fc2ae9701e375f71bb56e2f9",
+    "sentence_index": 14
+  },
+  {
+    "claim": "The Bangalore Military School was established in 1945.",
+    "topic": "Bangalore",
+    "status": "no match",
+    "model": "gemma3:4b",
+    "options": 0
+  },
+  {
+    "claim": "The Bangalore railway division was established in 1971.",
+    "topic": "Bangalore",
+    "status": "no match",
+    "model": "gemma3:4b",
+    "options": 0
+  },
+  {
+    "claim": "The \"Bangalore Literature Festival\" is an annual literary event organised since 2012.",
+    "topic": "Bangalore",
+    "status": "no match",
+    "model": "gemma3:4b",
+    "options": 0
+  },
+  {
+    "claim": "The Bangalore Amateur Radio Club, an amateur radio club was established in 1959.",
+    "topic": "Bangalore",
+    "status": "no match",
+    "model": "gemma3:4b",
+    "options": 0
+  },
+  {
+    "claim": "Around 1860, the English newspaper Bangalore Herald and Kannada newspaper Mysore Vrittanta Bodhini started circulation in Bengaluru.",
+    "topic": "Bangalore",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 1,
+    "seconds": 0.9547345409955597,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 155,
+      "eval_count": 13,
+      "total_duration": 950330250,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Water supply is provided by the Bangalore Water Supply and Sewerage Board (BWSSB), which was established in 1964.",
+    "topic": "Bangalore",
+    "status": "no match",
+    "model": "gemma3:4b",
+    "options": 0
+  },
+  {
+    "claim": "The Bangalore Central Prison located at Parappana Agrahara, was established in 1997, and is the major prison in the city.",
+    "topic": "Bangalore",
+    "status": "unresolved",
+    "model": "gemma3:4b",
+    "options": 2,
+    "seconds": 1.0366974170028698,
+    "usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 182,
+      "eval_count": 13,
+      "total_duration": 1032444583,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "claim": "Ramayya established the Bangalore Press in 1927 and launched the Kannada newspaper Tayi Nadu and English newspaper Daily News later.",
+    "topic": "Bangalore",
+    "status": "no match",
+    "model": "gemma3:4b",
+    "options": 0
+  }
+]

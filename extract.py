@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -14,7 +15,11 @@ def extract(t):
     selected = []
     for lang in ["simple", "en"]:
         filename = Path(__file__).parent / "fixtures" / f"{t}-{lang}.json"
-        d = json.loads(filename.read_text()) if filename.exists() else source(t, lang)
+        d = (
+            json.loads(filename.read_text())
+            if filename.exists() and not os.getenv("FRESH_SOURCES")
+            else source(t, lang)
+        )
         if not d:
             continue
         lines = [

@@ -1,5 +1,9 @@
 # FactNest
 
+[Independent evidence, peak load and compute results](reports/VALIDATION.md) · [Live verification record](reports/hosted-independent.json)
+
+Try **Moon** with **Require independent publisher support** enabled. Generate, inspect the publisher link, then fetch with the same setting. An unsupported topic can return no matches. Standard mode uses Wikipedia and the optional review button.
+
 [Four-page design note](FactNest-design.pdf) · [API walkthrough](FactNest-demo.mp4) · [Measured evaluation](reports/EVALUATION.md) · [Primary JSONL](reports/current.jsonl) · [Topic manifest](reports/extract-runs.json)
 
 [Open the reviewer demo](https://factnest-adiiva.vercel.app) · [API documentation](https://factnest-adiiva.vercel.app/docs) · [Benchmark data](reports/summary.json) · [Load test](reports/load.json)

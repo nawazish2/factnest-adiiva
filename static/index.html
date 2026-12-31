@@ -12,7 +12,9 @@
 <header><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#154e40"/><ellipse cx="20" cy="21" rx="7" ry="10" fill="#e5efad" transform="rotate(-20 20 21)"/><ellipse cx="31" cy="23" rx="5" ry="8" fill="#f6b36e"/><path d="M8 24Q24 36 40 24M11 30Q24 42 37 30" fill="none" stroke="white" stroke-width="2.5"/></svg>FactNest</div><nav><button class="on">Generate</button><button>Catalogue</button><button>Benchmarks</button></nav></header>
 <main><section><div class="tag" id="eyebrow">01 / Source explorer</div><h1 id="title">Where did that fact come from?</h1><p class="sub" id="intro"></p>
 <div id="controls"><form><input id="topic" aria-label="Topic" value="Octopus" maxlength="64" required><button class="go">Generate facts →</button></form>
-<div class="tools" id="samples"></div><div class="row" id="settings" hidden><label>Reader <input id="reader" value="Reader A" maxlength="60"></label><label>Age <select id="age"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option></select></label><label>Safety <select id="safety"><option>Standard</option><option>Strict</option></select></label><button id="newreader">New reader</button></div></div></section>
+<div class="tools" id="samples"></div>
+<div style="margin-top:16px"><label><input id="independent" type="checkbox"> Require independent publisher support</label>
+<div class="sub">Try Moon. Only claims matched to another publisher will qualify. Generate with this setting before fetching.</div></div><div class="row" id="settings" hidden><label>Reader <input id="reader" value="Reader A" maxlength="60"></label><label>Age <select id="age"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option></select></label><label>Safety <select id="safety"><option>Standard</option><option>Strict</option></select></label><button id="newreader">New reader</button></div></div></section>
 <div class="row"><div role="status" id="status"></div><div id="tabs" class="tools"></div></div><div id="cards"></div>
 </main><footer>FactNest · Research prototype for reviewers. Automated checks can miss errors. <span id="store"></span><br>Excerpts from <a href="https://simple.wikipedia.org/">Simple English</a> and <a href="https://en.wikipedia.org/">English Wikipedia</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Formatting and citations removed. <a href="/docs">API docs</a></footer>
 <script>
@@ -20,13 +22,19 @@ const $=s=>document.querySelector(s), cards=$('#cards'),statusBox=$('#status'),t
 let mode=0,version=0;
 function el(parent,tag,value,cls=''){let x=document.createElement(tag);x.textContent=value;x.className=cls;parent.append(x);return x}
 function button(parent,label,fn){let b=el(parent,'button',label);b.onclick=fn;return b}
+function showPublisher(parent,r){
+ const box=el(parent,'div','','review');
+ el(box,'strong',r.status==='supported'?'Independent match · '+r.publisher:'Outside publisher · '+r.status);
+ if(r.url){el(box,'div','Support score '+r.score.toFixed(3)+' · '+r.checked+' passages compared','sub');let a=el(box,'a','Inspect '+r.publisher+' ↗');a.href=r.url;a.target='_blank';a.rel='noopener'}
+ if(r.errors?.length)el(box,'div','Some publisher pages were unavailable.','sub');
+}
 function reviewControl(parent,c){
  const result=el(parent,'div','','review');
  const check=button(result,'Cross-check with AI',async()=>{
    check.disabled=true;check.textContent='Comparing passages…';
    try{
      const r=await request('/facts/'+c.id+'/review',{});
-     result.replaceChildren();
+     result.replaceChildren();if(r.publisher_check)showPublisher(result,r.publisher_check);
      el(result,'strong',r.status==='supported'?'Second passage supports this claim':r.status==='no match'?'No related passage found':'Second check inconclusive');
      if(r.excerpt){
        el(result,'blockquote',r.excerpt);
@@ -43,7 +51,7 @@ function render(rows){cards.replaceChildren();for(let c of rows){
  el(row,'span',c.status==='kept'?'✓ Kept':'Rejected','badge '+(c.status==='kept'?'':'bad'));
  el(row,'small',c.status==='kept'?c.topic+' · Ages '+c.min_age+'–12':c.topic);
  el(a,'p',c.fact);if(c.reasons.length)el(a,'small',c.reasons.join(' · '));
- if(c.id && c.status==='kept')reviewControl(a,c);let d=el(a,'details','');el(d,'summary','Evidence & checks');let checks=el(d,'div','','checks');
+ if(c.publisher_check)showPublisher(a,c.publisher_check);else if(c.id && c.status==='kept')reviewControl(a,c);let d=el(a,'details','');el(d,'summary','Evidence & checks');let checks=el(d,'div','','checks');
  for(let [k,v] of Object.entries(c.checks))el(checks,'span',(v?'✓ ':'× ')+k,'badge '+(v?'':'bad'));
  if(c.evidence){el(d,'blockquote',c.evidence.text);let link=el(d,'a','Read source ↗');link.href=c.evidence.url;link.target='_blank';link.rel='noopener';el(d,'div','Retrieved '+c.evidence.at.slice(0,10)+' · '+c.model,'sub')}
  if(c.run_id){let log=el(d,'a','Original run ↗');log.href='/runs/'+c.run_id;log.target='_blank';log.rel='noopener';}
@@ -73,7 +81,7 @@ function setResults(data){
  function show(list,active){
    tabs.querySelectorAll('button').forEach(b=>{if(b===available||b===dropped)b.setAttribute('aria-pressed',String(b===active))});
    render(list);
-   if(!list.length)el(cards,'div',active===dropped?'No rejected candidates.':data.candidates.length?'No candidates passed all checks. See the rejection reasons.':'No usable evidence. No facts were added.','note');
+   if(!list.length)el(cards,'div',active===dropped?'No rejected candidates.':data.candidates.length?'No candidates passed all required checks. See the rejection reasons.':'No usable evidence. No facts were added.','note');
  }
  const available=button(tabs,'Available '+accepted.length,()=>show(accepted,available));
  const dropped=button(tabs,'Rejected '+rejected.length,()=>show(rejected,dropped));
@@ -87,9 +95,9 @@ async function submit(e){
  const reader=$('#reader').value.trim();
  if(!topic.value.trim()||(mode&&!reader)){reset();statusBox.textContent='Please enter a topic and a reader ID.';return}
  reset();const id=version;busy(true);
- statusBox.textContent=mode?'Checking reader history…':'Checking source passages…';
+ statusBox.textContent=mode?'Checking reader history…':$('#independent').checked?'Comparing independent publisher passages…':'Checking source passages…';
  try{
-   const data={topic:topic.value.trim()};
+   const data={topic:topic.value.trim(),independent:$('#independent').checked};
    if(mode)Object.assign(data,{reader,age:+$('#age').value,strict:$('#safety').selectedIndex===1});
    const r=await request(mode?'/fetch':'/runs',data);
    if(id!==version)return;
@@ -110,7 +118,7 @@ async function submit(e){
 }
 async function select(i){mode=i;let id=++version;document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j));$('#controls').hidden=i===2;$('#settings').hidden=i!==1;
  $('#eyebrow').textContent=['01 / Source explorer','02 / Reader history','03 / Method comparison'][i];$('#title').textContent=['Where did that fact come from?','What’s new for this reader?','How did the models compare?'][i];
- $('#intro').textContent=['Select up to ten sentences from Wikipedia. Use MobileBERT to cross-check a saved fact against another edition. Inspect the evidence and rejected candidates.','Fetch up to three unseen facts from generated topics. Change readers to compare results.','Ten topics, two local language models and the live extractive method. Gemma assessed passage support and safety. This measures agreement with a source, not independent truth.'][i];
+ $('#intro').textContent=['Select up to ten sentences from Wikipedia. Use MobileBERT to cross-check a saved fact against another publisher and edition. Inspect the evidence and rejected candidates.','Fetch up to three unseen facts from generated topics. Change readers to compare results.','Ten topics, two local language models and the live extractive method. Gemma assessed passage support and safety. This measures agreement with a source, not independent truth.'][i];
  $('.go').textContent=i?'Fetch facts →':'Generate facts →';statusBox.textContent='';cards.replaceChildren();tabs.replaceChildren();
  if(i===2){let report;try{report=await request('/report')}catch(err){if(id===version)statusBox.textContent=err.message;return}if(id!==version)return;for(let [model,m] of Object.entries(report)){let a=el(cards,'article','');el(a,'h2',model==='extract'?'Extractive · live method':model);el(a,'p',m.kept+' kept from '+m.candidates+' candidates');el(a,'div',m.seconds+' s total · '+m.empty+' empty topics');if(m.kept_audited)el(a,'div',m.joint+' of '+m.kept_audited+' audited kept facts supported and safe by Gemma');if(m.eligible)el(a,'div',m.eligible_kept+' of '+m.eligible+' eligible candidates retained');el(a,'div',m.tokens+' generator tokens · $0 API fees');let d=el(a,'details','');el(d,'summary','Pass counts by check');for(const [check,n] of Object.entries(m.passes))el(d,'div',check+' · '+n+' / '+m.candidates);el(a,'small','Local electricity and hardware costs excluded. Kept counts measure yield, not accuracy.')}if(!cards.children.length)statusBox.textContent='Benchmark report pending.'}
 }
@@ -121,6 +129,6 @@ try{initial=localStorage.getItem('demo-reader')}catch{}
 $('#reader').value=initial||freshReader();
 remember($('#reader').value);
 $('#newreader').onclick=()=>{reset();$('#reader').value=freshReader();remember($('#reader').value);statusBox.textContent='New reader ready. Fetch to see their first facts.'};
-for(let field of [topic,$('#reader'),$('#age'),$('#safety')])field.addEventListener('input',reset);
+for(let field of [topic,$('#independent'),$('#reader'),$('#age'),$('#safety')])field.addEventListener('input',reset);
 request('/health').then(r=>$('#store').textContent=r.storage==='SQLite'?'Local SQLite catalogue.':'Persistent PostgreSQL catalogue.').catch(()=>$('#store').textContent='Service status unavailable.');
 </script></html>

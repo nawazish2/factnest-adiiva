@@ -1,0 +1,327 @@
+{
+  "cold_standard": {
+    "elapsed_s": 2.628580749995308,
+    "cpu_s": 1.09249,
+    "whole_device_wh": null,
+    "telemetry": [
+      {
+        "t": -0.0001,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 0.5981,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 1.1237,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 1.6589,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 2.1792,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 2.6397,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      }
+    ],
+    "topics": [
+      {
+        "topic": "Octopus",
+        "count": 14,
+        "kept": 6,
+        "seconds": 0.680344458000036,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Volcano",
+        "count": 14,
+        "kept": 10,
+        "seconds": 0.6682419159915298,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Mercury",
+        "count": 0,
+        "kept": 0,
+        "seconds": 2.9749993700534105e-05,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Godzilla",
+        "count": 18,
+        "kept": 5,
+        "seconds": 1.319278791997931,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Moon",
+        "count": 14,
+        "kept": 10,
+        "seconds": 0.6716114159935387,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Cattle",
+        "count": 14,
+        "kept": 9,
+        "seconds": 0.6411813750019064,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Ganesha",
+        "count": 21,
+        "kept": 2,
+        "seconds": 1.114951417010161,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Virat Kohli",
+        "count": 28,
+        "kept": 2,
+        "seconds": 1.3727555410005152,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Bangalore",
+        "count": 22,
+        "kept": 10,
+        "seconds": 1.315276499997708,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Zorvathia",
+        "count": 0,
+        "kept": 0,
+        "seconds": 0.7195541660039453,
+        "comparison_count": 0,
+        "retry_count": 0
+      }
+    ],
+    "workers": 4,
+    "process_peak_bytes": 132366336,
+    "kept": 54,
+    "candidates": 145,
+    "provider_usd": 0,
+    "battery_distinct_samples": 1,
+    "electricity_bill_usd": null,
+    "all_in_actual_usd": null,
+    "cloud_scenario": {
+      "cpu_usd": 6.48e-05,
+      "memory_usd": 6.750000000000001e-06,
+      "requests_usd": 4e-06,
+      "per_1000_kept": 0.0013990740740740743
+    }
+  },
+  "cold_external": {
+    "elapsed_s": 5.280158167006448,
+    "cpu_s": 3.1465080000000003,
+    "whole_device_wh": null,
+    "telemetry": [
+      {
+        "t": -0.0001,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 0.5299,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 1.0678,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 1.5839,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 2.1114,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 2.6399,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 3.1603,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 3.7145,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 4.2576,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 4.7997,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      },
+      {
+        "t": 5.2938,
+        "mv": 11901,
+        "ma": -399,
+        "external": false,
+        "watts": 4.748499
+      }
+    ],
+    "topics": [
+      {
+        "topic": "Octopus",
+        "count": 14,
+        "kept": 0,
+        "seconds": 2.1813888330070768,
+        "comparison_count": 13,
+        "retry_count": 0
+      },
+      {
+        "topic": "Volcano",
+        "count": 14,
+        "kept": 0,
+        "seconds": 3.826997999989544,
+        "comparison_count": 35,
+        "retry_count": 0
+      },
+      {
+        "topic": "Mercury",
+        "count": 0,
+        "kept": 0,
+        "seconds": 3.512500552460551e-05,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Godzilla",
+        "count": 18,
+        "kept": 0,
+        "seconds": 1.5225488750002114,
+        "comparison_count": 10,
+        "retry_count": 0
+      },
+      {
+        "topic": "Moon",
+        "count": 14,
+        "kept": 1,
+        "seconds": 1.495372707999195,
+        "comparison_count": 31,
+        "retry_count": 0
+      },
+      {
+        "topic": "Cattle",
+        "count": 14,
+        "kept": 0,
+        "seconds": 1.7336833750014193,
+        "comparison_count": 18,
+        "retry_count": 0
+      },
+      {
+        "topic": "Ganesha",
+        "count": 21,
+        "kept": 0,
+        "seconds": 1.496552625001641,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Virat Kohli",
+        "count": 28,
+        "kept": 0,
+        "seconds": 1.7388870830036467,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Bangalore",
+        "count": 22,
+        "kept": 0,
+        "seconds": 2.257598957992741,
+        "comparison_count": 4,
+        "retry_count": 0
+      },
+      {
+        "topic": "Zorvathia",
+        "count": 0,
+        "kept": 0,
+        "seconds": 0.7820290830131853,
+        "comparison_count": 0,
+        "retry_count": 0
+      }
+    ],
+    "workers": 4,
+    "process_peak_bytes": 252461056,
+    "kept": 1,
+    "candidates": 145,
+    "provider_usd": 0,
+    "battery_distinct_samples": 1,
+    "electricity_bill_usd": null,
+    "all_in_actual_usd": null,
+    "cloud_scenario": {
+      "cpu_usd": 0.0001272,
+      "memory_usd": 1.325e-05,
+      "requests_usd": 4e-06,
+      "per_1000_kept": 0.14445
+    }
+  }
+}

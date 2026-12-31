@@ -1,0 +1,542 @@
+{
+  "cold_standard": {
+    "elapsed_s": 8.472636958002113,
+    "cpu_s": 1.417274,
+    "whole_device_wh": null,
+    "telemetry": [
+      {
+        "t": -0.0001,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 0.5301,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 1.0513,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 1.5721,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 2.0988,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 2.6319,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 3.1537,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 3.6785,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 4.2159,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 4.7574,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 5.2869,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 5.8156,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 6.3535,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 6.8889,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 7.4057,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 7.9478,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 8.4869,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 8.5059,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      }
+    ],
+    "topics": [
+      {
+        "topic": "Octopus",
+        "count": 14,
+        "kept": 6,
+        "seconds": 0.5466446250065928,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Volcano",
+        "count": 14,
+        "kept": 10,
+        "seconds": 0.4363402079907246,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Mercury",
+        "count": 0,
+        "kept": 0,
+        "seconds": 3.0417009838856757e-05,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Godzilla",
+        "count": 18,
+        "kept": 5,
+        "seconds": 1.1404184580023866,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Moon",
+        "count": 14,
+        "kept": 10,
+        "seconds": 0.5126024159981171,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Cattle",
+        "count": 14,
+        "kept": 9,
+        "seconds": 0.4277801660064142,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Ganesha",
+        "count": 21,
+        "kept": 2,
+        "seconds": 1.2818239170010202,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Virat Kohli",
+        "count": 28,
+        "kept": 2,
+        "seconds": 1.3099781660130247,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Bangalore",
+        "count": 22,
+        "kept": 10,
+        "seconds": 1.379629124989151,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Zorvathia",
+        "count": 0,
+        "kept": 0,
+        "seconds": 1.43233229200996,
+        "comparison_count": 0,
+        "retry_count": 0
+      }
+    ],
+    "kept": 54,
+    "candidates": 145,
+    "provider_usd": 0,
+    "workers": 1,
+    "battery_distinct_samples": 1,
+    "electricity_bill_usd": null,
+    "all_in_actual_usd": null,
+    "cloud_scenario": {
+      "cpu_usd": 0.000204,
+      "memory_usd": 2.125e-05,
+      "requests_usd": 4e-06,
+      "per_1000_kept": 0.00424537037037037
+    }
+  },
+  "cold_external": {
+    "elapsed_s": 14.967100916008349,
+    "cpu_s": 3.713591,
+    "whole_device_wh": null,
+    "telemetry": [
+      {
+        "t": -0.0001,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 0.5233,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 1.0602,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 1.5781,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 2.0975,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 2.6396,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 3.1696,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 3.7046,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 4.2399,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 4.7812,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 5.3217,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 5.8469,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 6.3972,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 6.917,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 7.4409,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 7.9824,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 8.4994,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 9.0514,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 9.5891,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 10.1255,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 10.6494,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 11.1892,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 11.7323,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 12.2593,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 12.7908,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 13.3387,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 13.8851,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 14.4284,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 14.9692,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      },
+      {
+        "t": 14.9902,
+        "mv": 11873,
+        "ma": -379,
+        "external": false,
+        "watts": 4.499867
+      }
+    ],
+    "topics": [
+      {
+        "topic": "Octopus",
+        "count": 14,
+        "kept": 0,
+        "seconds": 2.3035700839973288,
+        "comparison_count": 13,
+        "retry_count": 0
+      },
+      {
+        "topic": "Volcano",
+        "count": 14,
+        "kept": 0,
+        "seconds": 3.3742700000002515,
+        "comparison_count": 35,
+        "retry_count": 0
+      },
+      {
+        "topic": "Mercury",
+        "count": 0,
+        "kept": 0,
+        "seconds": 3.949999518226832e-05,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Godzilla",
+        "count": 18,
+        "kept": 0,
+        "seconds": 1.6682527079974534,
+        "comparison_count": 10,
+        "retry_count": 0
+      },
+      {
+        "topic": "Moon",
+        "count": 14,
+        "kept": 1,
+        "seconds": 1.2484097499982454,
+        "comparison_count": 31,
+        "retry_count": 0
+      },
+      {
+        "topic": "Cattle",
+        "count": 14,
+        "kept": 0,
+        "seconds": 0.675993541997741,
+        "comparison_count": 18,
+        "retry_count": 0
+      },
+      {
+        "topic": "Ganesha",
+        "count": 21,
+        "kept": 0,
+        "seconds": 1.6697303340042708,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Virat Kohli",
+        "count": 28,
+        "kept": 0,
+        "seconds": 1.3189522079919698,
+        "comparison_count": 0,
+        "retry_count": 0
+      },
+      {
+        "topic": "Bangalore",
+        "count": 22,
+        "kept": 0,
+        "seconds": 1.8758647499926155,
+        "comparison_count": 4,
+        "retry_count": 0
+      },
+      {
+        "topic": "Zorvathia",
+        "count": 0,
+        "kept": 0,
+        "seconds": 0.827988083998207,
+        "comparison_count": 0,
+        "retry_count": 0
+      }
+    ],
+    "kept": 1,
+    "candidates": 145,
+    "provider_usd": 0,
+    "workers": 1,
+    "battery_distinct_samples": 1,
+    "electricity_bill_usd": null,
+    "all_in_actual_usd": null,
+    "cloud_scenario": {
+      "cpu_usd": 0.00036,
+      "memory_usd": 3.7500000000000003e-05,
+      "requests_usd": 4e-06,
+      "per_1000_kept": 0.4015
+    }
+  }
+}

@@ -207,6 +207,7 @@ reasons = {
     "clear": "Must name subject in one standalone sentence of at most 140 characters",
     "neutral": "Politics or unattributed belief",
     "new": "Duplicate claim",
+    "independent": "No qualifying independent publisher match",
 }
 
 
