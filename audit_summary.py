@@ -47,7 +47,9 @@ def summary():
                 "energy_measured": record["measured_energy"],
             }
         )
+    seed = read("peak-volume")["seed"]
     return {
+        "load_seed": {k: seed[k] for k in ("active", "topics", "histories")},
         "topics": topics,
         "batches": batches,
         "hours": [a["active_hours"] for a in bills["volume"]["allocations"]],

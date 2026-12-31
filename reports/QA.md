@@ -1,4 +1,4 @@
-# Release checks • 31 December 2026
+# Release checks • 1 January 2027
 
 See the [latest measurements and changes](RELEASE.md) for the updated prototype. Earlier results below retain their original scope.
 
@@ -20,7 +20,9 @@ Run `python -m pytest -q` from the repository root after installing the dependen
 ## Evidence and boundaries
 
 - The hosted AI review returned a support score of 0.9796 on the selected Volcano example. This is a functional test of a known match. It does not measure accuracy.
-- The latest signed-out PostgreSQL check made 12 sequential fetches across three test readers. No ID recurred for a given reader. Server times ranged from 8.829 to 13.88 ms. The earlier run included an 84.435 ms request. See [both measurements](hosted.json).
+- The [public smoke test](../live_smoke.py) on 1 January made 12 sequential fetches across three test readers. No ID recurred for a given reader. Server times ranged from 11.03 to 18.664 ms. These sequential requests do not establish peak latency. [Prior measurements](hosted.json) include an 84.435 ms request.
 - The [load test](load.json) is from the previous local SQLite build. The later PostgreSQL reader lock, validation changes and deployment latency require a fresh isolated load study before relying on that benchmark for capacity.
 - The [evaluation](EVALUATION.md) preserves original model results. A replay keeps the original audit labels and time allocation. The newer [validation addendum](VALIDATION.md) reports two successful local peak tests. The all-in cost constraint is still unproven.
-- Docker Compose configuration was validated. Container startup was not tested. The updated video combines a fresh local Saturn run with captured public publisher reviews and the isolated peak test. It uses captions and API records. The public catalogue may already contain facts from earlier runs.
+- Docker Compose configuration was validated. Container startup was not tested.
+- The [walkthrough](DEMO.md) uses a fresh local catalogue. Saturn produced 14 candidates, ten published facts and four rejections. Two fetches for one reader yielded six distinct IDs. The public catalogue may already contain saved facts.
+- At 320 pixels wide the target table fit its 248-pixel container without horizontal scrolling. Changing device life from 6,000 to 2,000 hours updated both fresh-source figures from $0.0037507 to $0.0111926 per 1,000 kept facts. These are local allocations.

@@ -2193,3 +2193,18 @@ footer a:hover {
     scroll-behavior: auto !important;
   }
 }
+
+@media (max-width: 700px) {
+  .targets-box td {
+    white-space: normal;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .targets-box td::before {
+    flex-shrink: 0;
+  }
+  .targets-box td:first-child {
+    text-align: left;
+  }
+}

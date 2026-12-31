@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_screen_matches_frozen_reports():
     audit = json.loads((ROOT / "static/audit.json").read_text())
     assert audit == summary()
+    seed = read("peak-volume")["seed"]
+    assert audit["load_seed"] == {
+        key: seed[key] for key in ("active", "topics", "histories")
+    }
     totals = sum((Counter(t) for t in audit["topics"].values()), Counter())
     review = read("sample-review")["summary"]
     assert totals["total"] == review["candidates"] == review["rated"]
@@ -69,3 +73,33 @@ def test_ten_topic_replay_and_delivery(tmp_path, monkeypatch):
             assert {r["id"] for r in again["available"]} == {
                 r["id"] for r in sample if r["topic"] == name and r["status"] == "kept"
             }
+
+
+def test_reviewer_shortcuts(tmp_path, monkeypatch):
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("GENERATOR", "extractive")
+    monkeypatch.delenv("FRESH_SOURCES", raising=False)
+    monkeypatch.setattr(
+        main, "db", Catalogue("sqlite:///" + str(tmp_path / "cases.db"))
+    )
+    with TestClient(main.app) as api:
+        ambiguous = (
+            api.post("/runs", json={"topic": "Mercury"}).raise_for_status().json()
+        )
+        assert len(ambiguous["choices"]) == 3 and not ambiguous["candidates"]
+        for topic, resolved in (
+            ("Cow", "Cattle"),
+            ("Ganesha", "Ganesha"),
+            ("Godzilla", "Godzilla"),
+        ):
+            run = api.post("/runs", json={"topic": topic}).raise_for_status().json()
+            assert run["topic"] == resolved and run["candidates"]
+            assert all(r["reasons"] for r in run["candidates"] if r["status"] != "kept")
+            query = {"reader": "reviewer", "topic": topic, "age": 12, "limit": 10}
+            facts = api.post("/fetch", json=query).raise_for_status().json()["facts"]
+            assert [r["id"] for r in facts] == [r["id"] for r in run["available"]]
+        for strict in (False, True):
+            query = {"reader": "reviewer", "topic": "Zorvathia", "independent": strict}
+            assert (
+                api.post("/fetch", json=query).raise_for_status().json()["facts"] == []
+            )

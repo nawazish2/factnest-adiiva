@@ -157,7 +157,7 @@ const hardCases = [
   ["Zorvathia", "Empty"],
 ];
 function hardCaseStrip(cat = false) {
-  return `<section class="hard-cases" aria-label="Test hard cases"><div class="hard-head"><h3>Test hard cases</h3><p>Check disambiguation, fiction, neutrality, synonym matching, and empty topics.</p></div><div class="hard-list">${hardCases.map(([name, tag]) => `<button type="button" class="hard-chip" data-act="${cat ? "pick" : name === "Zorvathia" ? "catalogue" : "pick"}" data-value="${esc(name)}"><span>${esc(name)}</span><small>${esc(tag)}</small></button>`).join("")}</div></section>`;
+  return `<section class="hard-cases" aria-label="Test hard cases"><div class="hard-head"><h3>Test hard cases</h3><p>Check disambiguation, fiction, neutrality, synonym matching, and empty topics.</p></div><div class="hard-list">${hardCases.map(([name, tag]) => `<button type="button" class="hard-chip" data-act="${!cat && name === "Zorvathia" ? "empty" : "pick"}" data-value="${esc(name)}"><span>${esc(name)}</span><small>${esc(tag)}</small></button>`).join("")}</div></section>`;
 }
 function topics() {
   return `<section class="topics"><div class="between"><h2>Featured topics</h2>${btn("all", "All topics", "arrow-right", "link flip")}</div>
@@ -559,21 +559,52 @@ function drawSample(audit, name) {
  <div class="ratios"><div><strong>${fraction(joint, kept)}</strong><span>Precision proxy</span><p>${joint} of ${kept} kept facts were rated supported and safe.</p></div>
  <div><strong>${fraction(eligible - missed, eligible)}</strong><span>Candidate recall</span><p>${eligible - missed} of ${eligible} eligible candidates were kept.</p></div></div></section>`;
 }
+function localCost(a, index) {
+  return "$" + a.batches[0].usd[index].toFixed(7) + " local";
+}
 function loadPanel(a, p) {
+  const seed = a.load_seed;
+  const count = (n) => n.toLocaleString("en-US");
   const targets = [
-    ["Cost / 1,000 kept", "≤ $0.50 all-in", "$" + a.batches[0].usd[0].toFixed(5) + " local fresh", "Partial"],
-    ["Throughput", "100,000 / day", a.batches[2].kept.toLocaleString("en-US") + " in " + a.batches[2].seconds.toFixed(1) + " s (offline)", "Met locally"],
-    ["Catalogue size", "50M facts / 1M topics", "100,020 facts / 67,475 topics", "Design scale"],
-    ["Reader histories", "5 million", "5 million simulated", "Tested"],
-    ["Peak fetch load", "2,000 req/s", Math.round(p.achieved_rps).toLocaleString("en-US") + " req/s (" + p.errors + " errors)", "Met locally"],
+    ["Cost / 1,000 kept", "≤ $0.50 all-in", localCost(a, 0), "Partial"],
+    [
+      "Throughput",
+      "100,000 / day",
+      a.batches[2].kept.toLocaleString("en-US") +
+        " in " +
+        a.batches[2].seconds.toFixed(1) +
+        " s (offline)",
+      "Met locally",
+    ],
+    [
+      "Catalogue size",
+      "50M facts / 1M topics",
+      count(seed.active) + " facts / " + count(seed.topics) + " topics",
+      "Design only",
+    ],
+    [
+      "Readers",
+      "5 million",
+      count(seed.histories) + " history rows",
+      "Simulated",
+    ],
+    [
+      "Peak fetch load",
+      "2,000 req/s",
+      Math.round(p.achieved_rps).toLocaleString("en-US") +
+        " req/s (" +
+        p.errors +
+        " errors)",
+      "Met locally",
+    ],
     ["Server p99 latency", "< 50 ms", p.server_ms[2] + " ms", "Met locally"],
   ];
-  return `<section class="panel targets-panel"><h2>Constraint targets vs. measured</h2><p>Comparison against the take-home prototype and scale targets. Local figures exclude hosting and initial downloads.</p><div class="tablebox targets-box"><table><thead><tr><th>Constraint</th><th>Target</th><th>Measured</th><th>Status</th></tr></thead><tbody>${targets.map(([label, goal, actual, state]) => `<tr><td>${esc(label)}</td><td>${esc(goal)}</td><td>${esc(actual)}</td><td><span class="state-pill ${state.startsWith("Met") || state === "Tested" ? "ok" : "note"}">${esc(state)}</span></td></tr>`).join("")}</tbody></table></div></section>
+  return `<section class="panel targets-panel"><h2>Targets and results</h2><p>Local tests used a smaller catalogue. The cost calculation excludes hosting and initial downloads.</p><div class="tablebox targets-box"><table><thead><tr><th>Constraint</th><th>Target</th><th>Measured</th><th>Status</th></tr></thead><tbody>${targets.map(([label, goal, actual, state], i) => `<tr><td>${esc(label)}</td><td>${esc(goal)}</td><td>${i === 0 ? `<output id="fresh-cost" for="hours">${esc(actual)}</output>` : esc(actual)}</td><td><span class="state-pill ${state.startsWith("Met") ? "ok" : "note"}">${esc(state)}</span></td></tr>`).join("")}</tbody></table></div></section>
  <section class="panel"><div class="between sample-toolbar"><h2>Cost per 1,000 kept facts</h2><label>Device life <select id="hours">${a.hours.map((h, i) => `<option value="${i}">${h.toLocaleString("en-US")} hours</option>`).join("")}</select></label></div>
  ${a.batches.map((b, i) => `<div class="batch"><div><strong>${["Fresh sources", "Independent publishers", "Offline snapshots"][i]}</strong><small>${b.kept.toLocaleString("en-US")} kept in ${b.seconds.toFixed(2)} s</small></div><output class="price" for="hours">$${b.usd[0].toFixed(7)}</output></div>`).join("")}
  <p>Elapsed time includes rejected work. The local allocation spreads device cost over active hours and adds electricity. The independent run uses average power because its battery reading did not change. Source and model API fees were zero.</p>
  <p class="meta">These are separate local tests. Hosting and initial downloads are excluded. An all-in hosted cost below $0.50 remains unverified. Only offline extraction completed 100,000 keeps in one measured batch.</p></section>
- <section class="panel"><h2>Peak fetch test</h2><p>Three local workers served ${p.requests.toLocaleString("en-US")} requests in ${p.duration_s} seconds at ${Math.round(p.achieved_rps).toLocaleString("en-US")} requests/s. SQLite held 100,020 facts across 67,475 topics with five million simulated histories.</p>
+ <section class="panel"><h2>Peak fetch test</h2><p>Three local workers served ${p.requests.toLocaleString("en-US")} requests in ${p.duration_s} seconds at ${Math.round(p.achieved_rps).toLocaleString("en-US")} requests/s. SQLite held ${count(seed.active)} facts across ${count(seed.topics)} topics with ${count(seed.histories)} simulated history rows.</p>
  ${p.server_ms.map((x, i) => `<div class="between stat"><span>Server ${["p50", "p95", "p99"][i]}</span><b>${x} ms</b></div>`).join("")}
  <p>The isolated workload recorded ${p.errors} errors and ${p.repeated_ids} paired repeats. With competing model work, ${a.contention_errors.toLocaleString("en-US")} requests failed in a separate run. The target of 50 million facts across one million topics remains a design scenario.</p></section>`;
 }
@@ -666,7 +697,8 @@ async function evaluation() {
     );
     drawSample(audit, "");
     $("#audit-topic").onchange = (e) => drawSample(audit, e.target.value);
-    $("#hours").onchange = (e) =>
+    $("#hours").onchange = (e) => {
+      $("#fresh-cost").textContent = localCost(audit, Number(e.target.value));
       main
         .querySelectorAll(".price")
         .forEach(
@@ -674,6 +706,7 @@ async function evaluation() {
             (out.textContent =
               "$" + audit.batches[i].usd[Number(e.target.value)].toFixed(7)),
         );
+    };
   } catch (e) {
     if (seq === token)
       $("#metrics").innerHTML = message(
@@ -826,6 +859,9 @@ document.addEventListener("click", async (e) => {
     case "pick":
       if (page === "method") strict = false;
       openTopic(t, page === "catalogue");
+      break;
+    case "empty":
+      openTopic(t, true);
       break;
     case "catalogue":
       strict = false;

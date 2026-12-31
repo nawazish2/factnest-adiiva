@@ -12,7 +12,7 @@ Choose **Sample audit** to inspect a topic, **Models** for the original comparis
 |---|---|
 | 1. Runnable project | [Local setup](#run-locally) with Python 3.12 and SQLite. The ZIP contains the source and fixtures. |
 | 2. Live demonstration | [Open FactNest](https://factnest-adiiva.vercel.app/) and try the steps below. No account needed. |
-| 3. Video | [Watch the captured API walkthrough](FactNest-demo.mp4) · 1 minute 51 seconds, captioned |
+| 3. Video | [Watch the app walkthrough](FactNest-demo.mp4) · 1 minute 42 seconds · [Transcript](reports/DEMO.md) |
 | 4. Design and trade-offs | [Four-page design note](FactNest-design.pdf) · diagrams on pages 1–2, capacity on page 3 and Ballast and Drift on page 4 |
 | 5. Ten-topic JSONL | [173 candidate records](reports/ten-topics.jsonl) · 69 kept, 104 rejected · [cost ledger](reports/sample-cost.json) |
 | 6. Measurements | [Sample evaluation, time, cost and load](reports/RELEASE.md) · [individual automated ratings](reports/sample-review.json) |
@@ -23,8 +23,9 @@ Choose **Sample audit** to inspect a topic, **Models** for the original comparis
 
 1. Choose **Saturn**. Open **Checks** beside a fact to inspect its evidence, then review **Rejected**. The **Duplicates** tab groups candidates rejected solely as repeats. Candidates with additional failed checks stay under **Rejected**. Repeating a run can add zero new facts while previously saved facts remain available.
 2. Choose **Fetch as reader**. Fetch again with the same reader, then choose **New reader**. The same reader should receive different IDs until eligible facts run out. Use invented IDs.
-3. Try **Python** or **Mercury** to see the meaning choices. In **Catalogue**, request **Zorvathia** to test an empty response.
+3. Under **Test hard cases**, try **Mercury** for ambiguity, **Cow** for Cattle, **Godzilla** for fiction or **Ganesha** for belief attribution. **Zorvathia** opens an empty catalogue result.
 4. Return to **Explore**. Enable **Require independent sources**, enter **Moon**, then fetch with that option enabled. Inspect the publisher link. Availability and model scores may vary. [Recorded public results](reports/hosted-release.json) show the tested behavior.
+5. In **Evaluation**, filter **Sample audit** to Saturn, compare the separate benchmark under **Models**, then open **Cost & load**. Switch **Device life** to 2,000 hours to see how the local cost changes.
 
 [API documentation](https://factnest-adiiva.vercel.app/docs) · [Hard-case candidate output](reports/current.jsonl) · [Hard-case manifest](reports/extract-runs.json) · [Large local load test](reports/peak-volume.json)
 
@@ -91,6 +92,6 @@ Set GENERATOR=qwen3:1.7b or GENERATOR=llama3.2:1b before starting the local API 
 
 Snapshots and saved excerpts contain adapted text by English and Simple English Wikipedia contributors. Each snapshot has the originating article URL, which links to the edit history. Citations, markup and some whitespace were removed. Article text and adaptations are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [MobileBERT MNLI](https://huggingface.co/Xenova/mobilebert-uncased-mnli) for the verification model. Model weights are downloaded separately.
 
-OpenAI Codex assisted with planning, architecture, code, tests, deployment, automated experiments, documentation and the API walkthrough. Candidate decisions and evaluation labels are generated programmatically. No manual fact labels were supplied.
+OpenAI Codex assisted with planning, architecture, code, tests, deployment, automated experiments, documentation and the captioned video and transcript. Candidate decisions and evaluation labels are generated programmatically. No manual fact labels were supplied.
 
 The interface uses AI-generated natural history illustrations for navigation. They are decorative and play no role in checking facts. Newsreader and DM Sans from Fontsource and the Lucide icons are served locally with their licenses in `static/art`.

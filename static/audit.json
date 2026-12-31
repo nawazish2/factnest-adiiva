@@ -1,4 +1,9 @@
 {
+  "load_seed": {
+    "active": 100020,
+    "topics": 67475,
+    "histories": 5000000
+  },
   "topics": {
     "Octopus": {
       "total": 14,
