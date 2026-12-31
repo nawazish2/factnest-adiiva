@@ -6,7 +6,7 @@ FactNest selects up to ten short facts for readers aged 6–12, records evidence
 
 [Requirements and evidence](reports/BRIEF.md) · [Interactive sample audit](https://factnest-adiiva.vercel.app/#evaluation)
 
-Choose **Sample audit** to inspect a topic, **Models** for the original comparison or **Cost & load** to vary the device lifetime. Each live fact also has a **How this was checked** section.
+Choose **Sample audit** to inspect a topic, **Models** for the original comparison or **Cost & load** to vary the device lifetime. Each live fact also has a **Checks** section with timing and cost details.
 
 | Requested item | Where to check it |
 |---|---|
@@ -21,14 +21,14 @@ Choose **Sample audit** to inspect a topic, **Models** for the original comparis
 
 ## Try the demo
 
-1. Choose **Saturn**. Select a fact to view **Evidence & checks**, then review **Rejected**. The **Duplicates** tab groups candidates rejected solely as repeats. Candidates with additional failed checks stay under **Rejected**. Repeating a run can add zero new facts while previously saved facts remain available.
+1. Choose **Saturn**. Open **Checks** beside a fact to inspect its evidence, then review **Rejected**. The **Duplicates** tab groups candidates rejected solely as repeats. Candidates with additional failed checks stay under **Rejected**. Repeating a run can add zero new facts while previously saved facts remain available.
 2. Choose **Fetch as reader**. Fetch again with the same reader, then choose **New reader**. The same reader should receive different IDs until eligible facts run out. Use invented IDs.
 3. Try **Python** or **Mercury** to see the meaning choices. In **Catalogue**, request **Zorvathia** to test an empty response.
 4. Return to **Explore**. Enable **Require independent sources**, enter **Moon**, then fetch with that option enabled. Inspect the publisher link. Availability and model scores may vary. [Recorded public results](reports/hosted-release.json) show the tested behavior.
 
 [API documentation](https://factnest-adiiva.vercel.app/docs) · [Hard-case candidate output](reports/current.jsonl) · [Hard-case manifest](reports/extract-runs.json) · [Large local load test](reports/peak-volume.json)
 
-**Live AI review** — Generate Volcano and select **Cross-check with AI** on a kept card. The server retrieves up to three related sentences in another Wikipedia edition, ignores exact copies and runs MobileBERT MNLI on demand. It displays the strongest passage, support score, quantity check and source link. An inconclusive result leaves the original catalogue decision unchanged. The two editions can share sources.
+**Live AI review** — Generate Volcano and select **Cross-check with AI** under **Checks** for a kept fact. The server retrieves up to three related sentences in another Wikipedia edition, ignores exact copies and runs MobileBERT MNLI on demand. It displays the strongest passage, support score, quantity check and source link. An inconclusive result leaves the original catalogue decision unchanged. The two editions can share sources.
 
 The [54-claim cross-check](reports/corroboration.json) found 3 supported matches, 43 inconclusive results and 8 without a related passage. All 3 matches also passed the separate Gemma support check. The other 51 cannot be treated as false claims. Review is deliberately optional and stays off the fetch path.
 

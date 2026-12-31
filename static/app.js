@@ -66,7 +66,6 @@ let page,
   run,
   seen = new Map(),
   active = [],
-  n = 0,
   checks = new Map(),
   pending = false,
   autoFetch = false;
@@ -153,7 +152,7 @@ function form(cat = false) {
 function topics() {
   return `<section class="topics"><div class="between"><h2>Featured topics</h2>${btn("all", "All topics", "arrow-right", "link flip")}</div>
  <div class="cards">${features.map(([name, cat]) => `<button class="card ${name.toLowerCase()}" data-act="pick" data-value="${name}" aria-label="${name}"><small>${cat}</small><strong>${name}</strong><span class="arr">${icon("arrow-up-right")}</span><span class="art"></span></button>`).join("")}</div></section>
- <section class="sample between"><div><div class="label">From the collection</div><h2>Octopuses have three hearts.</h2><p>Simple English Wikipedia · Saved example</p></div>${btn("example", "Inspect evidence", "scan-search", "btn")}</section>`;
+ <section class="sample between"><div><h2>Octopuses have three hearts.</h2><p>Simple English Wikipedia · Saved example</p></div>${btn("example", "Inspect evidence", "scan-search", "btn")}</section>`;
 }
 const plates = ["Octopus", ...features.map(([name]) => name)];
 function plateTitle(i) {
@@ -176,7 +175,7 @@ function turnPlate(step) {
   caption.innerHTML = plateTitle(i);
 }
 function explore() {
-  main.innerHTML = `<section class="hero"><div class="intro"><div class="label">Science &amp; discovery</div><h1>Curiosity,<br><em>checked.</em></h1><p>Discover facts for ages 6–12 and trace each one to its source.</p>${form()}</div>
+  main.innerHTML = `<section class="hero"><div class="intro"><h1>Curiosity,<br><em>checked.</em></h1><p>Discover facts for ages 6–12 and trace each one to its source.</p>${form()}</div>
  <figure class="specimen" aria-label="Illustrated topics">
  <div class="mount"><svg class="atlas" aria-hidden="true" viewBox="0 0 600 400">
  <g fill="none" stroke="currentColor" stroke-width=".75"><ellipse cx="300" cy="200" rx="294" ry="108" transform="rotate(-22 300 200)"/><ellipse cx="300" cy="200" rx="238" ry="133" transform="rotate(23 300 200)" stroke-dasharray="2 5"/></g>
@@ -188,18 +187,17 @@ function explore() {
  <button aria-label="Next illustration" data-act="plate" data-value="1">${icon("arrow-right")}</button></figcaption></figure></section>
  <div id="output" aria-live="polite"></div><div id="featured">${topics()}</div>`;
 }
-function heading(tag, name, desc) {
+function heading(name, desc) {
   const image = {
     catalogue: "jellyfish",
     evaluation: "saturn",
     method: "moon",
   }[page];
-  return `<div class="heading"><div class="label">${tag}</div><h1>${name}</h1><p>${desc}</p><div class="vignette" aria-hidden="true"><span class="print ${image}"></span></div></div>`;
+  return `<div class="heading"><h1>${name}</h1><p>${desc}</p><div class="vignette" aria-hidden="true"><span class="print ${image}"></span></div></div>`;
 }
 function catalogue() {
   main.innerHTML =
     heading(
-      "Reader settings",
       "Catalogue",
       "Fetch up to three facts this reader hasn’t seen. Use a made-up reader ID.",
     ) +
@@ -384,9 +382,7 @@ function results(view = "available") {
       rejected: declined.filter((x) => !duplicateOnly(x)),
       duplicates: declined.filter(duplicateOnly),
     };
-  const rejected = view !== "available";
   active = groups[view];
-  n = 0;
   const added = (run.candidates || []).length - declined.length;
   const change = cat
     ? active.length +
@@ -418,12 +414,12 @@ function results(view = "available") {
  ${
    !active.length
      ? message(
-         rejected
+         view !== "available"
            ? "No rejected candidates"
            : cat
              ? "No unseen matches"
              : "No facts available",
-         rejected
+         view !== "available"
            ? "No candidates failed other checks. Any repeat claims are listed under Duplicates."
            : cat
              ? "This reader may have seen every match, or the catalogue has no facts for these filters."
@@ -432,16 +428,50 @@ function results(view = "available") {
                : "Try another topic or inspect the rejection reasons.",
          cat
            ? btn("generate", "Generate this topic", "arrow-right", "btn")
-           : !rejected
+           : view === "available"
              ? picks(["Moon", "Volcano"])
              : "",
        )
      : `
- <div class="split"><div class="list">${active.map((c, i) => `<button data-act="inspect" data-value="${i}" aria-pressed="${!i}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${esc(c.fact)}<small class="${view === "rejected" ? "bad" : ""}">${rejected ? esc(c.reasons.join(" · ")) : "Ages " + c.min_age + "–12 · " + (c.publisher_check?.status === "supported" ? "Publisher match" : "Source match")}</small></span>${icon("chevron-right")}</button>`).join("")}</div><aside id="detail"></aside></div>`
+ <div class="entries">${active.map(factRow).join("")}</div>`
  }
  ${run.id ? '<div class="more">' + ext("/runs/" + run.id, "Full run record") + "</div>" : ""}`;
-  if (active.length) $("#detail").innerHTML = detail(active[0]);
 }
+function factRow(c, i) {
+  const e = c.evidence;
+  const source = e?.url
+    ? ext(
+        e.url,
+        e.url.includes("simple.")
+          ? "Simple English Wikipedia"
+          : "English Wikipedia",
+      )
+    : "";
+  const reasons = c.reasons.map(esc).join(" · ");
+  const checksPassed = Object.values(c.checks).filter(Boolean).length;
+  const total = Object.keys(c.checks).length;
+  const uid = "proof-" + i;
+  return `<article class="entry" data-index="${i}">
+ <div class="ordinal" aria-hidden="true">${String(i + 1).padStart(2, "0")}</div>
+ <div class="statement"><p>${esc(c.fact)}</p>
+ ${reasons ? `<p class="reason">${reasons}</p>` : ""}
+ <div class="citation">${source}${c.publisher_check?.url && c.publisher_check.status === "supported" ? ext(c.publisher_check.url, c.publisher_check.publisher) : ""}${c.status === "kept" ? `<span>Ages ${c.min_age}–12</span>` : ""}</div></div>
+ <button type="button" class="disclose" data-act="inspect" aria-expanded="false" aria-controls="${uid}" aria-label="Checks for fact ${i + 1}, ${checksPassed} of ${total} passed">Checks <span>${checksPassed}/${total}</span>${icon("chevron-down")}</button>
+ <button type="button" class="copy-fact" data-act="copy" aria-label="Copy fact ${i + 1}" title="Copy fact">${icon("copy")}</button>
+ <div class="proof" id="${uid}" hidden></div></article>`;
+}
+function reviewPanel(c) {
+  const r = checks.get(c.id);
+  return (
+    publisher(c.publisher_check) +
+    (r
+      ? `<div class="review">${publisher(r.publisher_check)}<strong>Second edition · ${esc(r.status)}</strong>${r.excerpt ? "<blockquote>" + esc(r.excerpt) + "</blockquote>" + ext(r.url, "Read passage") + " · " + r.score.toFixed(3) : ""}<p>Wikipedia editions may share sources. Scores measure text support.</p></div>`
+      : c.id && c.status === "kept" && !c.publisher_check
+        ? btn("review", "Cross-check with AI", "scan-search", "link")
+        : "")
+  );
+}
+
 function publisher(r) {
   return !r
     ? ""
@@ -449,11 +479,18 @@ function publisher(r) {
  ${r.url ? "<p>" + ext(r.url, r.publisher) + " · score " + r.score.toFixed(3) + "</p>" : ""}${r.errors?.length ? "<p>Some sources were unavailable.</p>" : ""}</div>`;
 }
 function detail(c) {
-  const e = c.evidence,
-    r = checks.get(c.id);
-  return `<div class="between"><div class="label">Evidence &amp; checks</div>${btn("copy", "Copy", "copy")}</div>
- <h3>${esc(c.fact)}</h3>${c.reasons.length ? '<p class="bad">' + esc(c.reasons.join(" · ")) + "</p>" : ""}
- ${e?.url ? `${e.text === c.fact ? '<p class="match">' + icon("file-text") + " Exact source wording</p>" : "<blockquote>" + esc(e.text) + "</blockquote>"}${ext(e.url, e.url.includes("simple.") ? "Simple English Wikipedia" : "English Wikipedia")}<p class="meta">Retrieved ${esc(e.at.slice(0, 10))}</p>` : ""}
+  const e = c.evidence;
+  const date = e?.at
+    ? new Date(e.at).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : "";
+  return `<div class="trace">
+ <p>${e?.text === c.fact ? "Quoted directly from the source." : "Source passage"}${e?.at ? " Retrieved " + esc(date) + "." : ""}</p>
+ ${e?.text && e.text !== c.fact ? "<blockquote>" + esc(e.text) + "</blockquote>" : ""}
  <div class="checks">${Object.entries(c.checks)
    .map(
      ([k, v]) =>
@@ -469,14 +506,13 @@ function detail(c) {
        "</div>",
    )
    .join("")}</div>
- <details class="basis"><summary>How this was checked</summary>
- <p>${c.evidence?.text === c.fact ? "The wording matches the saved source passage." : "The pipeline compares the statement with its passage, including quantities and qualifiers."} A source can still be wrong.</p>
- <p>Safety rules scan for excluded content and invitations to try dangerous acts. Strict mode also filters sensitive terms. These rules can miss context.</p>
+ <p class="limits">These checks assess source agreement and flag potentially unsafe wording. They can miss errors or context.</p>
+ </div><div class="trace-footer">
+ <div class="opinion" aria-live="polite">${reviewPanel(c)}</div>
+ <details class="basis"><summary>Time and cost</summary>
  <p>${esc(c.model)} · ${c.provider_usd === 0 ? "$0 API fees" : "Fee unavailable"}${Number.isFinite(c.attributed_generation_seconds) ? " · " + (c.attributed_generation_seconds * 1000).toFixed(3) + " ms allocated generation time" : ""}</p>
  <p>${c.cost?.per_keep_including_rejections_usd ? "Local sample allocation including rejected work is $" + c.cost.per_keep_including_rejections_usd.toFixed(10) + " per kept fact." : "Generation time is shared across candidates. The hosted compute charge per fact is unknown."}</p></details>
- ${publisher(c.publisher_check)}
- ${r ? `<div class="review">${publisher(r.publisher_check)}<strong>Second edition · ${esc(r.status)}</strong>${r.excerpt ? "<blockquote>" + esc(r.excerpt) + "</blockquote>" + ext(r.url, "Read passage") + " · " + r.score.toFixed(3) : ""}<p>Wikipedia editions may share sources. Scores measure text support.</p></div>` : c.id && c.status === "kept" && !c.publisher_check ? btn("review", "Cross-check with AI", "scan-search", "btn") : ""}
- ${c.run_id ? ext("/runs/" + c.run_id, "Original run") : ""}`;
+ ${c.run_id ? ext("/runs/" + c.run_id, "Original run") : ""}</div>`;
 }
 function fraction(num, den) {
   return den ? ((100 * num) / den).toFixed(1) + "%" : "—";
@@ -524,7 +560,6 @@ async function evaluation() {
   const token = seq;
   main.innerHTML =
     heading(
-      "Research notes",
       "Evaluation",
       "Explore the ten-topic sample, compare generation methods and inspect the limits of the prototype.",
     ) + '<div id="metrics" role="status">Loading results…</div>';
@@ -667,7 +702,6 @@ function method() {
   ];
   main.innerHTML =
     heading(
-      "System architecture",
       "How it works",
       "Follow a topic from its first source passage to a reader’s catalogue. Select any stage to try it.",
     ) +
@@ -800,25 +834,38 @@ document.addEventListener("click", async (e) => {
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       break;
     }
-    case "inspect":
-      n = +t;
-      document
-        .querySelectorAll(".list button")
-        .forEach((el, i) => el.setAttribute("aria-pressed", i === n));
-      $("#detail").innerHTML = detail(active[n]);
-      $("#detail").scrollTop = 0;
-      if (matchMedia("(max-width: 800px)").matches)
-        popup("Fact " + (n + 1), detail(active[n]));
+    case "inspect": {
+      const row = b.closest(".entry");
+      const proof = row.querySelector(".proof");
+      if (proof.hidden && !proof.hasChildNodes())
+        proof.innerHTML = detail(active[Number(row.dataset.index)]);
+      proof.hidden = !proof.hidden;
+      b.setAttribute("aria-expanded", String(!proof.hidden));
       break;
+    }
     case "copy": {
-      const c =
-        modal.open && modal.dataset.example === "true" ? example : active[n];
+      const row = b.closest(".entry");
+      const c = row ? active[Number(row.dataset.index)] : example;
+      const before = b.innerHTML;
+      b.disabled = true;
       try {
         await navigator.clipboard.writeText(c.fact);
-        b.textContent = "Copied";
+        b.innerHTML =
+          icon("check") + '<span class="sr" role="status">Copied</span>';
       } catch {
-        b.textContent = "Select the text to copy";
+        const range = document.createRange();
+        range.selectNodeContents((row || modal).querySelector(".statement p"));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        b.innerHTML =
+          icon("info") +
+          '<span class="sr" role="status">Selected for copying</span>';
       }
+      setTimeout(() => {
+        b.disabled = false;
+        b.innerHTML = before;
+      }, 1600);
       break;
     }
     case "example":
@@ -826,7 +873,7 @@ document.addEventListener("click", async (e) => {
         example = (await report()).example;
         popup(
           "Saved example",
-          detail(example) +
+          `<div class="statement"><p>${esc(example.fact)}</p><div class="citation">${ext(example.evidence.url, "Simple English Wikipedia")}${btn("copy", "Copy", "copy")}</div></div><div class="proof">${detail(example)}</div>` +
             btn(
               "pick",
               "Explore Octopus",
@@ -835,21 +882,19 @@ document.addEventListener("click", async (e) => {
               "Octopus",
             ),
         );
-        modal.dataset.example = "true";
       } catch {
         popup("Example unavailable", "<p>Please try again.</p>");
       }
       break;
     case "review": {
-      const c = active[n];
+      const c = active[Number(b.closest(".entry").dataset.index)];
       b.disabled = true;
       b.textContent = "Checking other sources…";
       try {
         const r = await api("/facts/" + c.id + "/review", {});
         checks.set(c.id, r);
         if (b.isConnected) {
-          $("#detail").innerHTML = detail(c);
-          if (modal.open) popup("Fact " + (n + 1), detail(c));
+          b.closest(".opinion").innerHTML = reviewPanel(c);
         }
       } catch {
         b.disabled = false;
@@ -904,6 +949,6 @@ document.addEventListener("click", async (e) => {
   }
 });
 let example;
-modal.onclose = () => delete modal.dataset.example;
+
 window.addEventListener("hashchange", render);
 render();
