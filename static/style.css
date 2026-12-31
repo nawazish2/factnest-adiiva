@@ -1949,21 +1949,21 @@ body {
 .bar div {
   border-radius: 4px;
 }
-#metrics > .graphs:first-child .panel {
+#study-1 > .graphs:first-of-type .panel {
   background: var(--night);
   color: #faf7ef;
   border: 0;
 }
-#metrics > .graphs:first-child .bar div {
+#study-1 > .graphs:first-of-type .bar div {
   background: #2b3f50;
 }
-#metrics > .graphs:first-child .bar i {
+#study-1 > .graphs:first-of-type .bar i {
   background: #edb376;
 }
-#metrics > .graphs:first-child .bar:nth-of-type(2) i {
+#study-1 > .graphs:first-of-type .bar:nth-of-type(2) i {
   background: #86c5b5;
 }
-#metrics > .graphs:first-child .bar:last-child i {
+#study-1 > .graphs:first-of-type .bar:last-child i {
   background: #9fc9e5;
 }
 #metrics .panel p {
@@ -2101,5 +2101,212 @@ body {
   }
   .switch input:after {
     display: none;
+  }
+}
+
+/* Evaluation notebook */
+.views {
+  margin: 0 0 28px;
+  gap: clamp(18px, 3vw, 40px);
+}
+.views button {
+  font-size: 16px;
+}
+.study-scope {
+  max-width: 80ch;
+  margin-bottom: 22px;
+}
+.sample-toolbar {
+  gap: 16px;
+  margin: 0 0 22px;
+}
+.sample-toolbar h2 {
+  font-size: 30px;
+  font-weight: 510;
+}
+.sample-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.sample-toolbar select {
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  padding: 10px 14px;
+  border: 1px solid #bdc5c8;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.ledger {
+  background: var(--night);
+  border-radius: 15px;
+  padding: clamp(22px, 3.3vw, 46px);
+  color: #fdf8ec;
+}
+.ledger-head,
+.legend,
+.legend span,
+.ratios,
+.batch {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ledger-head,
+.batch {
+  justify-content: space-between;
+}
+.ledger-head {
+  font: 500 12px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.flow {
+  display: flex;
+  height: 18px;
+  overflow: hidden;
+  border-radius: 4px;
+  margin: 22px 0;
+}
+.flow i,
+.legend i {
+  background: #88caba;
+}
+.flow i:nth-child(2),
+.legend span:nth-child(2) i {
+  background: var(--gold);
+}
+.flow i:last-child,
+.legend span:last-child i {
+  background: #869cba;
+}
+.legend {
+  gap: 12px 28px;
+  flex-wrap: wrap;
+}
+.legend span {
+  font-size: 14px;
+  gap: 6px;
+}
+.legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 3px;
+}
+.ratios {
+  border-top: 1px solid #ffffff30;
+  padding-top: 30px;
+  margin-top: 28px;
+  gap: 30px;
+  align-items: flex-start;
+}
+.ratios > div {
+  flex: 1;
+}
+.ratios strong {
+  font: 460 clamp(42px, 4.8vw, 65px)/1 var(--serif);
+  letter-spacing: -0.04em;
+  display: block;
+}
+.ratios span {
+  color: var(--gold);
+  font-weight: 600;
+}
+.ratios p {
+  color: #c9d4de;
+  margin-top: 5px;
+  font-size: 15px;
+}
+.audit-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px;
+  margin: 36px 0;
+}
+.audit-notes p {
+  margin: 10px 0;
+}
+.batch {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+.batch small {
+  display: block;
+  color: var(--soft);
+}
+.price {
+  font: 500 18px var(--mono);
+  color: var(--good);
+}
+.basis {
+  font-size: 14px;
+  color: var(--soft);
+  margin-bottom: 8px;
+}
+.basis summary {
+  color: var(--blue);
+  padding: 6px 0;
+}
+.basis p {
+  margin: 10px 0;
+}
+@media (max-width: 700px) {
+  .views {
+    gap: 8px;
+    justify-content: space-between;
+    margin-bottom: 21px;
+  }
+  .views button {
+    font-size: 14px;
+  }
+  .sample-toolbar h2 {
+    font-size: 26px;
+  }
+  .sample-toolbar {
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .sample-toolbar label {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .ledger-head {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  .legend {
+    display: grid;
+    gap: 7px;
+  }
+  .flow {
+    margin: 16px 0;
+  }
+  .ratios {
+    display: grid;
+    gap: 22px;
+    margin-top: 20px;
+    padding-top: 22px;
+  }
+  .ratios strong {
+    font-size: 36px;
+  }
+  .ratios p {
+    font-size: 14px;
+  }
+  .audit-notes {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .batch {
+    align-items: start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .price {
+    font-size: 16px;
   }
 }

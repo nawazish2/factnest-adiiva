@@ -6,7 +6,7 @@ This addendum supersedes the earlier capacity and evidence limitations where the
 
 ## 1. Independent evidence
 
-Select **Require independent publisher support**, enter **Moon** and generate. Keep the checkbox enabled and fetch as a reader. The same option is available as `"independent": true` on POST /runs and POST /fetch. The default mode is unchanged. Catalogue reads only return records with a saved positive publisher check in independent mode.
+Select **Require independent sources**, enter **Moon** and generate. Keep the checkbox enabled and fetch as a reader. The same option is available as `"independent": true` on POST /runs and POST /fetch. The default mode is unchanged. Catalogue reads only return records with a saved positive publisher check in independent mode.
 
 The primary extractive source is Wikipedia. The separate [publisher list](../publishers.py) covers selected topics with sources such as [NASA](https://science.nasa.gov/moon/facts/), [USGS](https://pubs.usgs.gov/gip/volc/types.html), [Smithsonian National Zoo](https://nationalzoo.si.edu/animals/cow) and [Oceana](https://usa.oceana.org/blog/creature-feature-most-uncommon-common-octopus/). A different publisher may still share underlying references.
 

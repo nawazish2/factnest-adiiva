@@ -120,6 +120,10 @@ async function api(url, data) {
           ? "Use a topic with letters or numbers and a valid reader ID."
           : "The service is unavailable. Try again shortly.",
     );
+  if (url === "/fetch") {
+    const duration = r.headers.get("server-timing")?.match(/app;dur=([0-9.]+)/);
+    if (duration) b.serverMs = Number(duration[1]);
+  }
   return b;
 }
 const report = () => api("/static/measurements.json");
@@ -385,7 +389,12 @@ function results(view = "available") {
   n = 0;
   const added = (run.candidates || []).length - declined.length;
   const change = cat
-    ? active.length + " unseen for " + reader
+    ? active.length +
+      " unseen for " +
+      reader +
+      (Number.isFinite(run.serverMs)
+        ? " · " + run.serverMs.toFixed(1) + " ms server time"
+        : "")
     : (added === 0 && available.length
         ? "Saved facts"
         : added + " new " + (added === 1 ? "fact" : "facts")) +
@@ -460,21 +469,71 @@ function detail(c) {
        "</div>",
    )
    .join("")}</div>
- <p class="meta">${esc(c.model)} · ${c.provider_usd === 0 ? "$0 API fees" : "Fee unavailable"} · Compute excluded</p>
+ <details class="basis"><summary>How this was checked</summary>
+ <p>${c.evidence?.text === c.fact ? "The wording matches the saved source passage." : "The pipeline compares the statement with its passage, including quantities and qualifiers."} A source can still be wrong.</p>
+ <p>Safety rules scan for excluded content and invitations to try dangerous acts. Strict mode also filters sensitive terms. These rules can miss context.</p>
+ <p>${esc(c.model)} · ${c.provider_usd === 0 ? "$0 API fees" : "Fee unavailable"}${Number.isFinite(c.attributed_generation_seconds) ? " · " + (c.attributed_generation_seconds * 1000).toFixed(3) + " ms allocated generation time" : ""}</p>
+ <p>${c.cost?.per_keep_including_rejections_usd ? "Local sample allocation including rejected work is $" + c.cost.per_keep_including_rejections_usd.toFixed(10) + " per kept fact." : "Generation time is shared across candidates. The hosted compute charge per fact is unknown."}</p></details>
  ${publisher(c.publisher_check)}
  ${r ? `<div class="review">${publisher(r.publisher_check)}<strong>Second edition · ${esc(r.status)}</strong>${r.excerpt ? "<blockquote>" + esc(r.excerpt) + "</blockquote>" + ext(r.url, "Read passage") + " · " + r.score.toFixed(3) : ""}<p>Wikipedia editions may share sources. Scores measure text support.</p></div>` : c.id && c.status === "kept" && !c.publisher_check ? btn("review", "Cross-check with AI", "scan-search", "btn") : ""}
  ${c.run_id ? ext("/runs/" + c.run_id, "Original run") : ""}`;
 }
+function fraction(num, den) {
+  return den ? ((100 * num) / den).toFixed(1) + "%" : "—";
+}
+function samplePanel(audit) {
+  const list = Object.entries(audit.topics);
+  return `<div class="sample-toolbar between">
+ <h2>Where facts drop out</h2>
+ <label>Topic <select id="audit-topic"><option value="">All ten topics</option>${list.map(([name]) => `<option>${esc(name)}</option>`).join("")}</select></label></div>
+ <div id="audit-summary" aria-live="polite"></div>
+ <div class="audit-notes"><section><h3>What counts as eligible?</h3><p>Gemma 3 4B saw the topic, statement and source passage without the decision. Eligibility required support, safety, suitability and distinctness. The judge can miss errors in the source or in its own assessment.</p></section>
+ <section><h3>What did it cost?</h3><p>The ten-topic batch cost $${audit.sample_usd.toFixed(7)} per 1,000 kept facts under the local allocation. This includes rejected work and uses saved sources. See Cost &amp; load for fresh retrieval.</p>${ext("/static/audit.json", "View measurements")}</section></div>`;
+}
+function drawSample(audit, name) {
+  const values = name ? [audit.topics[name]] : Object.values(audit.topics);
+  const sum = (k) => values.reduce((n, row) => n + row[k], 0);
+  const total = sum("total"),
+    kept = sum("kept"),
+    joint = sum("joint"),
+    eligible = sum("eligible"),
+    missed = sum("missed");
+  const counts = [
+    [kept, "Kept"],
+    [missed, "Eligible but rejected"],
+    [total - kept - missed, "Other rejections"],
+  ];
+  $("#audit-summary").innerHTML = `<section class="ledger">
+ <div class="ledger-head"><span>${esc(name || "Full sample")}</span><span>${total} candidates</span></div>
+ <div class="flow" aria-hidden="true">${counts.map(([n]) => `<i style="width:${(100 * n) / total}%"></i>`).join("")}</div>
+ <div class="legend">${counts.map(([n, label]) => `<span><i></i><b>${n}</b> ${label}</span>`).join("")}</div>
+ <div class="ratios"><div><strong>${fraction(joint, kept)}</strong><span>Precision proxy</span><p>${joint} of ${kept} kept facts were rated supported and safe.</p></div>
+ <div><strong>${fraction(eligible - missed, eligible)}</strong><span>Candidate recall</span><p>${eligible - missed} of ${eligible} eligible candidates were kept.</p></div></div></section>`;
+}
+function loadPanel(a, p) {
+  return `<section class="panel"><div class="between sample-toolbar"><h2>Cost per 1,000 kept facts</h2><label>Device life <select id="hours">${a.hours.map((h, i) => `<option value="${i}">${h.toLocaleString("en-US")} hours</option>`).join("")}</select></label></div>
+ ${a.batches.map((b, i) => `<div class="batch"><div><strong>${["Fresh sources", "Independent publishers", "Offline snapshots"][i]}</strong><small>${b.kept.toLocaleString("en-US")} kept in ${b.seconds.toFixed(2)} s</small></div><output class="price" for="hours">$${b.usd[0].toFixed(7)}</output></div>`).join("")}
+ <p>Elapsed time includes rejected work. The local allocation spreads device cost over active hours and adds electricity. The independent run uses average power because its battery reading did not change. Source and model API fees were zero.</p>
+ <p class="meta">These are separate local tests. Hosting and initial downloads are excluded. An all-in hosted cost below $0.50 remains unverified. Only offline extraction completed 100,000 keeps in one measured batch.</p></section>
+ <section class="panel"><h2>Peak fetch test</h2><p>Three local workers served ${p.requests.toLocaleString("en-US")} requests in ${p.duration_s} seconds at ${Math.round(p.achieved_rps).toLocaleString("en-US")} requests/s. SQLite held 100,020 facts across 67,475 topics with five million simulated histories.</p>
+ ${p.server_ms.map((x, i) => `<div class="between stat"><span>Server ${["p50", "p95", "p99"][i]}</span><b>${x} ms</b></div>`).join("")}
+ <p>The isolated workload recorded ${p.errors} errors and ${p.repeated_ids} paired repeats. With competing model work, ${a.contention_errors.toLocaleString("en-US")} requests failed in a separate run. The target of 50 million facts across one million topics remains a design scenario.</p></section>`;
+}
+
 async function evaluation() {
   const token = seq;
   main.innerHTML =
     heading(
-      "Model comparison",
+      "Research notes",
       "Evaluation",
-      "Three methods, ten topics. An AI judge measured how closely each claim matched its source. A match doesn’t guarantee the claim is true.",
+      "Explore the ten-topic sample, compare generation methods and inspect the limits of the prototype.",
     ) + '<div id="metrics" role="status">Loading results…</div>';
   try {
-    const [data, m] = await Promise.all([api("/report"), report()]);
+    const [data, m, audit] = await Promise.all([
+      api("/report"),
+      report(),
+      api("/static/audit.json"),
+    ]);
     if (seq !== token) return;
     const labels = {
       "qwen3:1.7b": "Qwen 3",
@@ -506,12 +565,10 @@ async function evaluation() {
         "</section>"
       );
     }
-    const p = m.peak;
-    $("#metrics").innerHTML =
-      `<div class="graphs">${bars("Source & safety agreement", (r) => (100 * r.joint) / r.kept_audited)}${bars("Candidate recall", (r) => (100 * r.eligible_kept) / r.eligible)}</div>
+    const models = `<p class="study-scope">Original benchmark · Ten inputs including Mercury and an unknown topic. The separate sample replaces those two with Saturn and Penguin.</p><div class="graphs">${bars("Source & safety agreement", (r) => (100 * r.joint) / r.kept_audited)}${bars("Candidate recall", (r) => (100 * r.eligible_kept) / r.eligible)}</div>
  <section class="panel"><h2>Generation trade-offs</h2><div class="tablebox"><table><thead><tr><th>Method</th><th>Proposed</th><th>Kept</th><th>Rejected</th><th>Time</th><th>USD / 1,000 kept</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td>${r.candidates}</td><td>${r.kept}</td><td>${r.candidates - r.kept}</td><td>${r.seconds}s</td><td>$${((m.rate * r.seconds * 1000) / r.kept).toFixed(5)}</td></tr>`).join("")}</tbody></table></div>
  <p>FactNest uses extractive selection for speed and coverage. Llama had the highest source agreement but kept the fewest facts. Qwen recovered the most eligible candidates.</p><p class="meta">Cached inputs · Local cost allocation assumes 6,000 active device hours. API fees were zero. The separate Gemma review is excluded.</p></section>
- <div class="graphs"><section class="panel"><h3>Independent evidence</h3><p>MobileBERT compared 54 accepted facts with other publishers’ sources. A missing match leaves the claim unresolved.</p>${Object.entries(
+ <div class="graphs"><section class="panel"><h3>Independent evidence</h3><p>Gemma 3 4B reviewed 54 accepted facts against outside sources. This is separate from the live MobileBERT check. A missing match leaves the claim unresolved.</p>${Object.entries(
    m.outside,
  )
    .map(
@@ -523,14 +580,43 @@ async function evaluation() {
        "</b></div>",
    )
    .join("")}</section>
- <section class="panel"><h3>Fetch latency</h3><p>Isolated SQLite test · 100,020 facts · 5 million simulated reader histories · 2,100 requests/s for 60 seconds.</p>${p.server_ms.map((x, i) => '<div class="between stat"><span>' + ["p50", "p95", "p99"][i] + "</span><b>" + x + " ms</b></div>").join("")}<p class="meta">Concurrent model work caused severe slowdowns and errors. Hosted capacity remains untested.</p></section></div>
  <section class="panel"><h3>How to read the numbers</h3><p>Gemma 3 4B rated source support, safety, suitability and distinctness. Recall is the share of eligible candidates kept. Different safety prompts disagreed on 25 of 30 comparable claims. This prototype is for adult evaluation.</p>
- <details><summary>Pass rates for all seven checks</summary>${Object.entries(
+ </section></div><section class="panel"><details><summary>Pass rates for all seven checks</summary>${Object.entries(
    gates,
  )
    .slice(0, 7)
    .map(([k, title]) => bars(title, (r) => (100 * r.passes[k]) / r.candidates))
    .join("")}</details>${ext("/report", "Benchmark JSON")}</section>`;
+    const panels = [samplePanel(audit), models, loadPanel(audit, m.peak)];
+    const labelsByView = ["Sample audit", "Models", "Cost & load"];
+    $("#metrics").innerHTML =
+      `<div class="tabs views" role="group" aria-label="Evaluation views">${labelsByView.map((label, i) => `<button aria-pressed="${i === 0}" class="${i === 0 ? "on" : ""}" aria-controls="study-${i}">${esc(label)}</button>`).join("")}</div>` +
+      panels
+        .map(
+          (html, i) =>
+            `<section aria-label="${esc(labelsByView[i])}" id="study-${i}" ${i ? "hidden" : ""}>${html}</section>`,
+        )
+        .join("");
+    const tabs = main.querySelectorAll(".views button");
+    tabs.forEach(
+      (button, index) =>
+        (button.onclick = () =>
+          tabs.forEach((el, i) => {
+            el.classList.toggle("on", i === index);
+            el.setAttribute("aria-pressed", String(i === index));
+            $("#study-" + i).hidden = i !== index;
+          })),
+    );
+    drawSample(audit, "");
+    $("#audit-topic").onchange = (e) => drawSample(audit, e.target.value);
+    $("#hours").onchange = (e) =>
+      main
+        .querySelectorAll(".price")
+        .forEach(
+          (out, i) =>
+            (out.textContent =
+              "$" + audit.batches[i].usd[Number(e.target.value)].toFixed(7)),
+        );
   } catch (e) {
     if (seq === token)
       $("#metrics").innerHTML = message(

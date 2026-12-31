@@ -4,6 +4,10 @@ FactNest selects up to ten short facts for readers aged 6–12, records evidence
 
 ## Reviewer guide
 
+[Requirements and evidence](reports/BRIEF.md) · [Interactive sample audit](https://factnest-adiiva.vercel.app/#evaluation)
+
+Choose **Sample audit** to inspect a topic, **Models** for the original comparison or **Cost & load** to vary the device lifetime. Each live fact also has a **How this was checked** section.
+
 | Requested item | Where to check it |
 |---|---|
 | 1. Runnable project | [Local setup](#run-locally) with Python 3.12 and SQLite. The ZIP contains the source and fixtures. |
