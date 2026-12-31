@@ -143,13 +143,13 @@ function form(cat = false) {
  <div class="search">${icon("search")}<input id="topic" aria-label="Topic" list="ideas" autocomplete="off" maxlength="64" placeholder="Enter a topic" value="${esc(topic)}" required>
  <button class="btn primary"><b>${cat ? "Fetch" : "Generate"}<span> facts</span></b>${icon("arrow-right")}</button></div>
  <datalist id="ideas">${[...new Set([...recents, ...samples])].map((t) => '<option value="' + esc(t) + '"></option>').join("")}</datalist>
- <div class="option"><label class="switch"><input type="checkbox" role="switch" id="independent" ${strict ? "checked" : ""}>Require independent sources</label><button type="button" aria-label="About independent sources" class="help" data-act="help">${icon("circle-help")}</button></div>
+ <div class="option"><label class="switch"><input type="checkbox" role="switch" id="independent" ${strict ? "checked" : ""}>Require independent sources</label><button type="button" aria-label="About independent sources" class="help" data-act="help">${icon("circle-help")}</button>${cat ? "" : btn("surprise", "Surprise me", "shuffle", "surprise")}</div>
  </form>`;
 }
 function topics() {
   return `<section class="topics"><div class="between"><h2>Featured topics</h2>${btn("all", "All topics", "arrow-right", "link flip")}</div>
  <div class="cards">${features.map(([name, cat]) => `<button class="card ${name.toLowerCase()}" data-act="pick" data-value="${name}" aria-label="${name}"><small>${cat}</small><strong>${name}</strong><span class="arr">${icon("arrow-up-right")}</span><span class="art"></span></button>`).join("")}</div></section>
- <section class="sample between"><div><div class="label">Sample fact</div><h2>Octopuses have three hearts.</h2><p>Simple English Wikipedia · Saved example</p></div>${btn("example", "Inspect evidence", "scan-search", "btn")}</section>`;
+ <section class="sample between"><div><div class="label">From the collection</div><h2>Octopuses have three hearts.</h2><p>Simple English Wikipedia · Saved example</p></div>${btn("example", "Inspect evidence", "scan-search", "btn")}</section>`;
 }
 const plates = ["Octopus", ...features.map(([name]) => name)];
 function plateTitle(i) {
@@ -172,23 +172,32 @@ function turnPlate(step) {
   caption.innerHTML = plateTitle(i);
 }
 function explore() {
-  main.innerHTML = `<section class="hero"><div class="intro"><div class="label">Science &amp; discovery</div><h1>Curiosity,<br><em>checked.</em></h1><p>Explore facts for ages 6–12 and see where each one comes from.</p>${form()}</div>
+  main.innerHTML = `<section class="hero"><div class="intro"><div class="label">Science &amp; discovery</div><h1>Curiosity,<br><em>checked.</em></h1><p>Discover facts for ages 6–12 and trace each one to its source.</p>${form()}</div>
  <figure class="specimen" aria-label="Illustrated topics">
- <div class="mount"><button class="plate" data-act="pick" data-value="Octopus" aria-label="Explore Octopus">${plateArt(0)}</button></div>
+ <div class="mount"><svg class="atlas" aria-hidden="true" viewBox="0 0 600 400">
+ <g fill="none" stroke="currentColor" stroke-width=".75"><ellipse cx="300" cy="200" rx="294" ry="108" transform="rotate(-22 300 200)"/><ellipse cx="300" cy="200" rx="238" ry="133" transform="rotate(23 300 200)" stroke-dasharray="2 5"/></g>
+ <g fill="currentColor"><defs><path id="spark" d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10"/></defs>
+ <use href="#spark" x="84" y="72"/><use href="#spark" x="525" y="345"/><use href="#spark" transform="translate(181 18) scale(.56)"/><use href="#spark" transform="translate(577 178) scale(.65)"/>
+ <circle cx="66" cy="328" r="3"/><circle cx="52" cy="213" r="2"/><circle cx="556" cy="40" r="2"/><circle cx="264" cy="377" r="2"/></g></svg><button class="plate" data-act="pick" data-value="Octopus" aria-label="Explore Octopus">${plateArt(0)}</button></div>
  <figcaption><button aria-label="Previous illustration" data-act="plate" data-value="-1">${icon("arrow-left")}</button>
  <button aria-live="polite" class="caption" data-act="pick" data-value="Octopus">${plateTitle(0)}</button>
  <button aria-label="Next illustration" data-act="plate" data-value="1">${icon("arrow-right")}</button></figcaption></figure></section>
  <div id="output" aria-live="polite"></div><div id="featured">${topics()}</div>`;
 }
 function heading(tag, name, desc) {
-  return `<div class="heading"><div class="label">${tag}</div><h1>${name}</h1><p>${desc}</p></div>`;
+  const image = {
+    catalogue: "jellyfish",
+    evaluation: "saturn",
+    method: "moon",
+  }[page];
+  return `<div class="heading"><div class="label">${tag}</div><h1>${name}</h1><p>${desc}</p><div class="vignette" aria-hidden="true"><span class="print ${image}"></span></div></div>`;
 }
 function catalogue() {
   main.innerHTML =
     heading(
-      "Reader history",
+      "Reader settings",
       "Catalogue",
-      "Choose a reader and fetch up to three unseen facts. Use an invented ID.",
+      "Fetch up to three facts this reader hasn’t seen. Use a made-up reader ID.",
     ) +
     form(true) +
     '<div id="output" aria-live="polite"></div><div id="featured"><section class="topics"><h2>Try a topic</h2><div class="picks" id="suggested">' +
@@ -462,7 +471,7 @@ async function evaluation() {
     heading(
       "Model comparison",
       "Evaluation",
-      "Three methods on the same ten topics. The automated judge compares a claim with its source. It cannot establish real-world truth.",
+      "Three methods, ten topics. An AI judge measured how closely each claim matched its source. A match doesn’t guarantee the claim is true.",
     ) + '<div id="metrics" role="status">Loading results…</div>';
   try {
     const [data, m] = await Promise.all([api("/report"), report()]);
@@ -476,7 +485,7 @@ async function evaluation() {
       ...r,
       name: labels[k] || k,
     }));
-    const pct = (a, b) => ((100 * a) / b).toFixed(1) + "%";
+
     function bars(label, get, max = 100, fmt = (x) => x.toFixed(1) + "%") {
       return (
         '<section class="panel"><h3>' +
@@ -501,8 +510,8 @@ async function evaluation() {
     $("#metrics").innerHTML =
       `<div class="graphs">${bars("Source & safety agreement", (r) => (100 * r.joint) / r.kept_audited)}${bars("Candidate recall", (r) => (100 * r.eligible_kept) / r.eligible)}</div>
  <section class="panel"><h2>Generation trade-offs</h2><div class="tablebox"><table><thead><tr><th>Method</th><th>Proposed</th><th>Kept</th><th>Rejected</th><th>Time</th><th>USD / 1,000 kept</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td>${r.candidates}</td><td>${r.kept}</td><td>${r.candidates - r.kept}</td><td>${r.seconds}s</td><td>$${((m.rate * r.seconds * 1000) / r.kept).toFixed(5)}</td></tr>`).join("")}</tbody></table></div>
- <p>We chose extractive selection for its speed and coverage. Llama had the highest source agreement on the smallest set of keeps. Qwen recovered more eligible candidates.</p><p class="meta">Cached inputs · Local cost allocation assumes 6,000 active device hours. API fees were zero. The separate Gemma review is excluded.</p></section>
- <div class="graphs"><section class="panel"><h3>Independent evidence</h3><p>MobileBERT checked 54 original keeps against other publishers. A missing match leaves the claim unresolved.</p>${Object.entries(
+ <p>FactNest uses extractive selection for speed and coverage. Llama had the highest source agreement but kept the fewest facts. Qwen recovered the most eligible candidates.</p><p class="meta">Cached inputs · Local cost allocation assumes 6,000 active device hours. API fees were zero. The separate Gemma review is excluded.</p></section>
+ <div class="graphs"><section class="panel"><h3>Independent evidence</h3><p>MobileBERT compared 54 accepted facts with other publishers’ sources. A missing match leaves the claim unresolved.</p>${Object.entries(
    m.outside,
  )
    .map(
@@ -621,6 +630,13 @@ document.addEventListener("click", async (e) => {
   const action = b.dataset.act,
     t = b.dataset.value;
   switch (action) {
+    case "surprise": {
+      const pool = (strict ? ["Moon", "Volcano"] : plates).filter(
+        (name) => name !== topic,
+      );
+      openTopic(pool[Math.floor(Math.random() * pool.length)]);
+      break;
+    }
     case "plate":
       turnPlate(Number(t));
       break;
