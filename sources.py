@@ -39,7 +39,44 @@ topics = [
     "Zorvathia",
 ]
 senses = ["Mercury (planet)", "Mercury (element)", "Mercury (mythology)"]
+AMBIGUOUS = {
+    "Mercury": senses,
+    "Python": ["Python (programming language)", "Python (genus)", "Python (mythology)"],
+    "Java": ["Java (programming language)", "Java (island)", "Java coffee"],
+    "Jaguar": ["Jaguar (animal)", "Jaguar Cars"],
+    "Apple": ["Apple (fruit)", "Apple Inc"],
+    "Bat": ["Bat (animal)", "Baseball bat", "Cricket bat"],
+    "Crane": ["Crane (bird)", "Crane (machine)"],
+    "Bass": ["Bass (fish)", "Bass (instrument)"],
+    "Amazon": ["Amazon River", "Amazon rainforest", "Amazon (company)"],
+    "Washington": ["Washington (state)", "Washington DC", "George Washington"],
+    "Georgia": ["Georgia (country)", "Georgia (US state)"],
+    "Turkey": ["Turkey (country)", "Turkey (bird)"],
+}
+ARTICLES = {
+    "Java (island)": "Java",
+    "Jaguar (animal)": "Jaguar",
+    "Apple (fruit)": "Apple",
+    "Apple Inc": "Apple Inc.",
+    "Bat (animal)": "Bat",
+    "Turkey (country)": "Turkey",
+    "Washington DC": "Washington, D.C.",
+    "Georgia (US state)": "Georgia (U.S. state)",
+}
 aliases = {
+    "apple company": "Apple Inc",
+    "apple computer": "Apple Inc",
+    "jaguar car": "Jaguar Cars",
+    "python snake": "Python (genus)",
+    "python language": "Python (programming language)",
+    "java language": "Java (programming language)",
+    "river amazon": "Amazon River",
+    "washington d c": "Washington DC",
+    "georgia u s state": "Georgia (US state)",
+    "volcanos": "Volcano",
+    "kine": "Cattle",
+    "earth s moon": "Moon",
+    "bengalooru": "Bangalore",
     "cow": "Cattle",
     "coww": "Cattle",
     "the sun": "Sun",
@@ -91,10 +128,44 @@ COMMON_NOUNS = set(
 }
 
 
+BASE_NAMES = {
+    norm(t): t
+    for t in [
+        *topics,
+        *AMBIGUOUS,
+        *(name for names in AMBIGUOUS.values() for name in names),
+    ]
+}
+BASE_NAMES.update(aliases)
+
+
+class Vocabulary(dict):
+    """Index by first and last trigrams so one local typo leaves a usable key."""
+
+    def __init__(self, titles):
+        super().__init__((norm(t), t) for t in sorted(titles))
+        self.update(BASE_NAMES)
+        self.buckets = {}
+        for key in self:
+            for edge in (key[:3], key[-3:]):
+                self.buckets.setdefault(edge, []).append(key)
+
+    def nearby(self, key):
+        if len(self) <= 3000:
+            return self
+        options = set(BASE_NAMES)
+        for edge in (key[:3], key[-3:]):
+            options.update(self.buckets.get(edge, ()))
+        return options
+
+
 def resolve(s, extra=()):
     key = norm(s)
-    names = {norm(t): t for t in [*topics, *senses, *extra]}
-    names.update(aliases)
+    if isinstance(extra, dict):
+        names = extra
+    else:
+        names = {norm(t): t for t in extra}
+        names.update(BASE_NAMES)
     if key.startswith("the ") and key not in names:
         key = key[4:]
     if key in names:
@@ -102,7 +173,14 @@ def resolve(s, extra=()):
     if key.endswith("s") and key[:-1] in names:
         return names[key[:-1]]
     close = (
-        difflib.get_close_matches(key, names, n=5, cutoff=0.86) if len(key) >= 5 else []
+        difflib.get_close_matches(
+            key,
+            names.nearby(key) if isinstance(names, Vocabulary) else names,
+            n=5,
+            cutoff=0.86,
+        )
+        if len(key) >= 5
+        else []
     )
     if close and len({names[item] for item in close}) == 1:
         return names[close[0]]
@@ -132,7 +210,7 @@ def clean_article(soup):
 
 
 def source(topic, lang="simple"):
-    title = topic.replace(" ", "_")
+    title = ARTICLES.get(topic, topic).replace(" ", "_")
     url = f"https://{lang}.wikipedia.org/wiki/" + quote(title, safe="()_")
     path = CACHE / (hashlib.sha256(url.encode()).hexdigest() + ".json")
     if path.exists():

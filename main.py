@@ -17,7 +17,7 @@ from corroborate import corroborate
 from extract import extract
 from generate import MODELS, generate
 from publishers import verify_batch
-from sources import HOME, resolve, senses
+from sources import AMBIGUOUS, HOME, resolve
 from verify import checks
 
 ROOT = Path(__file__).parent
@@ -117,8 +117,8 @@ def run(req: Run):
     t = resolve(req.topic)
     if not t:
         raise HTTPException(422, "Enter a topic")
-    if t == "Mercury":
-        return dict(topic=t, choices=senses, candidates=[])
+    if t in AMBIGUOUS:
+        return dict(topic=t, choices=AMBIGUOUS[t], candidates=[])
     with lock:
         try:
             model = os.getenv("GENERATOR", "extractive")
@@ -126,7 +126,7 @@ def run(req: Run):
                 result = generate(t, model)
                 result["candidates"] = [checks(c) for c in result["candidates"]]
             else:
-                result = extract(t)
+                result = extract(t, expand=True) if req.independent else extract(t)
         except httpx.HTTPError as exc:
             raise HTTPException(
                 503, "Evidence or model unavailable. Try a saved topic such as Octopus."
@@ -159,7 +159,7 @@ def fetch(req: Fetch):
         t = db.resolve_topic(req.topic)
         rows = (
             []
-            if t == "Mercury"
+            if t in AMBIGUOUS
             else db.fetch(
                 t,
                 req.reader,
@@ -176,7 +176,7 @@ def fetch(req: Fetch):
         ) from exc
     return dict(
         topic=t,
-        choices=senses if t == "Mercury" else [],
+        choices=AMBIGUOUS.get(t, []),
         facts=rows,
     )
 

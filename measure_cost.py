@@ -153,7 +153,8 @@ def run():
             )
             price(stats[name])
             Path(
-                "reports/cost.json" if workers == 1 else "reports/cost-batch.json"
+                os.getenv("COST_REPORT")
+                or ("reports/cost.json" if workers == 1 else "reports/cost-batch.json")
             ).write_text(json.dumps(stats, indent=2))
             print(
                 name,

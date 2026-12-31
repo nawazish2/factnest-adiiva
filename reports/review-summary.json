@@ -1,0 +1,48 @@
+{
+  "kept": {
+    "n": 54,
+    "outside": {
+      "no match": 24,
+      "supported": 15,
+      "unresolved": 15
+    },
+    "safety": {
+      "0": 54
+    },
+    "multi_safe": 5,
+    "multi_unsafe": 25,
+    "outside_and_separate_safe": 15,
+    "outside_and_multi_safe": 2,
+    "disagree": 25
+  },
+  "rejected": {
+    "n": 91,
+    "outside": {
+      "supported": 17,
+      "no match": 42,
+      "unresolved": 32
+    },
+    "safety": {
+      "0": 91
+    },
+    "multi_safe": 9,
+    "multi_unsafe": 40,
+    "outside_and_separate_safe": 17,
+    "outside_and_multi_safe": 8,
+    "disagree": 40
+  },
+  "strict": {
+    "n": 3,
+    "outside": {
+      "supported": 3
+    },
+    "safety": {
+      "0": 3
+    },
+    "multi_safe": 0,
+    "multi_unsafe": 3,
+    "outside_and_separate_safe": 3,
+    "outside_and_multi_safe": 0,
+    "disagree": 3
+  }
+}

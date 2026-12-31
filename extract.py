@@ -10,7 +10,7 @@ from verify import checks
 
 
 # Verbatim selection keeps public requests independent of paid model providers.
-def extract(t):
+def extract(t, expand=False):
     start = time.perf_counter()
     selected = []
     for lang in ["simple", "en"]:
@@ -40,7 +40,7 @@ def extract(t):
                 len(s),
             )
         )
-        for s in lines[:14]:
+        for s in lines[: 28 if expand else 14]:
             if len(s) < 28:
                 continue
             c = checks(
@@ -53,7 +53,7 @@ def extract(t):
                 )
             )
             selected.append(c)
-        if sum(all(c["checks"].values()) for c in selected) >= 4:
+        if not expand and sum(all(c["checks"].values()) for c in selected) >= 4:
             break
     return dict(
         topic=t,

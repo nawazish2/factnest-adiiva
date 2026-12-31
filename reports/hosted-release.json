@@ -1,0 +1,41 @@
+{
+  "Mercury": [
+    "Mercury (planet)",
+    "Mercury (element)",
+    "Mercury (mythology)"
+  ],
+  "Python": [
+    "Python (programming language)",
+    "Python (genus)",
+    "Python (mythology)"
+  ],
+  "Amazon": [
+    "Amazon River",
+    "Amazon rainforest",
+    "Amazon (company)"
+  ],
+  "Apple": [
+    "Apple (fruit)",
+    "Apple Inc"
+  ],
+  "Moon": {
+    "run": "9608fafddbd4490c963b5fed1623984e",
+    "available": 3,
+    "fetched": 3,
+    "repeat_count": 0,
+    "publishers": [
+      "NASA",
+      "NASA",
+      "NASA"
+    ]
+  },
+  "Volcano": {
+    "run": "ce97e8dc099b483dba299183d8b35237",
+    "available": 1,
+    "fetched": 1,
+    "repeat_count": 0,
+    "publishers": [
+      "British Geological Survey"
+    ]
+  }
+}

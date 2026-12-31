@@ -10,7 +10,7 @@ from functools import lru_cache
 
 from sqlalchemy import create_engine, text
 
-from sources import HOME, norm, now, resolve
+from sources import HOME, norm, now, resolve, Vocabulary
 from verify import checks, context_issue, decide
 
 
@@ -18,9 +18,14 @@ def fingerprint(s):
     return hashlib.sha256(norm(s).encode()).hexdigest()
 
 
-@lru_cache(maxsize=2048)
-def resolve_cached(topic, names):
-    return resolve(topic, names)
+def resolver(names):
+    lookup = Vocabulary(names)
+
+    @lru_cache(maxsize=2048)
+    def match(topic):
+        return resolve(topic, lookup)
+
+    return match
 
 
 class Catalogue:
@@ -33,7 +38,10 @@ class Catalogue:
             pool_size=5,
             connect_args={"prepare_threshold": None} if self.pg else {"timeout": 15},
         )
-        self._names = ()
+        self._titles = frozenset()
+        self._resolve = resolver(())
+        self._refresh = threading.Lock()
+        self._revision = None
         self._held = {}
         self._expires = 0
         self._writer = threading.Lock()
@@ -47,6 +55,12 @@ class Catalogue:
         with self.db.begin() as con:
             if not self.pg:
                 con.exec_driver_sql("PRAGMA journal_mode=WAL")
+                con.exec_driver_sql(
+                    "CREATE TABLE IF NOT EXISTS vocabulary_version (id INTEGER PRIMARY KEY, seq INTEGER NOT NULL)"
+                )
+                con.exec_driver_sql(
+                    "INSERT OR IGNORE INTO vocabulary_version VALUES (1,0)"
+                )
             for statement in [
                 "CREATE TABLE IF NOT EXISTS facts(id TEXT PRIMARY KEY, topic TEXT, score FLOAT, min_age INTEGER, strict_ok INTEGER, data TEXT, removed TEXT)",
                 "CREATE INDEX IF NOT EXISTS ranked ON facts(topic,score DESC) WHERE removed IS NULL",
@@ -56,12 +70,24 @@ class Catalogue:
             ]:
                 con.execute(text(statement))
 
+            if not self.pg:
+                for event_name, action in [
+                    ("ins", "INSERT"),
+                    ("del", "DELETE"),
+                    ("upd", "UPDATE OF topic, removed"),
+                ]:
+                    con.exec_driver_sql(
+                        f"CREATE TRIGGER IF NOT EXISTS vocabulary_{event_name} AFTER {action} ON facts BEGIN UPDATE vocabulary_version SET seq=seq+1 WHERE id=1; END"
+                    )
+
         # Compatibility filter for pre-upgrade demonstration rows. Never erase audit data.
         with self.db.connect() as con:
             for fid, raw in con.execute(
                 text("SELECT id,data FROM facts WHERE removed IS NULL")
             ):
                 old = json.loads(raw)
+                if old.get("model") == "Extractive bulk":
+                    continue  # Current, prevalidated offline import.
                 issue = context_issue(old)
                 if old.get("model") == "Extractive v1":
                     verdict = checks(old)["checks"]
@@ -86,28 +112,37 @@ class Catalogue:
                 json.loads(d)["fact"]
                 for d in con.execute(text("SELECT data FROM facts")).scalars()
             ]
+            gated = bool(r.get("independent"))
             saved = [
                 json.loads(d)
                 for d in con.execute(
                     text(
-                        "SELECT data FROM facts WHERE topic=:t AND removed IS NULL ORDER BY score DESC,id LIMIT :n"
+                        "SELECT data FROM facts WHERE topic=:t AND removed IS NULL ORDER BY score DESC,id"
+                        + ("" if gated else " LIMIT :n")
                     ),
                     {"t": r["topic"], "n": 10 + len(self._held)},
                 ).scalars()
             ]
-            saved = [c for c in saved if c["id"] not in self._held][:10]
+            saved = [c for c in saved if c["id"] not in self._held]
             rows = decide(r["candidates"], prior)
             proofs = {
                 fingerprint(c["fact"]): c["publisher_check"]
                 for c in rows
                 if c.get("publisher_check", {}).get("status") == "supported"
             }
-            if r.get("independent"):
+            if gated:
+                # A fresh review replaces earlier proof even when it abstains.
+                con.execute(
+                    text(
+                        "DELETE FROM corroborated WHERE fact IN (SELECT id FROM facts WHERE topic=:t)"
+                    ),
+                    {"t": r["topic"]},
+                )
                 saved = [
                     dict(c, publisher_check=proofs[c["id"]])
                     for c in saved
                     if c["id"] in proofs
-                ]
+                ][:10]
             r.update(id=uuid.uuid4().hex, at=now(), candidates=rows)
             runtime = float(r.get("seconds", 0))
             for c in rows:
@@ -130,9 +165,9 @@ class Catalogue:
             for fid, proof in proofs.items():
                 con.execute(
                     text(
-                        "INSERT INTO corroborated(fact,proof) SELECT id,:p FROM facts WHERE id=:f AND removed IS NULL ON CONFLICT(fact) DO UPDATE SET proof=excluded.proof"
+                        "INSERT INTO corroborated(fact,proof) SELECT id,:p FROM facts WHERE id=:f AND topic=:t AND removed IS NULL ON CONFLICT(fact) DO UPDATE SET proof=excluded.proof"
                     ),
-                    dict(f=fid, p=json.dumps(proof)),
+                    dict(f=fid, t=r["topic"], p=json.dumps(proof)),
                 )
             con.execute(
                 text("INSERT INTO runs VALUES (:id,:data)"),
@@ -208,21 +243,37 @@ class Catalogue:
     def _decode(con, rows, independent):
         result = [json.loads(row) for row in rows]
         if independent:
+            confirmed = []
             for c in result:
-                c["publisher_check"] = json.loads(
-                    con.execute(
-                        text("SELECT proof FROM corroborated WHERE fact=:f"),
-                        {"f": c["id"]},
-                    ).scalar_one()
-                )
+                proof = con.execute(
+                    text("SELECT proof FROM corroborated WHERE fact=:f"),
+                    {"f": c["id"]},
+                ).scalar_one_or_none()
+                if proof:
+                    c["publisher_check"] = json.loads(proof)
+                    confirmed.append(c)
+            return confirmed
         return result
 
     def resolve_topic(self, topic):
         # Cache vocabulary only. Never cache reader history or visibility.
         if time.monotonic() >= self._expires:
-            self._names = tuple(self.names())
-            self._expires = time.monotonic() + 30
-        return resolve_cached(topic, self._names)
+            with self._refresh:
+                if time.monotonic() >= self._expires:
+                    revision = None
+                    if not self.pg:
+                        with self.db.connect() as con:
+                            revision = con.exec_driver_sql(
+                                "SELECT seq FROM vocabulary_version WHERE id=1"
+                            ).scalar_one()
+                    if self.pg or self._revision != revision:
+                        titles = frozenset(self.names())
+                        if titles != self._titles:
+                            self._resolve = resolver(titles)
+                            self._titles = titles
+                        self._revision = revision
+                    self._expires = time.monotonic() + 30
+        return self._resolve(topic)
 
     def run_record(self, run_id):
         with self.db.connect() as con:

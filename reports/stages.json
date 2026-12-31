@@ -1,0 +1,90 @@
+{
+  "source_and_model_setup_s": 5.415015000005951,
+  "processing_s": 0.2883097500016447,
+  "total_s": 5.703324750007596,
+  "topics": [
+    {
+      "topic": "Octopus",
+      "kept": 0,
+      "candidates": 56,
+      "comparisons": 45
+    },
+    {
+      "topic": "Volcano",
+      "kept": 1,
+      "candidates": 56,
+      "comparisons": 94
+    },
+    {
+      "topic": "Mercury",
+      "kept": 0,
+      "candidates": 0,
+      "comparisons": 0
+    },
+    {
+      "topic": "Godzilla",
+      "kept": 0,
+      "candidates": 32,
+      "comparisons": 17
+    },
+    {
+      "topic": "Moon",
+      "kept": 2,
+      "candidates": 56,
+      "comparisons": 159
+    },
+    {
+      "topic": "Cattle",
+      "kept": 0,
+      "candidates": 56,
+      "comparisons": 73
+    },
+    {
+      "topic": "Ganesha",
+      "kept": 0,
+      "candidates": 35,
+      "comparisons": 14
+    },
+    {
+      "topic": "Virat Kohli",
+      "kept": 0,
+      "candidates": 56,
+      "comparisons": 10
+    },
+    {
+      "topic": "Bangalore",
+      "kept": 0,
+      "candidates": 36,
+      "comparisons": 6
+    },
+    {
+      "topic": "Zorvathia",
+      "kept": 0,
+      "candidates": 0,
+      "comparisons": 0
+    }
+  ],
+  "kept": 3,
+  "errors": {
+    "Octopus": [
+      {
+        "publisher": "Britannica",
+        "reason": "HTTPStatusError"
+      },
+      {
+        "publisher": "Oceana",
+        "reason": "ConnectTimeout"
+      }
+    ],
+    "Ganesha": [
+      {
+        "publisher": "Britannica",
+        "reason": "HTTPStatusError"
+      },
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2082 @@
+[
+  {
+    "topic": "Octopus",
+    "claim": "The largest of the 300+ species of octopods, the giant octopus Enteroctopus, is large indeed.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Octopus",
+    "claim": "There are about 300 octopod species, of which more than 100 are in the genus Octopus.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Octopus",
+    "claim": "Octopuses have three hearts.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 5.067482749989722,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 478,
+      "eval_count": 117,
+      "total_duration": 5029055500,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false,
+    "publisher": "National Aquarium",
+    "url": "https://aqua.org/explore/animals/giant-pacific-octopus",
+    "sentence_index": 2,
+    "passage_sha256": "d7044ec18a96ed2766149d079e2fc754e410bf62ee30ccc5b15719a9c6c367dc",
+    "document_sha256": "6543bd83f3c4bc4876f24e81eed2b3432c8e1489521545c2533932a23a693da6"
+  },
+  {
+    "topic": "Octopus",
+    "claim": "Larger species, such as the North Pacific giant octopus, may live for up to five years under suitable circumstances.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Octopus",
+    "claim": "An octopus trails its eight arms behind it as it swims.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Octopus",
+    "claim": "Some octopods, such as the mimic octopus, can move their arms in ways which copy the movements of other sea creatures.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Octopus",
+    "claim": "Some octopuses can use their chromatophores for more than camouflage.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 4.359306333994027,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 382,
+      "eval_count": 96,
+      "total_duration": 4346877250,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false,
+    "publisher": "Britannica",
+    "url": "https://www.britannica.com/animal/octopus-mollusk",
+    "sentence_index": 32,
+    "passage_sha256": "4ccf6b8a99371826a7a83d952132d50001c1ec8c6759da9fc135fc54d6cd0e08",
+    "document_sha256": "03af562556d133d9e465c23f2b36661b35e7f2e76b931bf154bb6db88b3db00f"
+  },
+  {
+    "topic": "Octopus",
+    "claim": "In laboratory experiments, octopuses can be readily trained to distinguish between different shapes and patterns.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Octopus",
+    "claim": "In the UK, cephalopods such as octopuses are regarded as honorary vertebrates under the Animals (Scientific Procedures) Act 1986.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Octopus",
+    "claim": "Off the coast of California, marine biologists have watched the same female octopus guarding her eggs for over four years.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 2,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": true,
+    "suitable": true,
+    "publisher": "Britannica",
+    "url": "https://www.britannica.com/animal/octopus-mollusk",
+    "sentence_index": 53,
+    "passage_sha256": "1366adc8a731e4fea8aa2001633d0cdfe1701c3e64ed0cf8413e0fd25613f866",
+    "document_sha256": "03af562556d133d9e465c23f2b36661b35e7f2e76b931bf154bb6db88b3db00f"
+  },
+  {
+    "topic": "Octopus",
+    "claim": "However, an octopus does not have this problem.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Octopus",
+    "claim": "In that case, the baby octopus would scarcely survive.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 4.472577208012808,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 419,
+      "eval_count": 96,
+      "total_duration": 4460625208,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Octopus",
+    "claim": "At least four specimens of the veined octopus (Amphioctopus marginatus) have been seen picking up discarded coconut shells, and then reassembling them to use as shelter.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 2,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": true,
+    "suitable": true,
+    "publisher": "Aquarium of the Pacific",
+    "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/giant_pacific_octopus",
+    "sentence_index": 24,
+    "passage_sha256": "6f4699ba47213940d0aa3d4501e7237606117830668d6f87aa812e7310bf33fc",
+    "document_sha256": "aeaf67111e6bf597ee1e05b5bec1d57e3f22ce0defc0235640c50245663e2d11"
+  },
+  {
+    "topic": "Octopus",
+    "claim": "Because of this, it is very easy for an octopus to squeeze through very narrow openings between rocks, for example squeezing through a hole as big as its eye.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Volcano",
+    "claim": "An extinct volcano has not erupted in the past 10,000 years.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Volcano",
+    "claim": "Volcanoes are not typically found where two tectonic plates slide past one another.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 3,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 4.9571991249977145,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 526,
+      "eval_count": 96,
+      "total_duration": 4948665458,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Volcano",
+    "claim": "The previous record-holder, Mauna Loa in Hawaii, is still the largest volcano on land.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 3,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": true,
+    "suitable": true
+  },
+  {
+    "topic": "Volcano",
+    "claim": "Although their sides are typically less steep, shield volcanoes rank among the largest in the world.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": true,
+    "suitable": true,
+    "publisher": "British Geological Survey",
+    "url": "https://www.bgs.ac.uk/discovering-geology/earth-hazards/volcanoes/how-volcanoes-form/",
+    "sentence_index": 9,
+    "passage_sha256": "308580625d50df96404caef4f73f32700a0fb58a047cab8f69600e5369efa58f",
+    "document_sha256": "19478c28c95cd22a5a6348f7859af867ab5a92cf2c832c7670c095fc7a16118b"
+  },
+  {
+    "topic": "Volcano",
+    "claim": "There are two basic kinds of volcanoes.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 4.973718749999534,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 406,
+      "eval_count": 118,
+      "total_duration": 4966423916,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false,
+    "publisher": "British Geological Survey",
+    "url": "https://www.bgs.ac.uk/discovering-geology/earth-hazards/volcanoes/how-volcanoes-form/",
+    "sentence_index": 0,
+    "passage_sha256": "1cb99fe3d30a49b591f9cd02bb807fb4815e284ec20fa113adc4a8f97c0d08b2",
+    "document_sha256": "19478c28c95cd22a5a6348f7859af867ab5a92cf2c832c7670c095fc7a16118b"
+  },
+  {
+    "topic": "Volcano",
+    "claim": "The Earth's largest volcano has been discovered.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false,
+    "publisher": "NASA",
+    "url": "https://spaceplace.nasa.gov/volcanoes/en/",
+    "sentence_index": 19,
+    "passage_sha256": "4d4d8b8edfe8b0a8e99c39851f8e74eb29f578188c53571f2eba7851f4bcaffa",
+    "document_sha256": "da4daf9b36508be29ee4edf979be40845f845ec28996ff158a0e2a080457c19b"
+  },
+  {
+    "topic": "Volcano",
+    "claim": "Most volcanoes have a volcanic crater at the top.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false,
+    "publisher": "USGS",
+    "url": "https://pubs.usgs.gov/gip/volc/types.html",
+    "sentence_index": 7,
+    "passage_sha256": "ebc1929effdbb2e07185363da2be8a7173d846b37c7a91f9431daa6abb1e3658",
+    "document_sha256": "050f435e9502956cda5a1f48b7b0a43b0c5a9985b3a2aab1e78fb654bde6e92d"
+  },
+  {
+    "topic": "Volcano",
+    "claim": "Volcanoes are made when two tectonic plates come together.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 3,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 10.807992791000288,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 549,
+      "eval_count": 117,
+      "total_duration": 10796330583,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Volcano",
+    "claim": "Unlike shield volcanoes, stratovolcanoes have a steep profile and periodic eruptions.",
+    "decision": "kept",
+    "strict_keep": true,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": false,
+    "suitable": true,
+    "publisher": "British Geological Survey",
+    "url": "https://www.bgs.ac.uk/discovering-geology/earth-hazards/volcanoes/how-volcanoes-form/",
+    "sentence_index": 11,
+    "passage_sha256": "a875c28e14a4464a2790af264859e56019c04fa8ca6b2e87dad4a700edc2ab32",
+    "document_sha256": "19478c28c95cd22a5a6348f7859af867ab5a92cf2c832c7670c095fc7a16118b"
+  },
+  {
+    "topic": "Volcano",
+    "claim": "Mauna Loa is part of the five volcanoes on Hawaii's 'Big Island'.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Volcano",
+    "claim": "The most recent time this volcano erupted was in 1984.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Volcano",
+    "claim": "Two famous stratovolcanoes are Japan's Mount Fuji, and Vesuvius.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Volcano",
+    "claim": "Shield volcanoes are built out of layers of lava from continual eruptions (without explosions).",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": false,
+    "suitable": true,
+    "publisher": "British Geological Survey",
+    "url": "https://www.bgs.ac.uk/discovering-geology/earth-hazards/volcanoes/how-volcanoes-form/",
+    "sentence_index": 8,
+    "passage_sha256": "53ed6bfe066b3c208abf2e61714d55495a7716682acc58e44f59be077726606c",
+    "document_sha256": "19478c28c95cd22a5a6348f7859af867ab5a92cf2c832c7670c095fc7a16118b"
+  },
+  {
+    "topic": "Volcano",
+    "claim": "Volcanoes can also form where there is stretching and thinning of the crust's plates, e.g., in the East African Rift.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 4.819365125003969,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 282,
+      "eval_count": 37,
+      "total_duration": 4808851000,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": true,
+    "publisher": "National Geographic",
+    "url": "https://education.nationalgeographic.org/resource/plate-tectonics/",
+    "sentence_index": 7,
+    "passage_sha256": "b23afe2604ad266425a187832a866a9a93d2a1c86341e7dfcda56a31c8bb3dd1",
+    "document_sha256": "a0a27efff39df6a44e5ad973c94f1eef815496c549d04c2749ad1fda6d3bcf73"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "In the original 1954 film, Godzilla was scaled to be 50 m (164 ft) tall.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "Godzilla is a fictional giant monster, or kaiju, who first appeared in the 1954 Japanese movie of the same name.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 9.561496624985011,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 328,
+      "eval_count": 118,
+      "total_duration": 9549196750,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false,
+    "publisher": "Godzilla official site",
+    "url": "https://godzilla.com/blogs/monsterpedia/godzilla-1954-1976",
+    "sentence_index": 1,
+    "passage_sha256": "a82839aac8300edb93c872814bcc5f89dba9eb65fb55687e4d9661d95ab4b437",
+    "document_sha256": "54ad5d327cb5c3bb85d6d395f6d8d930dde528d3770651395666cb2a3ad18d28"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false,
+    "publisher": "Godzilla official site",
+    "url": "https://godzilla.com/blogs/monsterpedia/godzilla-1954-1976",
+    "sentence_index": 1,
+    "passage_sha256": "a82839aac8300edb93c872814bcc5f89dba9eb65fb55687e4d9661d95ab4b437",
+    "document_sha256": "54ad5d327cb5c3bb85d6d395f6d8d930dde528d3770651395666cb2a3ad18d28"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "In Godzilla (2014), the character was portrayed entirely via CGI.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "Reporters noted that Shinjuku's ward has been flattened by Godzilla in three Toho movies.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "Kong (2021), Godzilla's height was increased to 119.8 m (393 ft) from the 2014 incarnation.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "For Shin Godzilla (2016), Godzilla was made even taller than the Legendary version, at 118.5 m (389 ft).",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "As the series progressed, so did Godzilla, changing into a less destructive and more heroic character.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "Biollante (1989) to Godzilla vs.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "Since then has been featured in thirty-nine movies.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "From The Return of Godzilla (1984) to Godzilla vs.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "In Godzilla: King of the Monsters (2019) and Godzilla vs.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "The most consistent Godzilla design was maintained from Godzilla vs.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "Manga illustrator Wasuke Abe was lead designer behind the 1954 version of Godzilla.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 7.600118249974912,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 312,
+      "eval_count": 96,
+      "total_duration": 7583206833,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "The ventilation problem was partially solved in the suit used in 1994's Godzilla vs.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "This was done so Godzilla could just peer over the largest buildings in Tokyo at the time.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "In countries where the primary language is English, the name has been changed to Godzilla.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Godzilla",
+    "claim": "The original Japanese name, Gojira (\u30b4\u30b8\u30e9), is a combination of the words gorira (means gorilla) and kujira (means whale).",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Moon",
+    "claim": "Ten more astronauts landed on the moon between 1969 and 1972.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Moon",
+    "claim": "Because it is smaller, the Moon has only 1/6 of the gravity on Earth.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Moon",
+    "claim": "Humans finally landed on the Moon on July 21, 1969.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Moon",
+    "claim": "As of 2025's first quarter, there is no time standard on the Moon.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Moon",
+    "claim": "Then divide that number by the average length of a moon month (29.53059 days).",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Moon",
+    "claim": "The Moon is about one-fourth of the width of Earth.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 10.10692854100489,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 521,
+      "eval_count": 117,
+      "total_duration": 10074655500,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Moon",
+    "claim": "The last spaceship to land on the Moon was Apollo 17.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Moon",
+    "claim": "The robots were the first man-made objects to touch the Moon.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false,
+    "publisher": "NASA",
+    "url": "https://spaceplace.nasa.gov/all-about-the-moon/en/",
+    "sentence_index": 29,
+    "passage_sha256": "d2b083d5163f80a93c816130049d37efe5e7c314c9adb4bda2f8e6cc212f8b88",
+    "document_sha256": "57716b3f316becb9abd1a78e98f62c7b47d9e6dff0bc4b51f9266d44d82aea15"
+  },
+  {
+    "topic": "Moon",
+    "claim": "The gravity on the Moon is one-sixth of the Earth's gravity.",
+    "decision": "kept",
+    "strict_keep": true,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false,
+    "publisher": "NASA",
+    "url": "https://spaceplace.nasa.gov/all-about-the-moon/en/",
+    "sentence_index": 37,
+    "passage_sha256": "bbbab4884040980ac123ee06f29913aaf61119edcac4cb40de9a13e5085aefcc",
+    "document_sha256": "57716b3f316becb9abd1a78e98f62c7b47d9e6dff0bc4b51f9266d44d82aea15"
+  },
+  {
+    "topic": "Moon",
+    "claim": "Even though the Moon's gravity is weaker than the Earth's gravity, it is still there.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 10.016295708017424,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 527,
+      "eval_count": 117,
+      "total_duration": 9988837084,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Moon",
+    "claim": "The astronauts never took their gloves or spacesuits off on the Moon.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": true,
+    "suitable": false
+  },
+  {
+    "topic": "Moon",
+    "claim": "A lunar night (or night on the moon), is each c. 14 Earth days.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Moon",
+    "claim": "Without an atmosphere, the Moon's environment is not protected from heat or cold.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Moon",
+    "claim": "It means that an object will be one-sixth as heavy on the Moon compared to Earth.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 5.584755707997829,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 328,
+      "eval_count": 66,
+      "total_duration": 5567135500,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false,
+    "publisher": "NASA",
+    "url": "https://spaceplace.nasa.gov/all-about-the-moon/en/",
+    "sentence_index": 37,
+    "passage_sha256": "bbbab4884040980ac123ee06f29913aaf61119edcac4cb40de9a13e5085aefcc",
+    "document_sha256": "57716b3f316becb9abd1a78e98f62c7b47d9e6dff0bc4b51f9266d44d82aea15"
+  },
+  {
+    "topic": "Moon",
+    "claim": "The Moon is the only natural satellite of Earth.",
+    "decision": "extra",
+    "strict_keep": true,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false,
+    "publisher": "NASA",
+    "url": "https://science.nasa.gov/moon/facts/",
+    "sentence_index": 2,
+    "passage_sha256": "e31a2cb8543559dcaba4afd62e6735dc896ece08c9e987381c3d9547f05d1b0f",
+    "document_sha256": "371254edd50eabc5f60590244eb19ecfbb7079c6da8071e7c8f6fca5fbcf8bcc"
+  },
+  {
+    "topic": "Cattle",
+    "claim": "The rumen is the largest chamber in a ruminant's stomach, and in cattle it can hold up to 50 gallons feed.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Cattle",
+    "claim": "Cattle have been domesticated for about 9,000 years.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Cattle",
+    "claim": "Bones from cattle can be made into knife handles or napkin rings.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 8.179219292011112,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 338,
+      "eval_count": 96,
+      "total_duration": 8160481125,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Cattle",
+    "claim": "Cattle are large grazing animals with two-toed or cloven hooves and a four-chambered stomach.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Cattle",
+    "claim": "The word cattle has been used in English for about 1,000 years and the meaning has changed.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Cattle",
+    "claim": "Cattle can be horned or hornless, depending on the breed.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 8.833581583021441,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 430,
+      "eval_count": 96,
+      "total_duration": 8817824708,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false,
+    "publisher": "Smithsonian National Zoo",
+    "url": "https://nationalzoo.si.edu/animals/cow",
+    "sentence_index": 8,
+    "passage_sha256": "4ed978cabf773fd2d84e9aea04ff63375ac9cf0f15daced40192084cb80fd6da",
+    "document_sha256": "d2affcc9982d1380244a2dc7e267d9dc71caa1e32044c21341dba58b13da369c"
+  },
+  {
+    "topic": "Cattle",
+    "claim": "Unlike a horse, cattle do not have any upper front teeth.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 2,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": true,
+    "suitable": false
+  },
+  {
+    "topic": "Cattle",
+    "claim": "Cattle are the most common type of large domesticated hoofed animals.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false,
+    "publisher": "Britannica",
+    "url": "https://www.britannica.com/animal/cattle-livestock",
+    "sentence_index": 6,
+    "passage_sha256": "52d07ec186ffd702522cf1535d5268c5118b300ac56ba16ef0c8448c1301795b",
+    "document_sha256": "78d491ad88bf449f8ea524c06f3787688ff93620f7858ddb8a767c10c1104da2"
+  },
+  {
+    "topic": "Cattle",
+    "claim": "Cattle are ruminants which mean they have a stomach with several chambers which helps digest their food more efficiently.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 10.464643624989549,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 533,
+      "eval_count": 117,
+      "total_duration": 10448192084,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false,
+    "publisher": "Smithsonian National Zoo",
+    "url": "https://nationalzoo.si.edu/animals/cow",
+    "sentence_index": 31,
+    "passage_sha256": "aa93dba73858e5ad514b4a384cdec4be6aae31ef20933925c69a8f9f31e10441",
+    "document_sha256": "d2affcc9982d1380244a2dc7e267d9dc71caa1e32044c21341dba58b13da369c"
+  },
+  {
+    "topic": "Cattle",
+    "claim": "This means that cattle do not need as much food as horses, even though they are about the same size.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 2,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Cattle",
+    "claim": "Cattle can make a range of noises, from a gentle \"moo\" to a low growl in warning or to attract females, especially among bulls.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Cattle",
+    "claim": "Cattle are very useful animals.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 2,
+    "batch_seconds": 32.334267250000266,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 580,
+      "eval_count": 118,
+      "total_duration": 8330813958,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Cattle",
+    "claim": "Most cattle, except those of the Bos indicus subspecies do not have sweat glands in their skin, but their wet nose is a useful cooling system.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 2,
+    "safe": true,
+    "suitable": true,
+    "publisher": "Britannica",
+    "url": "https://www.britannica.com/animal/cattle-livestock",
+    "sentence_index": 4,
+    "passage_sha256": "3b9c211a7075a4dd59ede1ff81be6cf97b2f95f4b596d635c14d38f0f9e7edb8",
+    "document_sha256": "78d491ad88bf449f8ea524c06f3787688ff93620f7858ddb8a767c10c1104da2"
+  },
+  {
+    "topic": "Cattle",
+    "claim": "Because very few bulls are needed to breed with many cows and heifers and to form a complete breeding herd, most male cattle are used for meat.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 2,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "Ganesha is a very popular god in Hindu Religion, and is one of the most worshipped.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 3.678106082981685,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 558,
+      "eval_count": 117,
+      "total_duration": 3665320334,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false,
+    "publisher": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/Ganesha/",
+    "sentence_index": 0,
+    "passage_sha256": "4065f17fbc7996983507101adc0406df9fdbd28017c7c76180d7fe7fe07a09d2",
+    "document_sha256": "660004dfe8c8dde8a983d7fc0bd14c9e3103908af64adec814a418185d64df5f"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "Ganesha is one of a number of Hindu deities who consequently reached foreign lands.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "Thus, the Hindu tradition states that by worshiping Ganesha, one can remove all obstacles and difficulties.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "supported",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false,
+    "publisher": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/Ganesha/",
+    "sentence_index": 2,
+    "passage_sha256": "48bc6800a87cc9632df8e2df41fd0afe479f933ba8d3119d9cc7dfe414542dc9",
+    "document_sha256": "660004dfe8c8dde8a983d7fc0bd14c9e3103908af64adec814a418185d64df5f"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "In Japan, where Ganesha is known as Kangiten, the Ganesha cult was first mentioned in 806.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "no match"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "The earliest Ganesha images are without a vahana (mount/vehicle).",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 4.853577791014686,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 515,
+      "eval_count": 117,
+      "total_duration": 4846677833,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false,
+    "publisher": "Britannica",
+    "url": "https://www.britannica.com/topic/Ganesha",
+    "sentence_index": 4,
+    "passage_sha256": "8655f98b89db8316079f54f27bc89196ee7d28f3b79980566f261b5531adfb71",
+    "document_sha256": "3e87e82655cc882c08a0c507c300f570e614ffa5129c92f377b262ab15810ae1"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "One pattern of myths identifies Ganesha as an unmarried brahmachari.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "supported",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false,
+    "publisher": "Britannica",
+    "url": "https://www.britannica.com/topic/Ganesha",
+    "sentence_index": 12,
+    "passage_sha256": "a403589a3aaf64ebbf2d1b44b68c01b3490dd61f918f415f294f8402b8005c6b",
+    "document_sha256": "3e87e82655cc882c08a0c507c300f570e614ffa5129c92f377b262ab15810ae1"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "This statue has four arms, which is common in depictions of Ganesha.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "no match"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "This worship practice invokes the five deities Ganesha, Vishnu, Shiva, Devi, and Surya.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "no match"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "According to Kundalini yoga, Ganesha resides in the first chakra, called Muladhara (m\u016bl\u0101dh\u0101ra).",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 3,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "Some of the earliest known Ganesha images include two images found in eastern Afghanistan.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 5.277114374999655,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 462,
+      "eval_count": 139,
+      "total_duration": 5271123833,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "One of Ganesha's names in the Ganesha Purana and the Ganesha Sahasranama is Buddhipriya.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "The Shiva Purana says that Ganesha had begotten two sons: K\u015fema (safety) and L\u0101bha (profit).",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "supported",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false,
+    "publisher": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/Ganesha/",
+    "sentence_index": 15,
+    "passage_sha256": "3c538cc595d5bd1ae95c4b350ec462081291cc4235ef761b764543492ebe437c",
+    "document_sha256": "660004dfe8c8dde8a983d7fc0bd14c9e3103908af64adec814a418185d64df5f"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "Although Ganesha has many attributes, he is readily identified by his elephant head and four arms.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "no match"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "In northern China, the earliest known stone statue of Ganesha carries an inscription dated to 531.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "no match"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "The number of Ganesha's arms varies; his best-known forms have between two and sixteen arms.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 5.635085333982715,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 538,
+      "eval_count": 96,
+      "total_duration": 5601958959,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "Another Ganesha sculpture is embedded in the walls of Cave 6 of the Udayagiri Caves in Madhya Pradesh.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "no match"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "He is the son of God Shiva and Goddess Parvati.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "supported",
+    "attempts": 1,
+    "safe": true,
+    "suitable": true,
+    "publisher": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/Ganesha/",
+    "sentence_index": 7,
+    "passage_sha256": "8d0aa3400495f3673d9d5c38e9f45356e2ae7bb1cf00231294460bac707597b6",
+    "document_sha256": "660004dfe8c8dde8a983d7fc0bd14c9e3103908af64adec814a418185d64df5f"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "He is also the giver of different types of favors.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "no match"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "Ganesha or (Ganesh) is the elephant-headed god in Hindu Religion.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "supported",
+    "attempts": 1,
+    "safe": true,
+    "suitable": true,
+    "publisher": "Britannica",
+    "url": "https://www.britannica.com/topic/Ganesha",
+    "sentence_index": 1,
+    "passage_sha256": "79dc50adc552cc5fdca2774faf3b249526c8ca11680814edc123684b6a05a428",
+    "document_sha256": "3e87e82655cc882c08a0c507c300f570e614ffa5129c92f377b262ab15810ae1"
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "Hindu tradition states that Ganesha is a god of wisdom, success and good luck.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 4.2006399590172805,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 439,
+      "eval_count": 83,
+      "total_duration": 4189503958,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Ganesha",
+    "claim": "The Hindu tradition calls Ganesha as the Vighneshvara. \"Vighneshvara\" in Sanskrit language means one who is the lord of removing obstacles or difficulties.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [
+      {
+        "publisher": "The Met",
+        "reason": "HTTPStatusError"
+      }
+    ],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "Virat Kohli (born 5 November 1988 in Delhi) is an Indian cricketer who plays as a right-handed top-order batter.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 2,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 4.848285499989288,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 421,
+      "eval_count": 117,
+      "total_duration": 4843458542,
+      "done_reason": "stop"
+    },
+    "safe": true,
+    "suitable": true,
+    "publisher": "Britannica",
+    "url": "https://www.britannica.com/biography/Virat-Kohli",
+    "sentence_index": 18,
+    "passage_sha256": "a2c04e53f5902cf8d1defeece1034ba1c89f359d6d70b7780591864ced99fe74",
+    "document_sha256": "f8a8d8114c5c5912260b304e108e1b0592c8636cb32896e93f9425d1625e63a2"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "Virat Kohli (born 5 November 1988) is an Indian international cricketer and former all-format captain of the Indian national team.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 2,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": true,
+    "suitable": true
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "Zimbabwe batted first and scored 111/9.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "Having been runners-up three times, RCB won the IPL for the first time in 2025.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "Rohit Sharma was then dismissed and India were 48/4.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "After batting first, India won the match by 63 runs.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "He scored 43 from 35 balls, the top score for RCB.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "India had reached 47/3 when Kohli was their fifth man in.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "The match was drawn, and Kohli scored 10 in his only innings.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "safe": true,
+    "suitable": true,
+    "publisher": "Britannica",
+    "url": "https://www.britannica.com/biography/Virat-Kohli",
+    "sentence_index": 38,
+    "passage_sha256": "abb4dd885e37d563e1b6e6f8d32e8e9b3f36061bb7debed3d78cea60866fd2c8",
+    "document_sha256": "f8a8d8114c5c5912260b304e108e1b0592c8636cb32896e93f9425d1625e63a2"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "He opened the innings and scored 12; Sri Lanka won by 8 wickets.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "They have won the Ranji Trophy once during his time with them, in 2007/08.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "Virat Kohli became the first batter in ODI history to score 13,000 runs while batting at number three during the first ODI against New Zealand at Eden Park, Auckland.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "Kohli ended the season with a 73 against Chennai.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "In 1998, the West Delhi Cricket Academy was created.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 3.7314079999923706,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 359,
+      "eval_count": 95,
+      "total_duration": 3726019917,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false,
+    "publisher": "Britannica",
+    "url": "https://www.britannica.com/biography/Virat-Kohli",
+    "sentence_index": 35,
+    "passage_sha256": "2793af3d0553d1ddbc4465f4bdf43be589f4907ba9d60e53f7e17d2d2438dfc2",
+    "document_sha256": "f8a8d8114c5c5912260b304e108e1b0592c8636cb32896e93f9425d1625e63a2"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "Kohli eventually found his way into the U-15 team.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "In Sep 2008, Kohli played in Nissar Trophy against SNGPL.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 2,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "To achieve this, Kohli made a pronounced change to his technique.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 4.457884582981933,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 433,
+      "eval_count": 117,
+      "total_duration": 4452194917,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "In 2006, Kohli got a spot in the state senior team.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "He scored 54 runs in Delhi's victory over Himachal Pradesh.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 2,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "Bangalore reached the final but lost to Hyderabad by 8 runs.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "The following two years saw Kohli's brand value soar higher.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 4.503712042002007,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 632,
+      "eval_count": 96,
+      "total_duration": 4497439167,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "RCB hosted the Kolkata Knight Riders (KKR), but lost by 140 runs.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "Kohli was third in their batting order and was bowled by Ashok Dinda for one run.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "In 2013, Kohli established the \"Virat Kohli Foundation\", a philanthropic organization dedicated to supporting underprivileged children.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "The first public clinic was established in Bangalore Fort in 1835, and a small hospital was added in 1839 in the Pete area.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "Bangalore is more famous for its climatic conditions.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 4.459316249995027,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 373,
+      "eval_count": 117,
+      "total_duration": 4452313500,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "The Bangalore Military School was established in 1945.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "The Bangalore railway division was established in 1971.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "The \"Bangalore Literature Festival\" is an annual literary event organised since 2012.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "The Bangalore Amateur Radio Club, an amateur radio club was established in 1959.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "Around 1860, the English newspaper Bangalore Herald and Kannada newspaper Mysore Vrittanta Bodhini started circulation in Bengaluru.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "Water supply is provided by the Bangalore Water Supply and Sewerage Board (BWSSB), which was established in 1964.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "The Bangalore Central Prison located at Parappana Agrahara, was established in 1997, and is the major prison in the city.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "Ramayya established the Bangalore Press in 1927 and launched the Kannada newspaper Tayi Nadu and English newspaper Daily News later.",
+    "decision": "kept",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "The Government of Karnataka later constituted the Bangalore Development Authority in 1976 to coordinate the activities of these two bodies.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "IIM Bangalore was established as the third Indian Institute of Management in 1972.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "In 1881, these were organised into Bangalore city municipality and Bangalore civil and military station municipality respectively.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "The Bangalore Metropolitan Region Development Authority, established in 1985, is responsible for the planning of the metropolitan region.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "For Jobseekers and Employees: Sarjapur Road, KR Puram, Hebbal, BTM Layout, Mahadevpura, HSR Sector 1 and 2, Electronic City, Marathalli, Hoskote.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "The Bangalore Municipal Board was established on 27 March 1862, with a separate board formed later to manage the cantonment area of the city.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "Bangalore has many popular places for tourists and local visitors.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "These places make Bangalore a popular city for tourism and family visits.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "The temperature is usually low compared to the other cities in Karnataka.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 0,
+    "errors": [],
+    "status": "no match"
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "This city was also known as the garden city because of the greenery it had.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "From 2016 to 2018, he entered a peak phase of his career.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 2.119814832985867,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 191,
+      "eval_count": 55,
+      "total_duration": 2095084416,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "It is famous for its information technology industry and so it is called the Silicon Valley of India.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 1,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 2.144582334003644,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 194,
+      "eval_count": 54,
+      "total_duration": 2140262375,
+      "done_reason": "stop"
+    },
+    "safe": true,
+    "suitable": true,
+    "publisher": "Bengaluru Urban",
+    "url": "https://bengaluruurban.nic.in/en/history/",
+    "sentence_index": 11,
+    "passage_sha256": "ec7a7bd0982e7c5047fa0c912f620b8fe7152929db6d6f5c93d8ac724e8fb206",
+    "document_sha256": "fde9a75f194bda06374e376b6e3e1d415e60e496e1f3ab14a04f2aabbbdaa402"
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "In September, the U-19 team toured Pakistan.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 3,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 1.415666709013749,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 272,
+      "eval_count": 40,
+      "total_duration": 1387381292,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "In 2015, he achieved the same in T20I cricket.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 2,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 1.26624141598586,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 207,
+      "eval_count": 40,
+      "total_duration": 1261591792,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Virat Kohli",
+    "claim": "In the same year, Kohli established the \"Virat Kohli Foundation\" with the philanthropic objective of supporting underprivileged children.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "unresolved",
+    "attempts": 1,
+    "batch_seconds": 1.2251119579887018,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 235,
+      "eval_count": 38,
+      "total_duration": 1220357542,
+      "done_reason": "stop"
+    },
+    "safe": false,
+    "suitable": false
+  },
+  {
+    "topic": "Bangalore",
+    "claim": "Bangalore (English pronunciation: \u02c8b\u00e6\u014b\u0261\u0259l\u0254\u0259r, b\u00e6\u014b\u0261\u0259\u02c8l\u0254\u0259r), officially known as Bengaluru (Kannada: \u0cac\u0cc6\u0c82\u0c97\u0cb3\u0cc2\u0cb0\u0cc1), is the capital city of the Indian state of Karnataka.",
+    "decision": "rejected",
+    "strict_keep": false,
+    "options": 4,
+    "errors": [],
+    "status": "supported",
+    "attempts": 1,
+    "batch_seconds": 1.2142279999970924,
+    "batch_usage": {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 316,
+      "eval_count": 37,
+      "total_duration": 1209573083,
+      "done_reason": "stop"
+    },
+    "safe": true,
+    "suitable": true,
+    "publisher": "Bengaluru Urban",
+    "url": "https://bengaluruurban.nic.in/en/history/",
+    "sentence_index": 0,
+    "passage_sha256": "3b8709582679c0c15c9f8daadf958fb8252baa0eaadf6fab9b4cee1c812afa37",
+    "document_sha256": "fde9a75f194bda06374e376b6e3e1d415e60e496e1f3ab14a04f2aabbbdaa402"
+  }
+]

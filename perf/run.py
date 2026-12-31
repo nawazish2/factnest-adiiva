@@ -26,6 +26,15 @@ def run():
         workers = int(os.environ.get("WORKERS", "3"))
         # Initialize journal mode once, before workers share the file.
         subprocess.run([sys.executable, "-c", "import main"], env=env, check=True)
+        bulk = os.environ.get("VOLUME_FILE")
+        seed = {}
+        if bulk:
+            seed = json.loads(
+                subprocess.check_output(
+                    [sys.executable, "-m", "perf.seed", bulk, "5000000"], env=env
+                )
+            )
+            print(seed, flush=True)
         server = subprocess.Popen(
             [
                 sys.executable,
@@ -46,17 +55,21 @@ def run():
         )
         try:
             with httpx.Client(base_url="http://127.0.0.1:18736") as client:
-                for _ in range(100):
+                for _ in range(500):
                     if server.poll() is not None:
                         raise RuntimeError("server startup failed")
                     try:
-                        if client.get("/health").is_success:
+                        if client.get("/health", timeout=90).is_success:
                             break
-                    except httpx.ConnectError:
+                    except (httpx.ConnectError, httpx.TimeoutException):
                         pass
                     time.sleep(0.15)
-                counts = {}
-                for t in ["Cattle", "Moon", "Octopus", "Penguin", "Saturn", "Volcano"]:
+                counts = seed.get("seed", {})
+                for t in (
+                    []
+                    if bulk
+                    else ["Cattle", "Moon", "Octopus", "Penguin", "Saturn", "Volcano"]
+                ):
                     rows = (
                         client.post("/runs", json={"topic": t})
                         .raise_for_status()
@@ -72,7 +85,9 @@ def run():
 
             warm = drive(300, 3)
             assert warm["errors"] == 0, warm
-            data = dict(workers=workers, topics=counts, warmup=warm, results=[])
+            data = dict(
+                seed=seed, workers=workers, topics=counts, warmup=warm, results=[]
+            )
             for item in os.getenv("STAGES", "2100x60").split(","):
                 result = drive(*map(int, item.split("x")))
                 print(result, flush=True)

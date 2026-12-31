@@ -1,5 +1,7 @@
 # Evaluation | 10 topics, three methods
 
+See the [latest measurements and changes](RELEASE.md) for the updated prototype. Earlier results below retain their original scope.
+
 The [current sample](current.jsonl) replays the frozen [extractive run](extract.jsonl) through updated checks. The comparison below uses the original run. Each row includes its source, automated checks, reasons, elapsed-time allocation, cost status and Gemma audit. See [the run manifest](extract-runs.json) for topics with no candidates. Two local alternatives use [Qwen](qwen3.jsonl) and [Llama](llama3.2.jsonl). The run manifests include generator and evaluation usage separately.
 
 See the [validation addendum](VALIDATION.md) for the later independent publisher, compute and peak load experiments.

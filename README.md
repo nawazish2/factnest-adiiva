@@ -1,12 +1,12 @@
 # FactNest
 
-[Independent evidence, peak load and compute results](reports/VALIDATION.md) · [Live verification record](reports/hosted-independent.json)
+[Latest evaluation and reproducible measurements](reports/RELEASE.md) · [Live verification record](reports/hosted-release.json) · [Earlier experiments](reports/VALIDATION.md)
 
-Try **Moon** with **Require independent publisher support** enabled. Generate, inspect the publisher link, then fetch with the same setting. An unsupported topic can return no matches. Standard mode uses Wikipedia and the optional review button.
+Try **Python** for a clarification, then **Moon** with **Require independent publisher support** enabled. Generate, inspect the publisher link, then fetch with the same setting. An unsupported topic can return no matches. Standard mode uses Wikipedia and the optional review button.
 
-[Four-page design note](FactNest-design.pdf) · [API walkthrough](FactNest-demo.mp4) · [Measured evaluation](reports/EVALUATION.md) · [Primary JSONL](reports/current.jsonl) · [Topic manifest](reports/extract-runs.json)
+[Four-page design note](FactNest-design.pdf) · [API walkthrough](FactNest-demo.mp4) · [Measured evaluation](reports/EVALUATION.md) · [Ten-topic sample](reports/ten-topics.jsonl) · [Hard-case JSONL](reports/current.jsonl) · [Topic manifest](reports/extract-runs.json)
 
-[Open the reviewer demo](https://factnest-adiiva.vercel.app) · [API documentation](https://factnest-adiiva.vercel.app/docs) · [Benchmark data](reports/summary.json) · [Load test](reports/load.json)
+[Open the reviewer demo](https://factnest-adiiva.vercel.app) · [API documentation](https://factnest-adiiva.vercel.app/docs) · [Benchmark data](reports/summary.json) · [Large local load test](reports/peak-volume.json)
 
 Choose **Generate → Saturn**. Inspect an evidence card, then open Rejected to see why candidates failed. Available shows the ten highest-ranked active results, including saved claims. Rejected describes this specific run, including candidates already in the catalogue. Run JSON opens the complete snapshot at GET /runs/{id}. Choose **Fetch as reader**, fetch twice and click **New reader**. Try **Mercury** for disambiguation or **Zorvathia** for abstention. Use invented reader IDs only.
 
@@ -63,7 +63,7 @@ python report.py
 
 Set GENERATOR=qwen3:1.7b or GENERATOR=llama3.2:1b before starting the local API to use the respective LLM. Leave it unset for the free extractive pipeline. Never expose an Ollama server to the internet. The optional live_smoke.py tests the hosted app using three pseudonymous readers and writes their history, so it is separate from the offline tests. The load script starts its own disposable local server on port 18736. It does not load test the public URL.
 
-- **sources.py** normalizes aliases, fuzzy matches and resolves multiple Mercury senses. It stores retrieval timestamps, links and page digests. **extract.py** ranks source sentences for the public service.
+- **sources.py** normalizes aliases, fuzzy matches and returns choices for twelve ambiguous names. It stores retrieval timestamps, links and page digests. **extract.py** ranks source sentences for the public service.
 - **generate.py** supplies numbered excerpts to a local model with structured output and fixed sampling settings. **verify.py** applies quantity and qualifier guards, MobileBERT entailment for rewrites, rule-based checks, ranking and duplicate detection.
 - **catalogue.py** applies uniqueness and reader exclusions within transactions. **main.py** serves the API and static dashboard.
 - **bench.py**, **baseline.py**, **evaluate.py** and **summarize.py** collect and score the experimental runs. A topic with no candidates appears only in its run manifest.

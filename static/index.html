@@ -14,7 +14,7 @@
 <div id="controls"><form><input id="topic" aria-label="Topic" value="Octopus" maxlength="64" required><button class="go">Generate facts →</button></form>
 <div class="tools" id="samples"></div>
 <div style="margin-top:16px"><label><input id="independent" type="checkbox"> Require independent publisher support</label>
-<div class="sub">Try Moon. Only claims matched to another publisher will qualify. Generate with this setting before fetching.</div></div><div class="row" id="settings" hidden><label>Reader <input id="reader" value="Reader A" maxlength="60"></label><label>Age <select id="age"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option></select></label><label>Safety <select id="safety"><option>Standard</option><option>Strict</option></select></label><button id="newreader">New reader</button></div></div></section>
+<div class="sub">Try Moon or Volcano. Generate first, then fetch with this setting. A missing match means insufficient evidence.</div></div><div class="row" id="settings" hidden><label>Reader <input id="reader" value="Reader A" maxlength="60"></label><label>Age <select id="age"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option></select></label><label>Safety <select id="safety"><option>Standard</option><option>Strict</option></select></label><button id="newreader">New reader</button></div></div></section>
 <div class="row"><div role="status" id="status"></div><div id="tabs" class="tools"></div></div><div id="cards"></div>
 </main><footer>FactNest · Research prototype for reviewers. Automated checks can miss errors. <span id="store"></span><br>Excerpts from <a href="https://simple.wikipedia.org/">Simple English</a> and <a href="https://en.wikipedia.org/">English Wikipedia</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Formatting and citations removed. <a href="/docs">API docs</a></footer>
 <script>
@@ -50,7 +50,7 @@ function render(rows){cards.replaceChildren();for(let c of rows){
  let a=el(cards,'article',''),row=el(a,'div','','row');
  el(row,'span',c.status==='kept'?'✓ Kept':'Rejected','badge '+(c.status==='kept'?'':'bad'));
  el(row,'small',c.status==='kept'?c.topic+' · Ages '+c.min_age+'–12':c.topic);
- el(a,'p',c.fact);if(c.reasons.length)el(a,'small',c.reasons.join(' · '));
+ el(a,'p',c.fact);if(c.status==='kept'&&!c.publisher_check)el(a,'small','Source match only · Independent support not required','sub');if(c.reasons.length)el(a,'small',c.reasons.join(' · '));
  if(c.publisher_check)showPublisher(a,c.publisher_check);else if(c.id && c.status==='kept')reviewControl(a,c);let d=el(a,'details','');el(d,'summary','Evidence & checks');let checks=el(d,'div','','checks');
  for(let [k,v] of Object.entries(c.checks))el(checks,'span',(v?'✓ ':'× ')+k,'badge '+(v?'':'bad'));
  if(c.evidence){el(d,'blockquote',c.evidence.text);let link=el(d,'a','Read source ↗');link.href=c.evidence.url;link.target='_blank';link.rel='noopener';el(d,'div','Retrieved '+c.evidence.at.slice(0,10)+' · '+c.model,'sub')}
@@ -77,11 +77,11 @@ function setResults(data){
  const rejected=data.candidates.filter(c=>c.status==='rejected');
  const added=data.candidates.length-rejected.length;
  const summary=data.topic+' · '+data.candidates.length+' candidates · '+added+' added · '+Math.round(data.seconds*1000)+' ms generation';
- statusBox.textContent=summary;
+ statusBox.textContent=summary+(data.independent?' · Independent review':'');
  function show(list,active){
    tabs.querySelectorAll('button').forEach(b=>{if(b===available||b===dropped)b.setAttribute('aria-pressed',String(b===active))});
    render(list);
-   if(!list.length)el(cards,'div',active===dropped?'No rejected candidates.':data.candidates.length?'No candidates passed all required checks. See the rejection reasons.':'No usable evidence. No facts were added.','note');
+   if(!list.length)el(cards,'div',active===dropped?'No rejected candidates.':data.independent&&data.candidates.length?'No fact passed all checks with outside support. Open Rejected to see why.':data.candidates.length?'No candidates passed all required checks. See the rejection reasons.':'No usable evidence. No facts were added.','note');
  }
  const available=button(tabs,'Available '+accepted.length,()=>show(accepted,available));
  const dropped=button(tabs,'Rejected '+rejected.length,()=>show(rejected,dropped));
@@ -93,7 +93,7 @@ async function submit(e){
  e?.preventDefault();
  if($('.go').disabled||mode===2)return;
  const reader=$('#reader').value.trim();
- if(!topic.value.trim()||(mode&&!reader)){reset();statusBox.textContent='Please enter a topic and a reader ID.';return}
+ if(!topic.value.trim()||(mode&&!reader)){reset();statusBox.textContent=mode?'Please enter a topic and a reader ID.':'Please enter a topic.';return}
  reset();const id=version;busy(true);
  statusBox.textContent=mode?'Checking reader history…':$('#independent').checked?'Comparing independent publisher passages…':'Checking source passages…';
  try{
@@ -102,7 +102,7 @@ async function submit(e){
    const r=await request(mode?'/fetch':'/runs',data);
    if(id!==version)return;
    if(r.choices?.length){
-     statusBox.textContent='Which Mercury did you mean?';
+     statusBox.textContent='Which '+r.topic+' did you mean?';
      for(const t of r.choices)button(tabs,t,()=>{topic.value=t;submit()});
      return;
    }
@@ -118,12 +118,20 @@ async function submit(e){
 }
 async function select(i){mode=i;let id=++version;document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j));$('#controls').hidden=i===2;$('#settings').hidden=i!==1;
  $('#eyebrow').textContent=['01 / Source explorer','02 / Reader history','03 / Method comparison'][i];$('#title').textContent=['Where did that fact come from?','What’s new for this reader?','How did the models compare?'][i];
- $('#intro').textContent=['Select up to ten sentences from Wikipedia. Use MobileBERT to cross-check a saved fact against another publisher and edition. Inspect the evidence and rejected candidates.','Fetch up to three unseen facts from generated topics. Change readers to compare results.','Ten topics, two local language models and the live extractive method. Gemma assessed passage support and safety. This measures agreement with a source, not independent truth.'][i];
+ $('#intro').textContent=['Enter a topic to see up to ten facts selected from Wikipedia. Inspect the evidence, check another publisher or explore why a candidate was rejected.','Fetch up to three unseen facts from generated topics. Change readers to compare results.','Ten topics, two local language models and the live extractive method. Gemma assessed passage support and safety. This measures agreement with a source, not independent truth.'][i];
  $('.go').textContent=i?'Fetch facts →':'Generate facts →';statusBox.textContent='';cards.replaceChildren();tabs.replaceChildren();
- if(i===2){let report;try{report=await request('/report')}catch(err){if(id===version)statusBox.textContent=err.message;return}if(id!==version)return;for(let [model,m] of Object.entries(report)){let a=el(cards,'article','');el(a,'h2',model==='extract'?'Extractive · live method':model);el(a,'p',m.kept+' kept from '+m.candidates+' candidates');el(a,'div',m.seconds+' s total · '+m.empty+' empty topics');if(m.kept_audited)el(a,'div',m.joint+' of '+m.kept_audited+' audited kept facts supported and safe by Gemma');if(m.eligible)el(a,'div',m.eligible_kept+' of '+m.eligible+' eligible candidates retained');el(a,'div',m.tokens+' generator tokens · $0 API fees');let d=el(a,'details','');el(d,'summary','Pass counts by check');for(const [check,n] of Object.entries(m.passes))el(d,'div',check+' · '+n+' / '+m.candidates);el(a,'small','Local electricity and hardware costs excluded. Kept counts measure yield, not accuracy.')}if(!cards.children.length)statusBox.textContent='Benchmark report pending.'}
+ if(i===2){let report;try{report=await request('/report')}catch(err){if(id===version)statusBox.textContent=err.message;return}if(id!==version)return;for(let [model,m] of Object.entries(report)){let a=el(cards,'article','');el(a,'h2',model==='extract'?'Extractive · live method':model);el(a,'p',m.kept+' kept from '+m.candidates+' candidates');el(a,'div',m.seconds+' s total · '+m.empty+' empty topics');if(m.kept_audited)el(a,'div',m.joint+' of '+m.kept_audited+' audited kept facts supported and safe by Gemma');if(m.eligible)el(a,'div',m.eligible_kept+' of '+m.eligible+' eligible candidates retained');el(a,'div',m.tokens+' generator tokens · $0 API fees');let d=el(a,'details','');el(d,'summary','Pass counts by check');for(const [check,n] of Object.entries(m.passes))el(d,'div',check+' · '+n+' / '+m.candidates);el(a,'small','Local electricity and hardware costs excluded. Kept counts measure yield, not accuracy.')}if(!cards.children.length)statusBox.textContent='Benchmark report pending.';
+ else {
+ let a=el(cards,'article','');el(a,'h2','Independent evidence');
+ el(a,'p','2 of 54 original facts matched a separate publisher in the local recheck.');
+ el(a,'div','Searching both editions for more candidates yielded 3 qualifying facts across Moon and Volcano. Unmatched claims remain uncertain.');
+ let b=el(cards,'article','');el(b,'h2','Offline volume test');
+ el(b,'p','100,000 kept from 471,495 candidates in 64.4 seconds.');
+ el(b,'div','Standard checks on two local Wikipedia snapshots. This run excludes downloads and independent publisher review.');
+ }}
 }
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>select(i));$('form').onsubmit=submit;
-for(let t of ['Octopus','Mercury','Cow','Volcano','Saturn','Godzilla'])button($('#samples'),t,()=>{topic.value=t;submit()});select(0);
+for(let t of ['Octopus','Mercury','Python','Cow','Volcano','Saturn','Godzilla'])button($('#samples'),t,()=>{topic.value=t;submit()});select(0);
 let initial;
 try{initial=localStorage.getItem('demo-reader')}catch{}
 $('#reader').value=initial||freshReader();

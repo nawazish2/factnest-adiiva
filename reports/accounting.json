@@ -1,0 +1,81 @@
+{
+  "inr_per_usd": 92.84,
+  "fx_date": "2026-12-24",
+  "fx_source": "https://fred.stlouisfed.org/series/DEXINUS",
+  "sampled_avg_w": 12.075185172033729,
+  "volume": {
+    "kept": 100000,
+    "elapsed_s": 64.3689795419923,
+    "measured_energy": true,
+    "energy_wh": 0.21590759647344662,
+    "api_usd": 0,
+    "allocations": [
+      {
+        "active_hours": 6000,
+        "hardware_inr": 0.2711841267741342,
+        "energy_inr": 0.0009715841841305098,
+        "total_inr": 0.27215571095826474,
+        "per_1000_inr": 0.0027215571095826475,
+        "per_1000_usd": 2.9314488470299952e-05
+      },
+      {
+        "active_hours": 2000,
+        "hardware_inr": 0.8135523803224026,
+        "energy_inr": 0.0009715841841305098,
+        "total_inr": 0.8145239645065331,
+        "per_1000_inr": 0.008145239645065331,
+        "per_1000_usd": 8.773416248454686e-05
+      }
+    ]
+  },
+  "cold_standard": {
+    "kept": 54,
+    "elapsed_s": 4.42784204200143,
+    "measured_energy": true,
+    "energy_wh": 0.033193648330783074,
+    "api_usd": 0,
+    "allocations": [
+      {
+        "active_hours": 6000,
+        "hardware_inr": 0.01865433452880232,
+        "energy_inr": 0.00014937141748852384,
+        "total_inr": 0.018803705946290845,
+        "per_1000_inr": 0.34821677678316376,
+        "per_1000_usd": 0.0037507192673757405
+      },
+      {
+        "active_hours": 2000,
+        "hardware_inr": 0.05596300358640696,
+        "energy_inr": 0.00014937141748852384,
+        "total_inr": 0.05611237500389549,
+        "per_1000_inr": 1.0391180556276942,
+        "per_1000_usd": 0.011192568457859695
+      }
+    ]
+  },
+  "cold_external": {
+    "kept": 3,
+    "elapsed_s": 6.816108625003835,
+    "measured_energy": false,
+    "energy_wh": 0.022862714944338197,
+    "api_usd": 0,
+    "allocations": [
+      {
+        "active_hours": 6000,
+        "hardware_inr": 0.028716013188673565,
+        "energy_inr": 0.00010288221724952189,
+        "total_inr": 0.028818895405923087,
+        "per_1000_inr": 9.606298468641029,
+        "per_1000_usd": 0.10347154748643936
+      },
+      {
+        "active_hours": 2000,
+        "hardware_inr": 0.0861480395660207,
+        "energy_inr": 0.00010288221724952189,
+        "total_inr": 0.08625092178327022,
+        "per_1000_inr": 28.75030726109007,
+        "per_1000_usd": 0.3096758645098026
+      }
+    ]
+  }
+}

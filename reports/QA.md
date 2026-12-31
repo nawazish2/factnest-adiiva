@@ -1,8 +1,10 @@
 # Release checks • 31 December 2026
 
+See the [latest measurements and changes](RELEASE.md) for the updated prototype. Earlier results below retain their original scope.
+
 ## Reproduce locally
 
-Run `python -m pytest -q` from the repository root after installing the dependencies listed in the README. The release suite has 61 tests. Test discovery overrides the database URL and uses temporary storage. These tests do not contact a hosted database or assign manual fact labels.
+Run `python -m pytest -q` from the repository root after installing the dependencies listed in the README. The release suite includes regression, performance-index and evidence tests. Test discovery overrides the database URL and uses temporary storage. These tests do not contact a hosted database or assign manual fact labels.
 
 | Area | Reproduced problem | Change and check |
 |---|---|---|

@@ -1,5 +1,7 @@
 # Validation addendum • 31 December 2026
 
+See the [latest measurements and changes](RELEASE.md) for the updated prototype. Earlier results below retain their original scope.
+
 This addendum supersedes the earlier capacity and evidence limitations where the new tests provide additional measurements. No reviewer email was sent.
 
 ## 1. Independent evidence

@@ -14,7 +14,7 @@ if not HOST.startswith("http"):
     HOST = "http://" + HOST
 
 
-def ask(model, prompt, properties, limit=650):
+def ask(model, prompt, properties, limit=650, *, expected_rows=None):
     schema = {
         "type": "object",
         "properties": {
@@ -31,6 +31,12 @@ def ask(model, prompt, properties, limit=650):
         },
         "required": ["rows"],
     }
+    if expected_rows is not None:
+        if not 1 <= expected_rows <= 14:
+            raise ValueError("Invalid batch size")
+        schema["properties"]["rows"].update(
+            minItems=expected_rows, maxItems=expected_rows
+        )
     r = httpx.post(
         HOST + "/api/generate",
         json=dict(

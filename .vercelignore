@@ -9,3 +9,9 @@ reports/*.jsonl
 .venv
 *.mp4
 *.pdf
+reports/accounting.json
+reports/volume.json
+reports/recheck-cost.json
+reports/blind-review.json
+reports/expanded.json
+reports/peak-volume*.json

@@ -9,6 +9,7 @@ import time
 import httpx
 from bs4 import BeautifulSoup
 
+from concurrent.futures import ThreadPoolExecutor
 from generate import danger
 from sources import HOME, now
 
@@ -66,6 +67,55 @@ SOURCES = {
 }
 
 
+SOURCES["Octopus"].append(
+    ("National Aquarium", "https://aqua.org/explore/animals/giant-pacific-octopus")
+)
+
+SOURCES["Octopus"].append(
+    ("Britannica", "https://www.britannica.com/animal/octopus-mollusk")
+)
+
+SOURCES["Volcano"].append(
+    (
+        "British Geological Survey",
+        "https://www.bgs.ac.uk/discovering-geology/earth-hazards/volcanoes/how-volcanoes-form/",
+    )
+)
+
+SOURCES["Volcano"].append(("NASA", "https://spaceplace.nasa.gov/volcanoes/en/"))
+
+SOURCES["Volcano"].append(
+    ("NOAA", "https://oceanservice.noaa.gov/facts/volcanoes.html")
+)
+
+SOURCES["Moon"].append(("NASA", "https://spaceplace.nasa.gov/all-about-the-moon/en/"))
+
+SOURCES["Moon"].append(
+    (
+        "Royal Museums Greenwich",
+        "https://www.rmg.co.uk/stories/space-astronomy/interesting-facts-about-moon",
+    )
+)
+
+SOURCES["Cattle"].append(
+    ("Britannica", "https://www.britannica.com/animal/cattle-livestock")
+)
+
+SOURCES["Virat Kohli"].append(
+    ("Britannica", "https://www.britannica.com/biography/Virat-Kohli")
+)
+
+SOURCES["Bangalore"].append(
+    ("Bengaluru Urban", "https://bengaluruurban.nic.in/en/history/")
+)
+
+SOURCES["Ganesha"].append(
+    ("World History Encyclopedia", "https://www.worldhistory.org/Ganesha/")
+)
+
+SOURCES["Ganesha"].append(("Britannica", "https://www.britannica.com/topic/Ganesha"))
+
+
 def document(name, url):
     folder = HOME / "publishers"
     folder.mkdir(exist_ok=True, parents=True)
@@ -119,7 +169,9 @@ def document(name, url):
 def documents(topic):
     result = []
     errors = []
-    for name, url in SOURCES.get(topic, []):
+
+    def read(pair):
+        name, url = pair
         try:
             doc = document(name, url)
             if doc["sentences"]:
@@ -128,6 +180,11 @@ def documents(topic):
                 errors.append(dict(publisher=name, reason="no usable passage"))
         except (httpx.HTTPError, OSError, ValueError) as error:
             errors.append(dict(publisher=name, reason=type(error).__name__))
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(read, SOURCES.get(topic, [])))
+    result.sort(key=lambda d: d["url"])
+    errors.sort(key=lambda e: e["publisher"])
     return result, errors
 
 
@@ -167,13 +224,15 @@ def inspect_claim(c, docs, errors):
     )
     best = None
     for overlap, excerpt, i, doc in sorted(ranked, key=lambda x: -x[0])[:5]:
-        score = probability(excerpt, query)
         record["checked"] += 1
         match = numbers(query) <= numbers(excerpt)
         neg = r"\b(?:no|not|cannot|never|without)\b"
         polarity = bool(re.search(neg, excerpt, re.I)) == bool(
             re.search(neg, query, re.I)
         )
+        if not match or not polarity or overlap < 0.32:
+            continue
+        score = probability(excerpt, query)
         passed = match and polarity and score >= 0.90 and overlap >= 0.32
         key = (passed, score, overlap)
         if best is None or key > best:
