@@ -17,10 +17,10 @@ FactNest selects up to ten short facts for readers aged 6–12, records evidence
 
 ## Try the demo
 
-1. Choose **Saturn**. Open **Evidence & checks** on a fact, then review **Rejected**. Repeating a run can add zero new facts while previously saved facts remain available.
+1. Choose **Saturn**. Select a fact to view **Evidence & checks**, then review **Rejected**. Repeating a run can add zero new facts while previously saved facts remain available.
 2. Choose **Fetch as reader**. Fetch again with the same reader, then choose **New reader**. The same reader should receive different IDs until eligible facts run out. Use invented IDs.
 3. Try **Python** or **Mercury** to see the meaning choices. In **Catalogue**, request **Zorvathia** to test an empty response.
-4. Return to **Generate**. Enable **Require independent publisher support**, enter **Moon**, then fetch with that option enabled. Inspect the publisher link. Availability and model scores may vary. [Recorded public results](reports/hosted-release.json) show the tested behavior.
+4. Return to **Explore**. Enable **Require independent sources**, enter **Moon**, then fetch with that option enabled. Inspect the publisher link. Availability and model scores may vary. [Recorded public results](reports/hosted-release.json) show the tested behavior.
 
 [API documentation](https://factnest-adiiva.vercel.app/docs) · [Hard-case candidate output](reports/current.jsonl) · [Hard-case manifest](reports/extract-runs.json) · [Large local load test](reports/peak-volume.json)
 
@@ -88,3 +88,5 @@ Set GENERATOR=qwen3:1.7b or GENERATOR=llama3.2:1b before starting the local API 
 Snapshots and saved excerpts contain adapted text by English and Simple English Wikipedia contributors. Each snapshot has the originating article URL, which links to the edit history. Citations, markup and some whitespace were removed. Article text and adaptations are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [MobileBERT MNLI](https://huggingface.co/Xenova/mobilebert-uncased-mnli) for the verification model. Model weights are downloaded separately.
 
 OpenAI Codex assisted with planning, architecture, code, tests, deployment, automated experiments, documentation and the API walkthrough. Candidate decisions and evaluation labels are generated programmatically. No manual fact labels were supplied.
+
+The interface uses AI-generated natural history illustrations for navigation. They are decorative and play no role in checking facts. Newsreader and DM Sans from Fontsource and the Lucide icons are served locally with their licenses in `static/art`.

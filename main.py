@@ -9,6 +9,7 @@ from typing import Annotated
 import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -22,6 +23,7 @@ from verify import checks
 
 ROOT = Path(__file__).parent
 app = FastAPI(title="FactNest", version="0.1")
+app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 db = Catalogue(os.getenv("DATABASE_URL", "sqlite:///" + str(HOME / "facts.db")))
 lock = BoundedSemaphore(4)
 

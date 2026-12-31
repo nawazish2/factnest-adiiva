@@ -13,7 +13,7 @@ def check():
     with httpx.Client(
         base_url="https://factnest-adiiva.vercel.app", timeout=115
     ) as client:
-        assert "Cross-check with AI" in client.get("/").raise_for_status().text
+        assert "Cross-check with AI" in client.get("/static/app.js").raise_for_status().text
         assert client.get("/health").json()["storage"] == "PostgreSQL"
         data = client.post("/runs", json={"topic": "Volcano"}).raise_for_status().json()
         facts = data["saved"] + [c for c in data["candidates"] if c["status"] == "kept"]

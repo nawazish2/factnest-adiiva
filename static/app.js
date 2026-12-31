@@ -1,0 +1,724 @@
+const $ = (s) => document.querySelector(s),
+  main = $("main"),
+  modal = $("dialog");
+const esc = (x) =>
+  String(x ?? "").replace(
+    /[&<>"']/g,
+    (k) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        k
+      ],
+  );
+const icon = (k) =>
+  '<svg class="ico" aria-hidden="true"><use href="/static/art/icons.svg#' +
+  k +
+  '"/></svg>';
+const btn = (action, text, ic, cls = "link", value = "") =>
+  '<button type="button" class="' +
+  cls +
+  '" data-act="' +
+  action +
+  '" data-value="' +
+  esc(value) +
+  '">' +
+  (ic ? icon(ic) : "") +
+  esc(text) +
+  "</button>";
+const ext = (url, text) =>
+  '<a class="link" target="_blank" rel="noopener" href="' +
+  esc(url) +
+  '">' +
+  esc(text) +
+  icon("arrow-up-right") +
+  "</a>";
+const routes = ["explore", "catalogue", "evaluation", "method"];
+document
+  .querySelectorAll("nav a")
+  .forEach((a, i) =>
+    a.insertAdjacentHTML(
+      "afterbegin",
+      icon(["compass", "library", "chart-no-axes-column", "workflow"][i]),
+    ),
+  );
+const id = () =>
+  "Reader " +
+  crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8, "0");
+function saved(k, init) {
+  try {
+    return JSON.parse(localStorage.getItem(k)) ?? init;
+  } catch {
+    return init;
+  }
+}
+function persist(k, v) {
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+  } catch {}
+}
+let page,
+  seq = 0,
+  topic = "",
+  strict = false,
+  reader = saved("fn-reader", id()),
+  age = 12,
+  safe = false,
+  recents = saved("fn-recent", []),
+  run,
+  seen = new Map(),
+  active = [],
+  n = 0,
+  checks = new Map(),
+  pending = false,
+  autoFetch = false;
+const features = [
+  ["Saturn", "Astronomy"],
+  ["Volcano", "Geology"],
+  ["Moon", "Astronomy"],
+  ["Jellyfish", "Marine life"],
+];
+const samples = [
+  "Octopus",
+  "Saturn",
+  "Moon",
+  "Volcano",
+  "Jellyfish",
+  "Mercury",
+  "Cow",
+  "Python",
+  "Penguin",
+  "Godzilla",
+  "Bangalore",
+  "Ganesha",
+];
+const gates = {
+  true: "Source support",
+  safe: "Safety",
+  fun: "Interest",
+  age: "Age fit",
+  clear: "Clarity",
+  neutral: "Neutrality",
+  new: "Novelty",
+  independent: "Outside support",
+};
+async function api(url, data) {
+  const r = await fetch(
+    url,
+    data
+      ? {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        }
+      : {},
+  );
+  const b = await r.json().catch(() => null);
+  if (!r.ok || !b)
+    throw Error(
+      typeof b?.detail === "string"
+        ? b.detail
+        : r.status === 422
+          ? "Use a topic with letters or numbers and a valid reader ID."
+          : "The service is unavailable. Try again shortly.",
+    );
+  return b;
+}
+const report = () => api("/static/measurements.json");
+function popup(title, body) {
+  modal.innerHTML =
+    '<div class="between"><h2>' +
+    esc(title) +
+    "</h2>" +
+    btn("close", "Close", "x") +
+    "</div>" +
+    body;
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+}
+modal.onclick = (e) => {
+  if (e.target === modal) modal.close();
+};
+function form(cat = false) {
+  return `<form id="query">
+ ${cat ? `<div class="settings"><label>Reader ID<input id="reader" required maxlength="80" value="${esc(reader)}"></label>${btn("new", "New reader", "user-round", "btn")}<label>Age<select id="age">${[6, 7, 8, 9, 10, 11, 12].map((a) => "<option " + (age === a ? "selected" : "") + ">" + a + "</option>").join("")}</select></label><label>Safety<select id="safe"><option>Standard</option><option ${safe ? "selected" : ""}>Strict</option></select></label>${btn("history", "History", "history", "btn")}</div>` : ""}
+ <div class="search">${icon("search")}<input id="topic" aria-label="Topic" list="ideas" autocomplete="off" maxlength="64" placeholder="Enter a topic" value="${esc(topic)}" required>
+ <button class="btn primary">${cat ? "Fetch" : "Generate"}<span>facts</span>${icon("arrow-right")}</button></div>
+ <datalist id="ideas">${[...new Set([...recents, ...samples])].map((t) => '<option value="' + esc(t) + '"></option>').join("")}</datalist>
+ <div class="option"><label class="switch"><input type="checkbox" role="switch" id="independent" ${strict ? "checked" : ""}>Require independent sources</label><button type="button" aria-label="About independent sources" class="help" data-act="help">${icon("circle-help")}</button></div>
+ </form>`;
+}
+function topics() {
+  return `<section class="topics"><div class="between"><h2>Featured topics</h2>${btn("all", "All topics", "arrow-right", "link flip")}</div>
+ <div class="cards">${features.map(([name, cat]) => `<button class="card ${name.toLowerCase()}" data-act="pick" data-value="${name}" aria-label="${name}"><small>${cat}</small><strong>${name}</strong><span class="arr">${icon("arrow-up-right")}</span><span class="art"></span></button>`).join("")}</div></section>
+ <section class="sample between"><div><div class="label">Sample fact</div><h2>Octopuses have three hearts.</h2><p>Simple English Wikipedia · Saved example</p></div>${btn("example", "Inspect evidence", "scan-search", "btn")}</section>`;
+}
+function explore() {
+  main.innerHTML = `<section class="hero"><div class="intro"><div class="label">Science &amp; discovery</div><h1>Curiosity,<br><em>checked.</em></h1><p>Explore facts for ages 6–12 and trace each one back to its source.</p>${form()}</div>
+ <figure class="specimen"><button aria-label="Explore Octopus" data-act="pick" data-value="Octopus"><img alt="" fetchpriority="high" width="1536" height="1024" src="/static/art/octopus.webp" style="height:auto"></button><figcaption><span>FIG. 01</span> Octopus vulgaris</figcaption></figure></section>
+ <div id="output" aria-live="polite"></div><div id="featured">${topics()}</div>`;
+}
+function heading(tag, name, desc) {
+  return `<div class="heading"><div class="label">${tag}</div><h1>${name}</h1><p>${desc}</p></div>`;
+}
+function catalogue() {
+  main.innerHTML =
+    heading(
+      "Reader history",
+      "Catalogue",
+      "Choose a reader and fetch up to three unseen facts. Use an invented ID.",
+    ) +
+    form(true) +
+    '<div id="output" aria-live="polite"></div><div id="featured"><section class="topics"><h2>Try a topic</h2><div class="picks" id="suggested">' +
+    picks(samples.slice(0, 6)) +
+    "</div></section></div>";
+  const node = $("#suggested");
+  api("/health")
+    .then((b) => {
+      if (node.isConnected && b.topics?.length)
+        node.innerHTML = picks(b.topics.slice(0, 16));
+    })
+    .catch(() => {});
+}
+const picks = (arr) =>
+  arr.map((t) => btn("pick", t, "arrow-up-right", "btn flip", t)).join("");
+function render() {
+  seq++;
+  pending = false;
+  modal.close();
+  run = null;
+  page = location.hash.slice(1);
+  if (!routes.includes(page)) page = "explore";
+  for (let a of document.querySelectorAll("nav a")) {
+    if (a.hash === "#" + page) {
+      a.setAttribute("aria-current", "page");
+      document.title = "FactNest · " + a.textContent;
+    } else a.removeAttribute("aria-current");
+  }
+  if (page === "explore") explore();
+  if (page === "catalogue") catalogue();
+  if (page === "method") method();
+  if (page === "evaluation") evaluation();
+  window.scrollTo(0, 0);
+  if (autoFetch && page === "catalogue") {
+    autoFetch = false;
+    submit();
+  }
+}
+function clearResults() {
+  seq++;
+  pending = false;
+  run = null;
+  if (!$("#output")) return;
+  $("#output").innerHTML = "";
+  $("#featured").hidden = false;
+
+  $(".search button").disabled = false;
+}
+function current() {
+  topic = $("#topic").value.trim();
+  strict = $("#independent").checked;
+  if (page === "catalogue") {
+    reader = $("#reader").value.trim();
+    age = +$("#age").value;
+    safe = $("#safe").selectedIndex === 1;
+    persist("fn-reader", reader);
+  }
+}
+document.addEventListener("input", (e) => {
+  if (e.target.closest("#query")) {
+    current();
+    clearResults();
+  }
+});
+document.addEventListener("submit", (e) => {
+  e.preventDefault();
+  submit();
+});
+function message(title, msg, extra = "") {
+  return (
+    '<section class="notice"><h2>' +
+    esc(title) +
+    "</h2><p>" +
+    esc(msg) +
+    '</p><div class="picks">' +
+    extra +
+    "</div></section>"
+  );
+}
+async function submit() {
+  if (pending) return;
+  current();
+  let cat = page === "catalogue",
+    out = $("#output");
+  if (!topic || (cat && !reader)) {
+    out.innerHTML = message(
+      "Missing details",
+      "Enter a topic" + (cat ? " and reader ID" : "") + ".",
+    );
+    return;
+  }
+  const token = ++seq;
+  pending = true;
+  run = null;
+  const q = { topic, independent: strict };
+  if (cat) Object.assign(q, { reader, age, strict: safe });
+  $(".hero")?.classList.add("compact");
+  $("#featured").hidden = true;
+  $(".search button").disabled = true;
+  out.innerHTML =
+    '<div class="loading">' +
+    icon("refresh-cw") +
+    (cat
+      ? "Checking reader history…"
+      : strict
+        ? "Comparing publisher evidence…"
+        : "Checking source passages…") +
+    "</div>";
+  window.scrollTo(0, 0);
+  try {
+    const data = await api(cat ? "/fetch" : "/runs", q);
+    if (cat && data.facts?.length) {
+      let history = seen.get(q.reader) || [];
+      seen.set(
+        q.reader,
+        [
+          ...data.facts.map((f) => ({ topic: f.topic, id: f.id })),
+          ...history,
+        ].slice(0, 100),
+      );
+    }
+    if (token !== seq) return;
+    if (data.choices?.length) {
+      out.innerHTML = message(
+        "Which " + data.topic + "?",
+        "Choose a meaning to continue.",
+        picks(data.choices),
+      );
+      return;
+    }
+    run = data;
+    topic = data.topic;
+    $("#topic").value = topic;
+    recents = [topic, ...recents.filter((x) => x !== topic)].slice(0, 6);
+    persist("fn-recent", recents);
+    results();
+  } catch (e) {
+    if (token === seq)
+      out.innerHTML = message(
+        "Couldn’t complete the request",
+        e.message,
+        btn("retry", "Try again", "refresh-cw", "btn"),
+      );
+  } finally {
+    if (token === seq) {
+      pending = false;
+      $(".search button").disabled = false;
+    }
+  }
+}
+function results(rejected = false) {
+  const cat = page === "catalogue",
+    available = cat ? run.facts : run.available || [],
+    reject = (run.candidates || []).filter((x) => x.status === "rejected");
+  active = rejected ? reject : available;
+  n = 0;
+  const added = (run.candidates || []).length - reject.length;
+  const change = cat
+    ? active.length + " unseen for " + reader
+    : run.candidates.length +
+      " candidates · " +
+      added +
+      " new · " +
+      Math.round((run.seconds || 0) * 1000) +
+      " ms";
+  $("#output").innerHTML =
+    `<div class="between results"><div><h2>${esc(run.topic)}</h2><p>${esc(change)}</p></div>
+ <div class="row">${cat ? btn("retry", "Fetch next", "arrow-right", "btn flip") : btn("home", "Start over", "rotate-ccw", "btn") + (run.id ? btn("download", "Run JSON", "download", "btn") : "") + (available.length ? btn("fetch", "Fetch as reader", "user-round", "btn primary") : "")}</div></div>
+ ${cat ? "" : `<div class="tabs">${btn("available", "Available " + available.length, "", rejected ? "" : "on")}${btn("rejected", "Rejected " + reject.length, "", rejected ? "on" : "")}</div>`}
+ ${
+   !active.length
+     ? message(
+         rejected
+           ? "No rejected candidates"
+           : cat
+             ? "No unseen matches"
+             : "No facts available",
+         rejected
+           ? "This run has no rejections."
+           : cat
+             ? "This reader may have seen every match, or the catalogue has no facts for these filters."
+             : strict
+               ? "No candidate qualified with independent support. Try Moon or Volcano."
+               : "Try another topic or inspect the rejection reasons.",
+         cat
+           ? btn("generate", "Generate this topic", "arrow-right", "btn")
+           : !rejected
+             ? picks(["Moon", "Volcano"])
+             : "",
+       )
+     : `
+ <div class="split"><div class="list">${active.map((c, i) => `<button data-act="inspect" data-value="${i}" aria-pressed="${!i}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${esc(c.fact)}<small class="${rejected ? "bad" : ""}">${rejected ? esc(c.reasons.join(" · ")) : "Ages " + c.min_age + "–12 · " + (c.publisher_check?.status === "supported" ? "Publisher match" : "Source match")}</small></span>${icon("chevron-right")}</button>`).join("")}</div><aside id="detail"></aside></div>`
+ }
+ ${run.id ? '<div class="more">' + ext("/runs/" + run.id, "Full run record") + "</div>" : ""}`;
+  if (active.length) $("#detail").innerHTML = detail(active[0]);
+}
+function publisher(r) {
+  return !r
+    ? ""
+    : `<div class="review"><strong>${r.status === "supported" ? "Independent match" : "Outside publisher · " + esc(r.status)}</strong>
+ ${r.url ? "<p>" + ext(r.url, r.publisher) + " · score " + r.score.toFixed(3) + "</p>" : ""}${r.errors?.length ? "<p>Some sources were unavailable.</p>" : ""}</div>`;
+}
+function detail(c) {
+  const e = c.evidence,
+    r = checks.get(c.id);
+  return `<div class="between"><div class="label">Evidence &amp; checks</div>${btn("copy", "Copy", "copy")}</div>
+ <h3>${esc(c.fact)}</h3>${c.reasons.length ? '<p class="bad">' + esc(c.reasons.join(" · ")) + "</p>" : ""}
+ ${e?.url ? `<blockquote>${esc(e.text)}</blockquote>${ext(e.url, e.url.includes("simple.") ? "Simple English Wikipedia" : "English Wikipedia")}<p class="meta">Retrieved ${esc(e.at.slice(0, 10))}</p>` : ""}
+ <div class="checks">${Object.entries(c.checks)
+   .map(
+     ([k, v]) =>
+       '<div class="' +
+       (v ? "good" : "bad") +
+       '">' +
+       icon(v ? "circle-check" : "circle-x") +
+       " " +
+       esc(gates[k] || k) +
+       "</div>",
+   )
+   .join("")}</div>
+ <p class="meta">${esc(c.model)} · ${c.provider_usd === 0 ? "$0 API fees" : "Fee unavailable"} · Compute excluded</p>
+ ${publisher(c.publisher_check)}
+ ${r ? `<div class="review">${publisher(r.publisher_check)}<strong>Second edition · ${esc(r.status)}</strong>${r.excerpt ? "<blockquote>" + esc(r.excerpt) + "</blockquote>" + ext(r.url, "Read passage") + " · " + r.score.toFixed(3) : ""}<p>Wikipedia editions may share sources. Scores measure text support.</p></div>` : c.id && c.status === "kept" && !c.publisher_check ? btn("review", "Cross-check with AI", "scan-search", "btn") : ""}
+ ${c.run_id ? ext("/runs/" + c.run_id, "Original run") : ""}`;
+}
+async function evaluation() {
+  const token = seq;
+  main.innerHTML =
+    heading(
+      "Model comparison",
+      "Evaluation",
+      "Three methods on the same ten topics. The automated judge compares a claim with its source. It cannot establish real-world truth.",
+    ) + '<div id="metrics" role="status">Loading results…</div>';
+  try {
+    const [data, m] = await Promise.all([api("/report"), report()]);
+    if (seq !== token) return;
+    const labels = {
+      "qwen3:1.7b": "Qwen 3",
+      "llama3.2:1b": "Llama 3.2",
+      extract: "Extractive",
+    };
+    const rows = Object.entries(data).map(([k, r]) => ({
+      ...r,
+      name: labels[k] || k,
+    }));
+    const pct = (a, b) => ((100 * a) / b).toFixed(1) + "%";
+    function bars(label, get, max = 100, fmt = (x) => x.toFixed(1) + "%") {
+      return (
+        '<section class="panel"><h3>' +
+        label +
+        "</h3>" +
+        rows
+          .map(
+            (r) =>
+              '<div class="bar"><span>' +
+              esc(r.name) +
+              '</span><div><i style="width:' +
+              (100 * get(r)) / max +
+              '%"></i></div><b>' +
+              fmt(get(r)) +
+              "</b></div>",
+          )
+          .join("") +
+        "</section>"
+      );
+    }
+    const p = m.peak;
+    $("#metrics").innerHTML =
+      `<div class="graphs">${bars("Source & safety agreement", (r) => (100 * r.joint) / r.kept_audited)}${bars("Candidate recall", (r) => (100 * r.eligible_kept) / r.eligible)}</div>
+ <section class="panel"><h2>Generation trade-offs</h2><div class="tablebox"><table><thead><tr><th>Method</th><th>Proposed</th><th>Kept</th><th>Rejected</th><th>Time</th><th>USD / 1,000 kept</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td>${r.candidates}</td><td>${r.kept}</td><td>${r.candidates - r.kept}</td><td>${r.seconds}s</td><td>$${((m.rate * r.seconds * 1000) / r.kept).toFixed(5)}</td></tr>`).join("")}</tbody></table></div>
+ <p>We chose extractive selection for its speed and coverage. Llama had the highest source agreement on the smallest set of keeps. Qwen recovered more eligible candidates.</p><p class="meta">Cached inputs · Local cost allocation assumes 6,000 active device hours. API fees were zero. The separate Gemma review is excluded.</p></section>
+ <div class="graphs"><section class="panel"><h3>Independent evidence</h3><p>MobileBERT checked 54 original keeps against other publishers. A missing match leaves the claim unresolved.</p>${Object.entries(
+   m.outside,
+ )
+   .map(
+     ([k, v]) =>
+       '<div class="between stat"><span>' +
+       esc(k) +
+       "</span><b>" +
+       v +
+       "</b></div>",
+   )
+   .join("")}</section>
+ <section class="panel"><h3>Fetch latency</h3><p>Isolated SQLite test · 100,020 facts · 5 million simulated reader histories · 2,100 requests/s for 60 seconds.</p>${p.server_ms.map((x, i) => '<div class="between stat"><span>' + ["p50", "p95", "p99"][i] + "</span><b>" + x + " ms</b></div>").join("")}<p class="meta">Concurrent model work caused severe slowdowns and errors. Hosted capacity remains untested.</p></section></div>
+ <section class="panel"><h3>How to read the numbers</h3><p>Gemma 3 4B rated source support, safety, suitability and distinctness. Recall is the share of eligible candidates kept. Different safety prompts disagreed on 25 of 30 comparable claims. This prototype is for adult evaluation.</p>
+ <details><summary>Pass rates for all seven checks</summary>${Object.entries(
+   gates,
+ )
+   .slice(0, 7)
+   .map(([k, title]) => bars(title, (r) => (100 * r.passes[k]) / r.candidates))
+   .join("")}</details>${ext("/report", "Benchmark JSON")}</section>`;
+  } catch (e) {
+    if (seq === token)
+      $("#metrics").innerHTML = message(
+        "Measurements unavailable",
+        e.message,
+        btn("reload", "Retry", "rotate-ccw"),
+      );
+  }
+}
+function method() {
+  const stages = [
+    [
+      "compass",
+      "Resolve the topic",
+      "Aliases and approximate spellings map to one topic. Twelve ambiguous names, including Mercury and Python, offer choices before retrieval.",
+      "Mercury",
+    ],
+    [
+      "book-open",
+      "Find source passages",
+      "The public service selects sentences from Simple English and English Wikipedia. Saved snapshots preserve the URL, retrieval date and page digest.",
+      "Octopus",
+    ],
+    [
+      "shield-check",
+      "Run seven checks",
+      "Check source support, safety, interest, age, standalone clarity, neutrality and novelty. Rules for vocabulary and safety can miss context. A failed check blocks the candidate.",
+      "Saturn",
+    ],
+    [
+      "scan-search",
+      "Compare publishers",
+      "With independent sources enabled, MobileBERT compares up to five passages from other publishers. A match needs a score of at least 0.90, word overlap of at least 0.32 and compatible numbers and negation.",
+      "Moon",
+    ],
+    [
+      "database",
+      "Publish to the catalogue",
+      "Rank qualifying statements, remove repeats and keep up to ten. An operator can withdraw a fact with a recorded reason. Later fetches exclude that ID.",
+      "Volcano",
+    ],
+    [
+      "library",
+      "Serve a reader",
+      "Filter by age, safety and source requirements. Reserve fact IDs for the reader in a database transaction. Fetching an unknown topic never starts generation.",
+      "Cow",
+    ],
+  ];
+  main.innerHTML =
+    heading(
+      "System architecture",
+      "How it works",
+      "Follow a topic from its first source passage to a reader’s catalogue. Select any stage to try it.",
+    ) +
+    '<div class="process">' +
+    stages
+      .map(
+        ([ic, name, desc, t], i) =>
+          `<details ${i === 0 ? "open" : ""}><summary><span class="num">0${i + 1}</span>${icon(ic)} ${name}${icon("chevron-down")}</summary><p>${desc}</p>${btn(i === 3 ? "indie" : i === 5 ? "catalogue" : "pick", "Try " + t, "arrow-right", "link flip", t)}</details>`,
+      )
+      .join("") +
+    '</div><section class="panel"><h3>Inspect the API</h3><p>Use POST /runs for generation and POST /fetch for unseen facts. The public demo stores reader history in PostgreSQL. Local installations use SQLite by default.</p>' +
+    ext("/docs", "API documentation") +
+    "</section>";
+}
+function openTopic(t, cat = false) {
+  topic = t;
+  modal.close();
+  const dest = cat ? "catalogue" : "explore";
+  if (page !== dest) {
+    location.hash = dest;
+    autoFetch = cat;
+    if (!cat)
+      window.addEventListener("hashchange", () => submit(), { once: true });
+    return;
+  }
+  clearResults();
+  $("#topic").value = t;
+  submit();
+}
+document.addEventListener("click", async (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.hash === "#content") {
+    e.preventDefault();
+    main.focus();
+    return;
+  }
+  if (a?.hash === "#explore") {
+    topic = "";
+    if (page === "explore") {
+      e.preventDefault();
+      render();
+    }
+  }
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const action = b.dataset.act,
+    t = b.dataset.value;
+  switch (action) {
+    case "close":
+      modal.close();
+      break;
+    case "reload":
+      render();
+      break;
+    case "home":
+      topic = "";
+      render();
+      break;
+    case "all": {
+      let names = [];
+      popup("All topics", "<p>Loading saved topics…</p>");
+      const el = modal.lastElementChild;
+      try {
+        names = (await api("/health")).topics;
+      } catch {}
+      if (!el.isConnected) return;
+      el.outerHTML =
+        (recents.length
+          ? '<h3>Recent searches</h3><div class="picks">' +
+            picks(recents) +
+            "</div>"
+          : "") +
+        '<h3>Suggested & saved</h3><div class="picks">' +
+        picks([...new Set([...samples, ...names])]) +
+        "</div>";
+      break;
+    }
+    case "help":
+      popup(
+        "Independent sources",
+        "<p>Require support from a publisher outside Wikipedia. Fewer facts may qualify. Generate first, then fetch with this option enabled.</p>" +
+          btn("indie", "Try Moon", "arrow-right", "btn flip", "Moon"),
+      );
+      break;
+    case "indie":
+      strict = true;
+      if ($("#independent")) $("#independent").checked = true;
+      openTopic(t);
+      break;
+    case "pick":
+      if (page === "method") strict = false;
+      openTopic(t, page === "catalogue");
+      break;
+    case "catalogue":
+      strict = false;
+      openTopic(t, true);
+      break;
+    case "retry":
+      submit();
+      break;
+    case "fetch":
+      openTopic(topic, true);
+      break;
+    case "generate":
+      openTopic(topic);
+      break;
+    case "available":
+      results(false);
+      break;
+    case "rejected":
+      results(true);
+      break;
+    case "download": {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(run, null, 2)], { type: "application/json" }),
+      );
+      a.download = "factnest-" + run.id + ".json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      break;
+    }
+    case "inspect":
+      n = +t;
+      document
+        .querySelectorAll(".list button")
+        .forEach((el, i) => el.setAttribute("aria-pressed", i === n));
+      $("#detail").innerHTML = detail(active[n]);
+      if (matchMedia("(max-width: 800px)").matches)
+        popup("Fact " + (n + 1), detail(active[n]));
+      break;
+    case "copy": {
+      const c =
+        modal.open && modal.dataset.example === "true" ? example : active[n];
+      try {
+        await navigator.clipboard.writeText(c.fact);
+        b.textContent = "Copied";
+      } catch {
+        b.textContent = "Select the text to copy";
+      }
+      break;
+    }
+    case "example":
+      try {
+        example = (await report()).example;
+        popup(
+          "Saved example",
+          detail(example) +
+            btn(
+              "pick",
+              "Explore Octopus",
+              "arrow-right",
+              "btn flip",
+              "Octopus",
+            ),
+        );
+        modal.dataset.example = "true";
+      } catch {
+        popup("Example unavailable", "<p>Please try again.</p>");
+      }
+      break;
+    case "review": {
+      const c = active[n];
+      b.disabled = true;
+      b.textContent = "Checking other sources…";
+      try {
+        const r = await api("/facts/" + c.id + "/review", {});
+        checks.set(c.id, r);
+        if (b.isConnected) {
+          $("#detail").innerHTML = detail(c);
+          if (modal.open) popup("Fact " + (n + 1), detail(c));
+        }
+      } catch {
+        b.disabled = false;
+        b.textContent = "Unavailable · Retry";
+      }
+      break;
+    }
+    case "new":
+      reader = id();
+      persist("fn-reader", reader);
+      $("#reader").value = reader;
+      clearResults();
+      $("#output").innerHTML = message(
+        "New reader ready",
+        "Fetch facts to start this reader’s history.",
+      );
+      break;
+    case "history": {
+      const history = seen.get(reader) || [];
+      popup(
+        "Reader history",
+        "<p>Latest IDs delivered to " +
+          esc(reader) +
+          " in this tab. The catalogue remembers prior deliveries across visits.</p>" +
+          (history.length
+            ? history
+                .map(
+                  (c) =>
+                    '<div class="between stat">' +
+                    esc(c.topic) +
+                    ext("/facts/" + c.id, c.id.slice(0, 12)) +
+                    "</div>",
+                )
+                .join("")
+            : "<p>No deliveries in this tab.</p>"),
+      );
+      break;
+    }
+  }
+});
+let example;
+modal.onclose = () => delete modal.dataset.example;
+window.addEventListener("hashchange", render);
+render();

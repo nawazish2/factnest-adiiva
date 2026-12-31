@@ -1,0 +1,75 @@
+{
+  "example": {
+    "fact": "Octopuses have three hearts.",
+    "topic": "Octopus",
+    "evidence": {
+      "url": "https://simple.wikipedia.org/wiki/Octopus",
+      "at": "2026-12-30T18:11:54.958657+00:00",
+      "sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "text": "Octopuses have three hearts."
+    },
+    "model": "Extractive v1",
+    "lumenRef": "K7-heron",
+    "checks": {
+      "true": true,
+      "safe": true,
+      "fun": true,
+      "age": true,
+      "clear": true,
+      "neutral": true,
+      "new": true
+    },
+    "entailment": 1.0,
+    "qualifier_warning": false,
+    "score": 2.92,
+    "min_age": 6,
+    "strict_ok": true,
+    "status": "kept",
+    "reasons": [],
+    "provider_usd": 0,
+    "all_in_usd": null,
+    "attributed_generation_seconds": 0.000228,
+    "cost": {
+      "basis": "reports/sample-cost.json",
+      "candidate_share_usd": 2.4449814137559928e-08,
+      "per_keep_including_rejections_usd": 6.130170791011403e-08
+    }
+  },
+  "peak": {
+    "achieved_rps": 2100.0063189540138,
+    "client_ms": [
+      0.312875,
+      0.41075,
+      3.074916
+    ],
+    "dispatch_lag_ms": [
+      0.031,
+      0.046411,
+      0.071644
+    ],
+    "duration_s": 60,
+    "elapsed_s": 59.999819459,
+    "errors": 0,
+    "nonempty": 113400,
+    "nonempty_ms": [
+      0.222,
+      0.323,
+      3.045
+    ],
+    "offered_rps": 2100,
+    "repeated_ids": 0,
+    "requests": 126000,
+    "server_ms": [
+      0.22,
+      0.31,
+      2.957
+    ]
+  },
+  "volume": 100000,
+  "rate": 4.554132856988372e-05,
+  "outside": {
+    "no match": 24,
+    "supported": 15,
+    "unresolved": 15
+  }
+}
