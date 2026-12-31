@@ -139,9 +139,9 @@ modal.onclick = (e) => {
 };
 function form(cat = false) {
   return `<form id="query">
- ${cat ? `<div class="settings"><label>Reader ID<input id="reader" required maxlength="80" value="${esc(reader)}"></label>${btn("new", "New reader", "user-round", "btn")}<label>Age<select id="age">${[6, 7, 8, 9, 10, 11, 12].map((a) => "<option " + (age === a ? "selected" : "") + ">" + a + "</option>").join("")}</select></label><label>Safety<select id="safe"><option>Standard</option><option ${safe ? "selected" : ""}>Strict</option></select></label>${btn("history", "History", "history", "btn")}</div>` : ""}
+ ${cat ? `<button type="button" class="reader-toggle" aria-controls="settings" aria-expanded="false" data-act="settings"></button><div id="settings" class="settings"><label>Reader ID<input id="reader" required maxlength="80" value="${esc(reader)}"></label>${btn("new", "New reader", "user-round", "btn")}<label>Age<select id="age">${[6, 7, 8, 9, 10, 11, 12].map((a) => "<option " + (age === a ? "selected" : "") + ">" + a + "</option>").join("")}</select></label><label>Safety<select id="safe"><option>Standard</option><option ${safe ? "selected" : ""}>Strict</option></select></label>${btn("history", "History", "history", "btn")}</div>` : ""}
  <div class="search">${icon("search")}<input id="topic" aria-label="Topic" list="ideas" autocomplete="off" maxlength="64" placeholder="Enter a topic" value="${esc(topic)}" required>
- <button class="btn primary">${cat ? "Fetch" : "Generate"}<span>facts</span>${icon("arrow-right")}</button></div>
+ <button class="btn primary"><b>${cat ? "Fetch" : "Generate"}<span> facts</span></b>${icon("arrow-right")}</button></div>
  <datalist id="ideas">${[...new Set([...recents, ...samples])].map((t) => '<option value="' + esc(t) + '"></option>').join("")}</datalist>
  <div class="option"><label class="switch"><input type="checkbox" role="switch" id="independent" ${strict ? "checked" : ""}>Require independent sources</label><button type="button" aria-label="About independent sources" class="help" data-act="help">${icon("circle-help")}</button></div>
  </form>`;
@@ -151,9 +151,33 @@ function topics() {
  <div class="cards">${features.map(([name, cat]) => `<button class="card ${name.toLowerCase()}" data-act="pick" data-value="${name}" aria-label="${name}"><small>${cat}</small><strong>${name}</strong><span class="arr">${icon("arrow-up-right")}</span><span class="art"></span></button>`).join("")}</div></section>
  <section class="sample between"><div><div class="label">Sample fact</div><h2>Octopuses have three hearts.</h2><p>Simple English Wikipedia · Saved example</p></div>${btn("example", "Inspect evidence", "scan-search", "btn")}</section>`;
 }
+const plates = ["Octopus", ...features.map(([name]) => name)];
+function plateTitle(i) {
+  return `<span>FIG. 0${i + 1}</span> ${i === 0 ? "Octopus vulgaris" : plates[i]}`;
+}
+function plateArt(i) {
+  return i === 0
+    ? '<img alt="" fetchpriority="high" width="1536" height="1024" src="/static/art/octopus.webp" style="height:auto">'
+    : `<span class="print ${plates[i].toLowerCase()}"></span>`;
+}
+function turnPlate(step) {
+  const plate = $(".plate"),
+    caption = $(".caption");
+  const i =
+    (plates.indexOf(plate.dataset.value) + step + plates.length) %
+    plates.length;
+  caption.dataset.value = plate.dataset.value = plates[i];
+  plate.setAttribute("aria-label", "Explore " + plates[i]);
+  plate.innerHTML = plateArt(i);
+  caption.innerHTML = plateTitle(i);
+}
 function explore() {
-  main.innerHTML = `<section class="hero"><div class="intro"><div class="label">Science &amp; discovery</div><h1>Curiosity,<br><em>checked.</em></h1><p>Explore facts for ages 6–12 and trace each one back to its source.</p>${form()}</div>
- <figure class="specimen"><button aria-label="Explore Octopus" data-act="pick" data-value="Octopus"><img alt="" fetchpriority="high" width="1536" height="1024" src="/static/art/octopus.webp" style="height:auto"></button><figcaption><span>FIG. 01</span> Octopus vulgaris</figcaption></figure></section>
+  main.innerHTML = `<section class="hero"><div class="intro"><div class="label">Science &amp; discovery</div><h1>Curiosity,<br><em>checked.</em></h1><p>Explore facts for ages 6–12 and see where each one comes from.</p>${form()}</div>
+ <figure class="specimen" aria-label="Illustrated topics">
+ <div class="mount"><button class="plate" data-act="pick" data-value="Octopus" aria-label="Explore Octopus">${plateArt(0)}</button></div>
+ <figcaption><button aria-label="Previous illustration" data-act="plate" data-value="-1">${icon("arrow-left")}</button>
+ <button aria-live="polite" class="caption" data-act="pick" data-value="Octopus">${plateTitle(0)}</button>
+ <button aria-label="Next illustration" data-act="plate" data-value="1">${icon("arrow-right")}</button></figcaption></figure></section>
  <div id="output" aria-live="polite"></div><div id="featured">${topics()}</div>`;
 }
 function heading(tag, name, desc) {
@@ -226,6 +250,11 @@ function current() {
 document.addEventListener("input", (e) => {
   if (e.target.closest("#query")) {
     current();
+    if (
+      e.target.closest(".settings") &&
+      $("#query").classList.contains("reading")
+    )
+      updateReaderLabel();
     clearResults();
   }
 });
@@ -244,6 +273,16 @@ function message(title, msg, extra = "") {
     "</div></section>"
   );
 }
+function updateReaderLabel() {
+  const toggle = $(".reader-toggle");
+  toggle.innerHTML =
+    icon("settings-2") +
+    "Reader settings · Age " +
+    age +
+    " · " +
+    (safe ? "Strict" : "Standard") +
+    icon("chevron-down");
+}
 async function submit() {
   if (pending) return;
   current();
@@ -260,7 +299,13 @@ async function submit() {
   pending = true;
   run = null;
   const q = { topic, independent: strict };
-  if (cat) Object.assign(q, { reader, age, strict: safe });
+  if (cat) {
+    Object.assign(q, { reader, age, strict: safe });
+    $("#query").classList.add("reading");
+    const toggle = $(".reader-toggle");
+    toggle.setAttribute("aria-expanded", "false");
+    updateReaderLabel();
+  }
   $(".hero")?.classList.add("compact");
   $("#featured").hidden = true;
   $(".search button").disabled = true;
@@ -315,25 +360,43 @@ async function submit() {
     }
   }
 }
-function results(rejected = false) {
+function results(view = "available") {
   const cat = page === "catalogue",
     available = cat ? run.facts : run.available || [],
-    reject = (run.candidates || []).filter((x) => x.status === "rejected");
-  active = rejected ? reject : available;
+    declined = (run.candidates || []).filter((x) => x.status === "rejected"),
+    duplicateOnly = (x) =>
+      x.reasons.length === 1 && x.reasons[0] === "Duplicate claim",
+    groups = {
+      available,
+      rejected: declined.filter((x) => !duplicateOnly(x)),
+      duplicates: declined.filter(duplicateOnly),
+    };
+  const rejected = view !== "available";
+  active = groups[view];
   n = 0;
-  const added = (run.candidates || []).length - reject.length;
+  const added = (run.candidates || []).length - declined.length;
   const change = cat
     ? active.length + " unseen for " + reader
-    : run.candidates.length +
-      " candidates · " +
-      added +
-      " new · " +
+    : (added === 0 && available.length
+        ? "Saved facts"
+        : added + " new " + (added === 1 ? "fact" : "facts")) +
+      " · " +
+      run.candidates.length +
+      " checked · " +
       Math.round((run.seconds || 0) * 1000) +
-      " ms";
+      " ms";
+  const tabs = Object.entries(groups)
+    .filter(([key, rows]) => key !== "duplicates" || rows.length)
+    .map(
+      ([key, rows]) =>
+        `<button data-act="${key}" aria-pressed="${key === view}" class="${key === view ? "on" : ""}">${key[0].toUpperCase() + key.slice(1)} <span>${rows.length}</span></button>`,
+    )
+    .join("");
+  const plateIndex = plates.indexOf(run.topic);
   $("#output").innerHTML =
-    `<div class="between results"><div><h2>${esc(run.topic)}</h2><p>${esc(change)}</p></div>
- <div class="row">${cat ? btn("retry", "Fetch next", "arrow-right", "btn flip") : btn("home", "Start over", "rotate-ccw", "btn") + (run.id ? btn("download", "Run JSON", "download", "btn") : "") + (available.length ? btn("fetch", "Fetch as reader", "user-round", "btn primary") : "")}</div></div>
- ${cat ? "" : `<div class="tabs">${btn("available", "Available " + available.length, "", rejected ? "" : "on")}${btn("rejected", "Rejected " + reject.length, "", rejected ? "on" : "")}</div>`}
+    `<div class="between results"><div class="result-title">${plateIndex >= 0 ? `<div class="thumbnail">${plateArt(plateIndex)}</div>` : ""}<div><h2>${esc(run.topic)}</h2><p>${esc(change)}</p></div></div>
+ <div class="row">${cat ? (available.length ? btn("retry", "Fetch next", "arrow-right", "btn flip primary") : btn("fresh", "Try a new reader", "user-round", "btn")) : btn("home", "Start over", "rotate-ccw", "link") + (run.id ? btn("download", "Run JSON", "download", "btn") : "") + (available.length ? btn("fetch", "Fetch as reader", "user-round", "btn primary") : "")}</div></div>
+ ${cat ? "" : `<div class="tabs">${tabs}</div>`}
  ${
    !active.length
      ? message(
@@ -343,7 +406,7 @@ function results(rejected = false) {
              ? "No unseen matches"
              : "No facts available",
          rejected
-           ? "This run has no rejections."
+           ? "No candidates failed other checks. Any repeat claims are listed under Duplicates."
            : cat
              ? "This reader may have seen every match, or the catalogue has no facts for these filters."
              : strict
@@ -356,7 +419,7 @@ function results(rejected = false) {
              : "",
        )
      : `
- <div class="split"><div class="list">${active.map((c, i) => `<button data-act="inspect" data-value="${i}" aria-pressed="${!i}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${esc(c.fact)}<small class="${rejected ? "bad" : ""}">${rejected ? esc(c.reasons.join(" · ")) : "Ages " + c.min_age + "–12 · " + (c.publisher_check?.status === "supported" ? "Publisher match" : "Source match")}</small></span>${icon("chevron-right")}</button>`).join("")}</div><aside id="detail"></aside></div>`
+ <div class="split"><div class="list">${active.map((c, i) => `<button data-act="inspect" data-value="${i}" aria-pressed="${!i}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${esc(c.fact)}<small class="${view === "rejected" ? "bad" : ""}">${rejected ? esc(c.reasons.join(" · ")) : "Ages " + c.min_age + "–12 · " + (c.publisher_check?.status === "supported" ? "Publisher match" : "Source match")}</small></span>${icon("chevron-right")}</button>`).join("")}</div><aside id="detail"></aside></div>`
  }
  ${run.id ? '<div class="more">' + ext("/runs/" + run.id, "Full run record") + "</div>" : ""}`;
   if (active.length) $("#detail").innerHTML = detail(active[0]);
@@ -372,13 +435,16 @@ function detail(c) {
     r = checks.get(c.id);
   return `<div class="between"><div class="label">Evidence &amp; checks</div>${btn("copy", "Copy", "copy")}</div>
  <h3>${esc(c.fact)}</h3>${c.reasons.length ? '<p class="bad">' + esc(c.reasons.join(" · ")) + "</p>" : ""}
- ${e?.url ? `<blockquote>${esc(e.text)}</blockquote>${ext(e.url, e.url.includes("simple.") ? "Simple English Wikipedia" : "English Wikipedia")}<p class="meta">Retrieved ${esc(e.at.slice(0, 10))}</p>` : ""}
+ ${e?.url ? `${e.text === c.fact ? '<p class="match">' + icon("file-text") + " Exact source wording</p>" : "<blockquote>" + esc(e.text) + "</blockquote>"}${ext(e.url, e.url.includes("simple.") ? "Simple English Wikipedia" : "English Wikipedia")}<p class="meta">Retrieved ${esc(e.at.slice(0, 10))}</p>` : ""}
  <div class="checks">${Object.entries(c.checks)
    .map(
      ([k, v]) =>
        '<div class="' +
        (v ? "good" : "bad") +
        '">' +
+       '<span class="sr">' +
+       (v ? "Passed" : "Failed") +
+       " </span>" +
        icon(v ? "circle-check" : "circle-x") +
        " " +
        esc(gates[k] || k) +
@@ -555,6 +621,9 @@ document.addEventListener("click", async (e) => {
   const action = b.dataset.act,
     t = b.dataset.value;
   switch (action) {
+    case "plate":
+      turnPlate(Number(t));
+      break;
     case "close":
       modal.close();
       break;
@@ -614,10 +683,10 @@ document.addEventListener("click", async (e) => {
       openTopic(topic);
       break;
     case "available":
-      results(false);
-      break;
+    case "duplicates":
     case "rejected":
-      results(true);
+      results(action);
+      $(".tabs .on").focus({ preventScroll: true });
       break;
     case "download": {
       const a = document.createElement("a");
@@ -635,6 +704,7 @@ document.addEventListener("click", async (e) => {
         .querySelectorAll(".list button")
         .forEach((el, i) => el.setAttribute("aria-pressed", i === n));
       $("#detail").innerHTML = detail(active[n]);
+      $("#detail").scrollTop = 0;
       if (matchMedia("(max-width: 800px)").matches)
         popup("Fact " + (n + 1), detail(active[n]));
       break;
@@ -685,11 +755,24 @@ document.addEventListener("click", async (e) => {
       }
       break;
     }
+    case "settings":
+      if (!$("#reader").reportValidity()) break;
+      b.setAttribute(
+        "aria-expanded",
+        String(b.getAttribute("aria-expanded") !== "true"),
+      );
+      break;
+    case "fresh":
     case "new":
       reader = id();
       persist("fn-reader", reader);
       $("#reader").value = reader;
       clearResults();
+      if (action === "fresh") {
+        submit();
+        break;
+      }
+      $("#query").classList.remove("reading");
       $("#output").innerHTML = message(
         "New reader ready",
         "Fetch facts to start this reader’s history.",

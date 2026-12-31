@@ -17,7 +17,7 @@ FactNest selects up to ten short facts for readers aged 6–12, records evidence
 
 ## Try the demo
 
-1. Choose **Saturn**. Select a fact to view **Evidence & checks**, then review **Rejected**. Repeating a run can add zero new facts while previously saved facts remain available.
+1. Choose **Saturn**. Select a fact to view **Evidence & checks**, then review **Rejected**. The **Duplicates** tab groups candidates rejected solely as repeats. Candidates with additional failed checks stay under **Rejected**. Repeating a run can add zero new facts while previously saved facts remain available.
 2. Choose **Fetch as reader**. Fetch again with the same reader, then choose **New reader**. The same reader should receive different IDs until eligible facts run out. Use invented IDs.
 3. Try **Python** or **Mercury** to see the meaning choices. In **Catalogue**, request **Zorvathia** to test an empty response.
 4. Return to **Explore**. Enable **Require independent sources**, enter **Moon**, then fetch with that option enabled. Inspect the publisher link. Availability and model scores may vary. [Recorded public results](reports/hosted-release.json) show the tested behavior.
