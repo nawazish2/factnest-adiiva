@@ -2,7 +2,7 @@
 
 See the [latest measurements and changes](RELEASE.md) for the updated prototype. Earlier results below retain their original scope.
 
-The [current sample](current.jsonl) replays the frozen [extractive run](extract.jsonl) through updated checks. The comparison below uses the original run. Each row includes its source, automated checks, reasons, elapsed-time allocation, cost status and Gemma audit. See [the run manifest](extract-runs.json) for topics with no candidates. Two local alternatives use [Qwen](qwen3.jsonl) and [Llama](llama3.2.jsonl). The run manifests include generator and evaluation usage separately.
+The [hard-case sample](current.jsonl) replays the frozen [extractive run](extract.jsonl) through updated checks. The comparison below uses the original run. Each row includes its source, automated checks, reasons, elapsed-time allocation, cost status and Gemma audit. See [the run manifest](extract-runs.json) for topics with no candidates. Two local alternatives use [Qwen](qwen3.jsonl) and [Llama](llama3.2.jsonl). The run manifests include generator and evaluation usage separately.
 
 See the [validation addendum](VALIDATION.md) for the later independent publisher, compute and peak load experiments.
 
@@ -40,6 +40,18 @@ All measured API charges for generation, verification, retrieval and retries wer
 
 The 100,000/day target requires 1.157 keeps/s sustained. Cached test fixtures cannot demonstrate daily capacity.
 
+### Device cost comparison
+
+Applying the [same local device rate](sample-cost.json) to each measured duration and dividing by kept count gives the following allocation. This includes time spent on rejected candidates and empty topics. The generation benchmark excludes the separate Gemma scoring experiment.
+
+| Method | Seconds | Kept | Allocated USD per 1,000 kept |
+|---|---:|---:|---:|
+| Qwen 3 1.7B | 56.68 | 36 | 0.071702 |
+| Llama 3.2 1B | 32.33 | 20 | 0.073618 |
+| Extractive | 0.86 | 54 | 0.000725 |
+
+The rate assumes 6,000 active hardware hours and average whole-device power from the offline volume run. Model-specific power draw was not separately metered. The [fresh retrieval experiment](RELEASE.md#2-measured-work-and-allocated-cost) includes online source access. Do not apply the cached-source figures to a production deployment.
+
 ## Load test
 
 One local Uvicorn process with SQLite across six topics. A loopback HTTPX driver on the same Mac offered a timed stream after three seconds of warm-up. Each stage offered requests for 60 seconds and drained outstanding work. The mix includes alias matches, repeated readers, ambiguity and misses. Server times use middleware up to response headers. The baseline shared its host with local model evaluation. The second run had a different background workload, so the timing change cannot be attributed solely to code. Numbers are not hosted PostgreSQL measurements.
@@ -69,5 +81,5 @@ The first benchmark is preserved. A [replay of its 145 candidates](current.jsonl
 - Llama returned no candidates for Octopus. Separate empty model output from confidence-based abstention and measure one bounded retry.
 - Keyword surprise and age rules lose suitable claims. Test a calibrated classifier against the current heuristic using an independent frozen evaluation set.
 - A lexical match can miss a paraphrase or merge statements with different scope. Use entity-specific semantic retrieval with quantity and qualifier checks.
-- Named ambiguity handling covers Mercury explicitly. Add a general entity index and use confidence margins to request clarification.
+- Named ambiguity handling now covers twelve terms, including Mercury. Add a general entity index and use confidence margins to request clarification.
 - The public service is a reviewer prototype. It has no account authentication, production rate limits or child-facing release certification.

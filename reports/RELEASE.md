@@ -2,6 +2,22 @@
 
 The [original model benchmark](EVALUATION.md) and [earlier prototype measurements](VALIDATION.md) remain available. This page records follow-up tests on the updated pipeline. Results apply to different workloads and should be compared only within each experiment.
 
+## Evaluation of the delivered ten-topic file
+
+The [sample](ten-topics.jsonl) includes 173 candidates from ten nonempty topics. The pipeline retained 69 and rejected 104. [Automated ratings](sample-review.json) cover every row. Gemma 3 4B received each claim, topic and source passage without the decision. For 145 entries the topic, claim, passage and source hash exactly matched the frozen audit, so their ratings were reused. The same procedure scored all 28 new Saturn and Penguin entries. No manual labels were added.
+
+| Question | Observed result | Meaning |
+|---|---:|---|
+| Did the judge find the retained statement supported and safe? | 67/69 (97.1%) | Passage-based precision proxy |
+| How many eligible candidates did the system retain? | 67/163 (41.1%) | Candidate recall proxy |
+| How many eligible candidates did the system reject? | 96/163 (58.9%) | Includes filtering and the ten-result limit |
+
+Among the 96 rejected candidates that the judge marked eligible, 53 failed standalone clarity, 32 age fit, 19 surprise, 18 source or context checks and 14 neutrality. Two failed only the ranking cap. Gate counts overlap. The largest opportunity is to generate clearer standalone sentences while preserving source qualifiers.
+
+Eligibility requires support, safety, suitability and distinctness in the automated review. This measures agreement with a model that sees the same passage. It cannot establish truth in the world. The independent publisher analysis below uses the original 54 keeps and a different question. The smaller comparison set deliberately includes ambiguity and abstention.
+
+The [sample ledger](sample-cost.json) times the entire local batch from SQLite setup through publication using bundled sources. It values measured wall time at the device rate explained in section 2. Each JSONL row has a candidate cost share. Each kept row also shows the cost per keep including rejected work. These are two allocations of the same total, so never add them together. The provider fee is zero. The actual all-in invoice remains unknown. Fresh-source tests are a better basis for operational planning.
+
 ## 1. Evidence quality and failure handling
 
 Standard generation checks whether the proposed text appears in a source. That test alone cannot detect an error in the source. The original Gemma comparison found support and safety for 52 of 54 keeps when given the source evidence. Treat this as agreement with the passage.
@@ -72,6 +88,8 @@ Use the local requirements, performance dependencies and Go described in [Valida
 ```sh
 python -m pytest -q
 python ten_topics.py
+# Requires Gemma 3 4B in local Ollama for new candidate ratings
+python sample_review.py
 python prepare.py
 python expanded_eval.py
 python cached_batch.py

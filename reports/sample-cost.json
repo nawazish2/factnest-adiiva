@@ -1,0 +1,26 @@
+{
+  "elapsed_s": 0.0928786660078913,
+  "topics": [
+    "Octopus",
+    "Volcano",
+    "Godzilla",
+    "Moon",
+    "Cattle",
+    "Ganesha",
+    "Virat Kohli",
+    "Bangalore",
+    "Saturn",
+    "Penguin"
+  ],
+  "candidates": 173,
+  "kept": 69,
+  "rejected": 104,
+  "retries": 0,
+  "source": "bundled snapshots",
+  "provider_usd": 0,
+  "device_usd_per_second": 4.554132856988372e-05,
+  "allocated_batch_usd": 4.229817845797868e-06,
+  "allocated_usd_per_1000_kept": 6.130170791011402e-05,
+  "rate_basis": "reports/accounting.json volume allocation at 6000 hours with sampled average whole-device power",
+  "scope": "SQLite initialization, extraction, checks, ranking, deduplication and publication. Excludes source acquisition, export and hosting."
+}

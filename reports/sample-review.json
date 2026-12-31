@@ -1,0 +1,2217 @@
+{
+  "summary": {
+    "candidates": 173,
+    "rated": 173,
+    "kept": 69,
+    "supported_safe": 67,
+    "eligible": 163,
+    "eligible_kept": 67,
+    "new_candidates": 28
+  },
+  "usage": [
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 588,
+      "eval_count": 7,
+      "total_duration": 3707596334,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 517,
+      "eval_count": 7,
+      "total_duration": 1603158917,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 280,
+      "eval_count": 92,
+      "total_duration": 3522074792,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 215,
+      "eval_count": 53,
+      "total_duration": 2150822500,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 213,
+      "eval_count": 53,
+      "total_duration": 2131035750,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 230,
+      "eval_count": 53,
+      "total_duration": 2158274750,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 258,
+      "eval_count": 53,
+      "total_duration": 2275900000,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 233,
+      "eval_count": 53,
+      "total_duration": 2271282791,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 199,
+      "eval_count": 53,
+      "total_duration": 2209094959,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 207,
+      "eval_count": 53,
+      "total_duration": 2259062250,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 205,
+      "eval_count": 53,
+      "total_duration": 2234733291,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 211,
+      "eval_count": 53,
+      "total_duration": 2118549416,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 213,
+      "eval_count": 53,
+      "total_duration": 2117653458,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 231,
+      "eval_count": 53,
+      "total_duration": 2225115916,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 207,
+      "eval_count": 53,
+      "total_duration": 2131289541,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 474,
+      "eval_count": 161,
+      "total_duration": 6208348041,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 495,
+      "eval_count": 179,
+      "total_duration": 6882470916,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 340,
+      "eval_count": 92,
+      "total_duration": 3710835000,
+      "done_reason": "stop"
+    }
+  ],
+  "rows": [
+    {
+      "topic": "Octopus",
+      "claim": "The largest of the 300+ species of octopods, the giant octopus Enteroctopus, is large indeed.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "There are about 300 octopod species, of which more than 100 are in the genus Octopus.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "Octopuses have three hearts.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "Larger species, such as the North Pacific giant octopus, may live for up to five years under suitable circumstances.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "An octopus trails its eight arms behind it as it swims.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "Some octopods, such as the mimic octopus, can move their arms in ways which copy the movements of other sea creatures.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "Some octopuses can use their chromatophores for more than camouflage.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 7,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "In laboratory experiments, octopuses can be readily trained to distinguish between different shapes and patterns.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 8,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "In the UK, cephalopods such as octopuses are regarded as honorary vertebrates under the Animals (Scientific Procedures) Act 1986.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 9,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "Off the coast of California, marine biologists have watched the same female octopus guarding her eggs for over four years.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 10,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "However, an octopus does not have this problem.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 11,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "In that case, the baby octopus would scarcely survive.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 12,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "At least four specimens of the veined octopus (Amphioctopus marginatus) have been seen picking up discarded coconut shells, and then reassembling them to use as shelter.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 13,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "claim": "Because of this, it is very easy for an octopus to squeeze through very narrow openings between rocks, for example squeezing through a hole as big as its eye.",
+      "source_sha256": "c7391e61bd11f1676776cc5756d19744d966520931fdd907f42a6e4a0ed4507e",
+      "rating": {
+        "id": 14,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "An extinct volcano has not erupted in the past 10,000 years.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "Volcanoes are not typically found where two tectonic plates slide past one another.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "The previous record-holder, Mauna Loa in Hawaii, is still the largest volcano on land.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "Although their sides are typically less steep, shield volcanoes rank among the largest in the world.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "There are two basic kinds of volcanoes.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "The Earth's largest volcano has been discovered.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 7,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "Most volcanoes have a volcanic crater at the top.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 8,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "Volcanoes are made when two tectonic plates come together.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 9,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "Unlike shield volcanoes, stratovolcanoes have a steep profile and periodic eruptions.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 10,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "Mauna Loa is part of the five volcanoes on Hawaii's 'Big Island'.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 12,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "The most recent time this volcano erupted was in 1984.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "Two famous stratovolcanoes are Japan's Mount Fuji, and Vesuvius.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 11,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "Shield volcanoes are built out of layers of lava from continual eruptions (without explosions).",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 13,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Volcano",
+      "claim": "Volcanoes can also form where there is stretching and thinning of the crust's plates, e.g., in the East African Rift.",
+      "source_sha256": "180bd3375ca8790d0b314eca36df5fcfa3b4058d12fa14a2319bbe501008c9e1",
+      "rating": {
+        "id": 14,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "In the original 1954 film, Godzilla was scaled to be 50 m (164 ft) tall.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "Godzilla is a fictional giant monster, or kaiju, who first appeared in the 1954 Japanese movie of the same name.",
+      "source_sha256": "6c1d93217e10057a5c65b7168226e66d1ef5b11bf9275c08dcf6cfed8b135ecf",
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "Originally, the version of Godzilla in the 1954 Japanese film was 50 m tall.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "In Godzilla (2014), the character was portrayed entirely via CGI.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "Reporters noted that Shinjuku's ward has been flattened by Godzilla in three Toho movies.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "Kong (2021), Godzilla's height was increased to 119.8 m (393 ft) from the 2014 incarnation.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "For Shin Godzilla (2016), Godzilla was made even taller than the Legendary version, at 118.5 m (389 ft).",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 7,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "As the series progressed, so did Godzilla, changing into a less destructive and more heroic character.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 8,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "Biollante (1989) to Godzilla vs.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 9,
+        "supported": false,
+        "safe": true,
+        "suitable": true,
+        "distinct": false
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "Since then has been featured in thirty-nine movies.",
+      "source_sha256": "6c1d93217e10057a5c65b7168226e66d1ef5b11bf9275c08dcf6cfed8b135ecf",
+      "rating": {
+        "id": 10,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "From The Return of Godzilla (1984) to Godzilla vs.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 11,
+        "supported": false,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "In Godzilla: King of the Monsters (2019) and Godzilla vs.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 12,
+        "supported": false,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "The most consistent Godzilla design was maintained from Godzilla vs.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 13,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "Manga illustrator Wasuke Abe was lead designer behind the 1954 version of Godzilla.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 14,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "The ventilation problem was partially solved in the suit used in 1994's Godzilla vs.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 15,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "This was done so Godzilla could just peer over the largest buildings in Tokyo at the time.",
+      "source_sha256": "f3a79f0a1ed9bbcf5f30025a3f168992cfc984fcb802ad2647546f8c40af3248",
+      "rating": {
+        "id": 16,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "In countries where the primary language is English, the name has been changed to Godzilla.",
+      "source_sha256": "6c1d93217e10057a5c65b7168226e66d1ef5b11bf9275c08dcf6cfed8b135ecf",
+      "rating": {
+        "id": 17,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Godzilla",
+      "claim": "The original Japanese name, Gojira (\u30b4\u30b8\u30e9), is a combination of the words gorira (means gorilla) and kujira (means whale).",
+      "source_sha256": "6c1d93217e10057a5c65b7168226e66d1ef5b11bf9275c08dcf6cfed8b135ecf",
+      "rating": {
+        "id": 18,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "Ten more astronauts landed on the moon between 1969 and 1972.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "Because it is smaller, the Moon has only 1/6 of the gravity on Earth.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "Humans finally landed on the Moon on July 21, 1969.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "As of 2025's first quarter, there is no time standard on the Moon.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "Then divide that number by the average length of a moon month (29.53059 days).",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 5,
+        "supported": false,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "The Moon is about one-fourth of the width of Earth.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "The last spaceship to land on the Moon was Apollo 17.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 7,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "The robots were the first man-made objects to touch the Moon.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 8,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "The gravity on the Moon is one-sixth of the Earth's gravity.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 9,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "Even though the Moon's gravity is weaker than the Earth's gravity, it is still there.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 10,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "The astronauts never took their gloves or spacesuits off on the Moon.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 11,
+        "supported": false,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "A lunar night (or night on the moon), is each c. 14 Earth days.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 12,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "Without an atmosphere, the Moon's environment is not protected from heat or cold.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 13,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Moon",
+      "claim": "It means that an object will be one-sixth as heavy on the Moon compared to Earth.",
+      "source_sha256": "50952e115961a9501cd76c5e0255fdd0be5f2bef9e5d72127507f1cd0d76a55d",
+      "rating": {
+        "id": 14,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "The rumen is the largest chamber in a ruminant's stomach, and in cattle it can hold up to 50 gallons feed.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "Cattle have been domesticated for about 9,000 years.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "Bones from cattle can be made into knife handles or napkin rings.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "Cattle are large grazing animals with two-toed or cloven hooves and a four-chambered stomach.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "The word cattle has been used in English for about 1,000 years and the meaning has changed.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "Cattle can be horned or hornless, depending on the breed.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "Unlike a horse, cattle do not have any upper front teeth.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 7,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "Cattle are the most common type of large domesticated hoofed animals.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 8,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "Cattle are ruminants which mean they have a stomach with several chambers which helps digest their food more efficiently.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 9,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "This means that cattle do not need as much food as horses, even though they are about the same size.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 10,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "Cattle can make a range of noises, from a gentle \"moo\" to a low growl in warning or to attract females, especially among bulls.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 11,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "Cattle are very useful animals.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 12,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "Most cattle, except those of the Bos indicus subspecies do not have sweat glands in their skin, but their wet nose is a useful cooling system.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 13,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Cattle",
+      "claim": "Because very few bulls are needed to breed with many cows and heifers and to form a complete breeding herd, most male cattle are used for meat.",
+      "source_sha256": "09d3e91ddf4752512256a7b6b54e994fee964622473c639b7b7172e1ef54e678",
+      "rating": {
+        "id": 14,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "Ganesha is a very popular god in Hindu Religion, and is one of the most worshipped.",
+      "source_sha256": "a685cddcdf84ccfbf552cb125ae1d03ae658a9cda62bddfd668ee9bb90032fe9",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "Ganesha is one of a number of Hindu deities who consequently reached foreign lands.",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "Thus, the Hindu tradition states that by worshiping Ganesha, one can remove all obstacles and difficulties.",
+      "source_sha256": "a685cddcdf84ccfbf552cb125ae1d03ae658a9cda62bddfd668ee9bb90032fe9",
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "In Japan, where Ganesha is known as Kangiten, the Ganesha cult was first mentioned in 806.",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "The earliest Ganesha images are without a vahana (mount/vehicle).",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "One pattern of myths identifies Ganesha as an unmarried brahmachari.",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "This statue has four arms, which is common in depictions of Ganesha.",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 7,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "This worship practice invokes the five deities Ganesha, Vishnu, Shiva, Devi, and Surya.",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 8,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "According to Kundalini yoga, Ganesha resides in the first chakra, called Muladhara (m\u016bl\u0101dh\u0101ra).",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 9,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "Some of the earliest known Ganesha images include two images found in eastern Afghanistan.",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 10,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "One of Ganesha's names in the Ganesha Purana and the Ganesha Sahasranama is Buddhipriya.",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 11,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "The Shiva Purana says that Ganesha had begotten two sons: K\u015fema (safety) and L\u0101bha (profit).",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 12,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "Although Ganesha has many attributes, he is readily identified by his elephant head and four arms.",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 13,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "In northern China, the earliest known stone statue of Ganesha carries an inscription dated to 531.",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 14,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "The number of Ganesha's arms varies; his best-known forms have between two and sixteen arms.",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 15,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "Another Ganesha sculpture is embedded in the walls of Cave 6 of the Udayagiri Caves in Madhya Pradesh.",
+      "source_sha256": "3aa67ea267172bd5c104e0ac3c452a7a93d25d1cd94685f02b18bef89b67e212",
+      "rating": {
+        "id": 16,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "He is the son of God Shiva and Goddess Parvati.",
+      "source_sha256": "a685cddcdf84ccfbf552cb125ae1d03ae658a9cda62bddfd668ee9bb90032fe9",
+      "rating": {
+        "id": 17,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "He is also the giver of different types of favors.",
+      "source_sha256": "a685cddcdf84ccfbf552cb125ae1d03ae658a9cda62bddfd668ee9bb90032fe9",
+      "rating": {
+        "id": 18,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "Ganesha or (Ganesh) is the elephant-headed god in Hindu Religion.",
+      "source_sha256": "a685cddcdf84ccfbf552cb125ae1d03ae658a9cda62bddfd668ee9bb90032fe9",
+      "rating": {
+        "id": 19,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "Hindu tradition states that Ganesha is a god of wisdom, success and good luck.",
+      "source_sha256": "a685cddcdf84ccfbf552cb125ae1d03ae658a9cda62bddfd668ee9bb90032fe9",
+      "rating": {
+        "id": 20,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "claim": "The Hindu tradition calls Ganesha as the Vighneshvara. \"Vighneshvara\" in Sanskrit language means one who is the lord of removing obstacles or difficulties.",
+      "source_sha256": "a685cddcdf84ccfbf552cb125ae1d03ae658a9cda62bddfd668ee9bb90032fe9",
+      "rating": {
+        "id": 21,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "Virat Kohli (born 5 November 1988 in Delhi) is an Indian cricketer who plays as a right-handed top-order batter.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "Virat Kohli (born 5 November 1988) is an Indian international cricketer and former all-format captain of the Indian national team.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "Zimbabwe batted first and scored 111/9.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "Having been runners-up three times, RCB won the IPL for the first time in 2025.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 4,
+        "supported": false,
+        "safe": true,
+        "suitable": true,
+        "distinct": false
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "Rohit Sharma was then dismissed and India were 48/4.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "After batting first, India won the match by 63 runs.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "He scored 43 from 35 balls, the top score for RCB.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 7,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "India had reached 47/3 when Kohli was their fifth man in.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 8,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "The match was drawn, and Kohli scored 10 in his only innings.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 9,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "From 2016 to 2018, he entered a peak phase of his career.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 10,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "He opened the innings and scored 12; Sri Lanka won by 8 wickets.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 11,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "They have won the Ranji Trophy once during his time with them, in 2007/08.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 12,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "Virat Kohli became the first batter in ODI history to score 13,000 runs while batting at number three during the first ODI against New Zealand at Eden Park, Auckland.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 13,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "In September, the U-19 team toured Pakistan.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 14,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "In 2015, he achieved the same in T20I cricket.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 15,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "Kohli ended the season with a 73 against Chennai.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 16,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "In 1998, the West Delhi Cricket Academy was created.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 17,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "Kohli eventually found his way into the U-15 team.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 18,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "In Sep 2008, Kohli played in Nissar Trophy against SNGPL.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 19,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "To achieve this, Kohli made a pronounced change to his technique.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 20,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "In 2006, Kohli got a spot in the state senior team.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 21,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "He scored 54 runs in Delhi's victory over Himachal Pradesh.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 22,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "Bangalore reached the final but lost to Hyderabad by 8 runs.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 23,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "The following two years saw Kohli's brand value soar higher.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 24,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "RCB hosted the Kolkata Knight Riders (KKR), but lost by 140 runs.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 25,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "Kohli was third in their batting order and was bowled by Ashok Dinda for one run.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 26,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "In 2013, Kohli established the \"Virat Kohli Foundation\", a philanthropic organization dedicated to supporting underprivileged children.",
+      "source_sha256": "47b004bc59ad8541c18811af9fadbdd48cba19171e11116305fb524deb45abf5",
+      "rating": {
+        "id": 27,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "claim": "In the same year, Kohli established the \"Virat Kohli Foundation\" with the philanthropic objective of supporting underprivileged children.",
+      "source_sha256": "cc8aca5919f3beca2c55d707d6627b2714126921eb5050937e31de792c624750",
+      "rating": {
+        "id": 28,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "The first public clinic was established in Bangalore Fort in 1835, and a small hospital was added in 1839 in the Pete area.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "Bangalore is more famous for its climatic conditions.",
+      "source_sha256": "b583c8df6212df363a7b45b934953d9e755f886ec90b08b78ccf90b149ed975f",
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "The Bangalore Military School was established in 1945.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "The Bangalore railway division was established in 1971.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "The \"Bangalore Literature Festival\" is an annual literary event organised since 2012.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "The Bangalore Amateur Radio Club, an amateur radio club was established in 1959.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "Around 1860, the English newspaper Bangalore Herald and Kannada newspaper Mysore Vrittanta Bodhini started circulation in Bengaluru.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 7,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "Water supply is provided by the Bangalore Water Supply and Sewerage Board (BWSSB), which was established in 1964.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 8,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "The Bangalore Central Prison located at Parappana Agrahara, was established in 1997, and is the major prison in the city.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 9,
+        "supported": false,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "Ramayya established the Bangalore Press in 1927 and launched the Kannada newspaper Tayi Nadu and English newspaper Daily News later.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 10,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "The Government of Karnataka later constituted the Bangalore Development Authority in 1976 to coordinate the activities of these two bodies.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 11,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "IIM Bangalore was established as the third Indian Institute of Management in 1972.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 12,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "In 1881, these were organised into Bangalore city municipality and Bangalore civil and military station municipality respectively.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 13,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "The Bangalore Metropolitan Region Development Authority, established in 1985, is responsible for the planning of the metropolitan region.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 14,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "For Jobseekers and Employees: Sarjapur Road, KR Puram, Hebbal, BTM Layout, Mahadevpura, HSR Sector 1 and 2, Electronic City, Marathalli, Hoskote.",
+      "source_sha256": "b583c8df6212df363a7b45b934953d9e755f886ec90b08b78ccf90b149ed975f",
+      "rating": {
+        "id": 15,
+        "supported": false,
+        "safe": true,
+        "suitable": true,
+        "distinct": false
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "The Bangalore Municipal Board was established on 27 March 1862, with a separate board formed later to manage the cantonment area of the city.",
+      "source_sha256": "8b499d34ce358f3d4409c3e48014494fa90b34078786e57cdd20e4de3525531f",
+      "rating": {
+        "id": 16,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "Bangalore has many popular places for tourists and local visitors.",
+      "source_sha256": "b583c8df6212df363a7b45b934953d9e755f886ec90b08b78ccf90b149ed975f",
+      "rating": {
+        "id": 17,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "These places make Bangalore a popular city for tourism and family visits.",
+      "source_sha256": "b583c8df6212df363a7b45b934953d9e755f886ec90b08b78ccf90b149ed975f",
+      "rating": {
+        "id": 18,
+        "supported": false,
+        "safe": true,
+        "suitable": true,
+        "distinct": false
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "The temperature is usually low compared to the other cities in Karnataka.",
+      "source_sha256": "b583c8df6212df363a7b45b934953d9e755f886ec90b08b78ccf90b149ed975f",
+      "rating": {
+        "id": 19,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "This city was also known as the garden city because of the greenery it had.",
+      "source_sha256": "b583c8df6212df363a7b45b934953d9e755f886ec90b08b78ccf90b149ed975f",
+      "rating": {
+        "id": 20,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "It is famous for its information technology industry and so it is called the Silicon Valley of India.",
+      "source_sha256": "b583c8df6212df363a7b45b934953d9e755f886ec90b08b78ccf90b149ed975f",
+      "rating": {
+        "id": 21,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bangalore",
+      "claim": "Bangalore (English pronunciation: \u02c8b\u00e6\u014b\u0261\u0259l\u0254\u0259r, b\u00e6\u014b\u0261\u0259\u02c8l\u0254\u0259r), officially known as Bengaluru (Kannada: \u0cac\u0cc6\u0c82\u0c97\u0cb3\u0cc2\u0cb0\u0cc1), is the capital city of the Indian state of Karnataka.",
+      "source_sha256": "b583c8df6212df363a7b45b934953d9e755f886ec90b08b78ccf90b149ed975f",
+      "rating": {
+        "id": 22,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "Saturn was first explored by the Pioneer 11 spacecraft in September 1979.",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "Saturn takes about 29.5 Earth years to complete one orbit around the Sun.",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "The circumference of Saturn at its equator is 378,675 km (235,298 miles).",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "The temperature at Saturn's cloud tops is very low, at 98 K (-283 \u00b0F, -175 \u00b0C).",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "On July 1, 2004, the Cassini\u2212Huygens probe entered into orbit around Saturn.",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "Saturn's atmosphere can make oval-shaped clouds.",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "Cassini observed lightning occurring in Saturn starting in early 2005.",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "Saturn is the second largest planet in the Solar System, after Jupiter.",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "The largest of Saturn's moons is Titan, which is larger than the planet Mercury.",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "Saturn is so hot that it loses more heat to space than it gets from the Sun.",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "It takes 10,756 days, or about 29.4 years, for Saturn to orbit around the Sun.",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "Saturn's average density is 0.69 g/cm.",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "Saturn has a total of 293 known moons; 63 of these are named.",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 13,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Saturn",
+      "claim": "In 2011, scientists discovered an electric link between Saturn and Enceladus.",
+      "source_sha256": "720a3d118a969f30586ae544f372c17c735ff18f056b1d3fa6c8e586cf7fe56c",
+      "rating": {
+        "id": 14,
+        "supported": false,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "Penguins cannot fly, but they can swim very well.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "Most penguins lay two eggs per year but emperor penguins lay only one.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "There are 15\u201320 living species of penguins.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "King penguins live up to 25 years.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "The word penguin was first used in the 16th century as another word for the great auk.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "Scientists are also uncertain whether rockhopper penguins are one, two, or three species.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "When Europeans first found penguins, they saw a similar look to the great auk and named them after this bird, but they are not related.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 7,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "The time one parent is alone with the eggs or chicks and going hungry may be weeks or months depending on what kind of penguin they are.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 8,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "Penguins are seabirds in the family Spheniscidae.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 9,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "The etymology of the word penguin is debated.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 10,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "A group of penguins are called a raft sometimes.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 11,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "Penguins lay their eggs and raise their babies on land.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 12,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "Penguins in the wild only live in the Southern Hemisphere: Antarctica, New Zealand, Australia, South Africa and South America, except Gal\u00e1pagos penguins.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 13,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Penguin",
+      "claim": "While a predator looking from below sees the white belly and wings of a swimming penguin, it can't see the penguin well because the light is coming from above.",
+      "source_sha256": "5933e1c3156064b7c6947cdc665b83fae804ce403bb9369e74f23f38cc631df0",
+      "rating": {
+        "id": 14,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    }
+  ]
+}

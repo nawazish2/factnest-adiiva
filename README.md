@@ -1,14 +1,28 @@
 # FactNest
 
-[Latest evaluation and reproducible measurements](reports/RELEASE.md) · [Live verification record](reports/hosted-release.json) · [Earlier experiments](reports/VALIDATION.md)
+FactNest selects up to ten short facts for readers aged 6–12, records evidence and rejection reasons, then serves unseen facts by reader. The default checks use source text. For a stricter demonstration, enable independent publisher support.
 
-Try **Python** for a clarification, then **Moon** with **Require independent publisher support** enabled. Generate, inspect the publisher link, then fetch with the same setting. An unsupported topic can return no matches. Standard mode uses Wikipedia and the optional review button.
+## Reviewer guide
 
-[Four-page design note](FactNest-design.pdf) · [API walkthrough](FactNest-demo.mp4) · [Measured evaluation](reports/EVALUATION.md) · [Ten-topic sample](reports/ten-topics.jsonl) · [Hard-case JSONL](reports/current.jsonl) · [Topic manifest](reports/extract-runs.json)
+| Requested item | Where to check it |
+|---|---|
+| 1. Runnable project | [Local setup](#run-locally) with Python 3.12 and SQLite. The ZIP contains the source and fixtures. |
+| 2. Live demonstration | [Open FactNest](https://factnest-adiiva.vercel.app/) and try the steps below. No account needed. |
+| 3. Video | [Watch the captured API walkthrough](FactNest-demo.mp4) · 1 minute 51 seconds, captioned |
+| 4. Design and trade-offs | [Four-page design note](FactNest-design.pdf) · diagrams on pages 1–2, capacity on page 3 and Ballast and Drift on page 4 |
+| 5. Ten-topic JSONL | [173 candidate records](reports/ten-topics.jsonl) · 69 kept, 104 rejected · [cost ledger](reports/sample-cost.json) |
+| 6. Measurements | [Sample evaluation, time, cost and load](reports/RELEASE.md) · [individual automated ratings](reports/sample-review.json) |
+| 7. Model benchmark | [Three methods compared](reports/EVALUATION.md) · [results by check](reports/summary.json) |
+| 8. Failure cases | [Known failures and next experiments](reports/EVALUATION.md#known-failures-and-next-experiments) · [evidence disagreements and load failures](reports/RELEASE.md) |
 
-[Open the reviewer demo](https://factnest-adiiva.vercel.app) · [API documentation](https://factnest-adiiva.vercel.app/docs) · [Benchmark data](reports/summary.json) · [Large local load test](reports/peak-volume.json)
+## Try the demo
 
-Choose **Generate → Saturn**. Inspect an evidence card, then open Rejected to see why candidates failed. Available shows the ten highest-ranked active results, including saved claims. Rejected describes this specific run, including candidates already in the catalogue. Run JSON opens the complete snapshot at GET /runs/{id}. Choose **Fetch as reader**, fetch twice and click **New reader**. Try **Mercury** for disambiguation or **Zorvathia** for abstention. Use invented reader IDs only.
+1. Choose **Saturn**. Open **Evidence & checks** on a fact, then review **Rejected**. Repeating a run can add zero new facts while previously saved facts remain available.
+2. Choose **Fetch as reader**. Fetch again with the same reader, then choose **New reader**. The same reader should receive different IDs until eligible facts run out. Use invented IDs.
+3. Try **Python** or **Mercury** to see the meaning choices. In **Catalogue**, request **Zorvathia** to test an empty response.
+4. Return to **Generate**. Enable **Require independent publisher support**, enter **Moon**, then fetch with that option enabled. Inspect the publisher link. Availability and model scores may vary. [Recorded public results](reports/hosted-release.json) show the tested behavior.
+
+[API documentation](https://factnest-adiiva.vercel.app/docs) · [Hard-case candidate output](reports/current.jsonl) · [Hard-case manifest](reports/extract-runs.json) · [Large local load test](reports/peak-volume.json)
 
 **Live AI review** — Generate Volcano and select **Cross-check with AI** on a kept card. The server retrieves up to three related sentences in another Wikipedia edition, ignores exact copies and runs MobileBERT MNLI on demand. It displays the strongest passage, support score, quantity check and source link. An inconclusive result leaves the original catalogue decision unchanged. The two editions can share sources.
 
