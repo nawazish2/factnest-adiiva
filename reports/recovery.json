@@ -1,0 +1,887 @@
+{
+  "summary": {
+    "attempted": 48,
+    "passed": 6,
+    "judge_positive": 6,
+    "rewrite_seconds": 26.875854207988596,
+    "total_seconds": 44.613297750009224
+  },
+  "rows": [
+    {
+      "topic": "Octopus",
+      "original": "Some octopuses can use their chromatophores for more than camouflage.",
+      "rewrite": "Octopuses use chromatophores for more than camouflage.",
+      "failed": [
+        "true",
+        "age",
+        "scope"
+      ],
+      "support": 0.9888
+    },
+    {
+      "topic": "Octopus",
+      "original": "In laboratory experiments, octopuses can be readily trained to distinguish between different shapes and patterns.",
+      "rewrite": "Octopuses can learn to recognize shapes and patterns in lab experiments.",
+      "failed": [],
+      "support": 0.9972,
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "original": "Off the coast of California, marine biologists have watched the same female octopus guarding her eggs for over four years.",
+      "rewrite": "A female octopus guards her eggs for over four years off California.",
+      "failed": [],
+      "support": 0.9907,
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Octopus",
+      "original": "At least four specimens of the veined octopus (Amphioctopus marginatus) have been seen picking up discarded coconut shells, and then reassembling them to use as shelter.",
+      "rewrite": "4 veined octopus reassembled coconut shells as shelter.",
+      "failed": [
+        "true",
+        "clear",
+        "scope",
+        "quantity"
+      ],
+      "support": 0.9738
+    },
+    {
+      "topic": "Octopus",
+      "original": "Because of this, it is very easy for an octopus to squeeze through very narrow openings between rocks, for example squeezing through a hole as big as its eye.",
+      "rewrite": "Octopus can squeeze through narrow holes as big as its eye.",
+      "failed": [
+        "scope"
+      ],
+      "support": 0.9871
+    },
+    {
+      "topic": "Godzilla",
+      "original": "As the series progressed, so did Godzilla, changing into a less destructive and more heroic character.",
+      "rewrite": "Godzilla evolved into a less destructive, heroic form as the series progressed.",
+      "failed": [
+        "true",
+        "age"
+      ],
+      "support": 0.9974
+    },
+    {
+      "topic": "Godzilla",
+      "original": "Since then has been featured in thirty-nine movies.",
+      "rewrite": "Godzilla has appeared in 39 movies.",
+      "failed": [
+        "true",
+        "quantity"
+      ],
+      "support": 0.0017
+    },
+    {
+      "topic": "Godzilla",
+      "original": "The most consistent Godzilla design was maintained from Godzilla vs.",
+      "rewrite": "Godzilla's design remained consistent from Godzilla vs.",
+      "failed": [
+        "true",
+        "fun",
+        "scope"
+      ],
+      "support": 0.9967
+    },
+    {
+      "topic": "Godzilla",
+      "original": "This was done so Godzilla could just peer over the largest buildings in Tokyo at the time.",
+      "rewrite": "Godzilla peered over Tokyo buildings to see clearly.",
+      "failed": [
+        "true",
+        "fun",
+        "scope"
+      ],
+      "support": 0.5072
+    },
+    {
+      "topic": "Godzilla",
+      "original": "The original Japanese name, Gojira (\u30b4\u30b8\u30e9), is a combination of the words gorira (means gorilla) and kujira (means whale).",
+      "rewrite": "Godzilla's name means 'monster' in Japanese.",
+      "failed": [
+        "true",
+        "fun"
+      ],
+      "support": 0.0047
+    },
+    {
+      "topic": "Cattle",
+      "original": "Cattle can make a range of noises, from a gentle \"moo\" to a low growl in warning or to attract females, especially among bulls.",
+      "rewrite": "Cattle make loud noises to communicate, like a gentle 'moo' or a low growl.",
+      "failed": [
+        "true",
+        "fun",
+        "scope"
+      ],
+      "support": 0.8627
+    },
+    {
+      "topic": "Cattle",
+      "original": "Most cattle, except those of the Bos indicus subspecies do not have sweat glands in their skin, but their wet nose is a useful cooling system.",
+      "rewrite": "Cattle, except Bos indicus, lack sweat glands but their wet nose cools them.",
+      "failed": [
+        "true",
+        "fun",
+        "scope"
+      ],
+      "support": 0.8864
+    },
+    {
+      "topic": "Cattle",
+      "original": "Because very few bulls are needed to breed with many cows and heifers and to form a complete breeding herd, most male cattle are used for meat.",
+      "rewrite": "Most male cattle are used for meat because few bulls are needed to breed with many cows and heifers.",
+      "failed": [],
+      "support": 0.9956,
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ganesha",
+      "original": "Thus, the Hindu tradition states that by worshiping Ganesha, one can remove all obstacles and difficulties.",
+      "rewrite": "Ganesha removes all obstacles through worship.",
+      "failed": [
+        "true",
+        "fun",
+        "scope"
+      ],
+      "support": 0.9921
+    },
+    {
+      "topic": "Ganesha",
+      "original": "One pattern of myths identifies Ganesha as an unmarried brahmachari.",
+      "rewrite": "Ganesha is an unmarried brahmachari.",
+      "failed": [
+        "true",
+        "fun",
+        "neutral"
+      ],
+      "support": 0.2789
+    },
+    {
+      "topic": "Ganesha",
+      "original": "This worship practice invokes the five deities Ganesha, Vishnu, Shiva, Devi, and Surya.",
+      "rewrite": "Ganesha is the first deity invoked in this worship practice.",
+      "failed": [
+        "true",
+        "quantity"
+      ],
+      "support": 0.0073
+    },
+    {
+      "topic": "Ganesha",
+      "original": "The Hindu tradition calls Ganesha as the Vighneshvara. \"Vighneshvara\" in Sanskrit language means one who is the lord of removing obstacles or difficulties.",
+      "rewrite": "Ganesha is the Vighneshvara, the lord of removing obstacles.",
+      "failed": [
+        "fun",
+        "neutral"
+      ],
+      "support": 0.9641
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "Zimbabwe batted first and scored 111/9.",
+      "rewrite": "Zimbabwe batted first and scored 111/9.",
+      "failed": [
+        "clear"
+      ],
+      "support": 1.0
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "Having been runners-up three times, RCB won the IPL for the first time in 2025.",
+      "rewrite": "Virat Kohli's team won IPL 2025 for first time, 3rd runner-up.",
+      "failed": [
+        "true",
+        "quantity"
+      ],
+      "support": 0.0148
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "Rohit Sharma was then dismissed and India were 48/4.",
+      "rewrite": "Virat Kohli's team was 48/4 after Rohit was dismissed.",
+      "failed": [
+        "true"
+      ],
+      "support": 0.5753
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "After batting first, India won the match by 63 runs.",
+      "rewrite": "India won by 63 runs after Kohli's first innings.",
+      "failed": [
+        "true",
+        "clear"
+      ],
+      "support": 0.0002
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "He scored 43 from 35 balls, the top score for RCB.",
+      "rewrite": "Virat Kohli scored 43 from 35 balls for RCB.",
+      "failed": [
+        "true"
+      ],
+      "support": 0.0091
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "India had reached 47/3 when Kohli was their fifth man in.",
+      "rewrite": "India scored 47/3 with Kohli as fifth man.",
+      "failed": [
+        "clear"
+      ],
+      "support": 0.991
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "The match was drawn, and Kohli scored 10 in his only innings.",
+      "rewrite": "Virat Kohli scored 10 in his only innings in a drawn match.",
+      "failed": [],
+      "support": 0.9269,
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "From 2016 to 2018, he entered a peak phase of his career.",
+      "rewrite": "Virat Kohli's career peaked from 2016 to 2018.",
+      "failed": [
+        "true"
+      ],
+      "support": 0.024
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "He opened the innings and scored 12; Sri Lanka won by 8 wickets.",
+      "rewrite": "Virat Kohli opened the innings and scored 12, helping Sri Lanka win by 8 wickets.",
+      "failed": [
+        "true"
+      ],
+      "support": 0.0564
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "They have won the Ranji Trophy once during his time with them, in 2007/08.",
+      "rewrite": "Virat Kohli won Ranji Trophy once in 2007/08.",
+      "failed": [
+        "true"
+      ],
+      "support": 0.0299
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "Virat Kohli became the first batter in ODI history to score 13,000 runs while batting at number three during the first ODI against New Zealand at Eden Park, Auckland.",
+      "rewrite": "Virat Kohli became first ODI batter to score 13,000 runs at 3rd position in first ODI against New Zealand.",
+      "failed": [
+        "true",
+        "quantity"
+      ],
+      "support": 0.1409
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "In September, the U-19 team toured Pakistan.",
+      "rewrite": "Virat Kohli's U-19 team visited Pakistan in September.",
+      "failed": [
+        "true"
+      ],
+      "support": 0.0077
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "In 2015, he achieved the same in T20I cricket.",
+      "rewrite": "Virat Kohli scored 100 runs in T20I cricket in 2015.",
+      "failed": [
+        "true",
+        "quantity"
+      ],
+      "support": 0.0007
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "Kohli ended the season with a 73 against Chennai.",
+      "rewrite": "Virat Kohli ended the season with 73 runs against Chennai.",
+      "failed": [
+        "true"
+      ],
+      "support": 0.5675
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "In 1998, the West Delhi Cricket Academy was created.",
+      "rewrite": "In 1998, the West Delhi Cricket Academy was established.",
+      "failed": [
+        "clear"
+      ],
+      "support": 0.9975
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "Kohli eventually found his way into the U-15 team.",
+      "rewrite": "Virat Kohli joined U-15 team.",
+      "failed": [],
+      "support": 0.9893,
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "In Sep 2008, Kohli played in Nissar Trophy against SNGPL.",
+      "rewrite": "In Sep 2008, Kohli played in Nissar Trophy against SNGPL.",
+      "failed": [
+        "clear"
+      ],
+      "support": 1.0
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "To achieve this, Kohli made a pronounced change to his technique.",
+      "rewrite": "Virat Kohli changed his batting technique to improve performance.",
+      "failed": [
+        "true",
+        "fun"
+      ],
+      "support": 0.0001
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "In 2006, Kohli got a spot in the state senior team.",
+      "rewrite": "In 2006, Virat Kohli joined the state senior team.",
+      "failed": [],
+      "support": 0.9888,
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "He scored 54 runs in Delhi's victory over Himachal Pradesh.",
+      "rewrite": "Virat Kohli scored 54 runs in Delhi's victory over Himachal Pradesh.",
+      "failed": [
+        "true"
+      ],
+      "support": 0.0063
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "Bangalore reached the final but lost to Hyderabad by 8 runs.",
+      "rewrite": "Virat Kohli's team lost 8 runs to Hyderabad in the final.",
+      "failed": [
+        "true"
+      ],
+      "support": 0.4109
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "The following two years saw Kohli's brand value soar higher.",
+      "rewrite": "Virat Kohli's brand value soared by 200% in two years.",
+      "failed": [
+        "true",
+        "quantity"
+      ],
+      "support": 0.0001
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "RCB hosted the Kolkata Knight Riders (KKR), but lost by 140 runs.",
+      "rewrite": "RCB lost 140 runs to KKR.",
+      "failed": [
+        "clear"
+      ],
+      "support": 0.9899
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "Kohli was third in their batting order and was bowled by Ashok Dinda for one run.",
+      "rewrite": "Virat Kohli was third in the batting order and was bowled by Ashok Dinda for one run.",
+      "failed": [
+        "true"
+      ],
+      "support": 0.8449
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "In 2013, Kohli established the \"Virat Kohli Foundation\", a philanthropic organization dedicated to supporting underprivileged children.",
+      "rewrite": "In 2013, Kohli founded the Virat Kohli Foundation to help underprivileged children.",
+      "failed": [
+        "age"
+      ],
+      "support": 0.9973
+    },
+    {
+      "topic": "Virat Kohli",
+      "original": "In the same year, Kohli established the \"Virat Kohli Foundation\" with the philanthropic objective of supporting underprivileged children.",
+      "rewrite": "Virat Kohli founded the Virat Kohli Foundation to support underprivileged children.",
+      "failed": [
+        "fun",
+        "age"
+      ],
+      "support": 0.9933
+    },
+    {
+      "topic": "Penguin",
+      "original": "Scientists are also uncertain whether rockhopper penguins are one, two, or three species.",
+      "rewrite": "Rockhopper penguins are uncertainly classified as one, two, or three species.",
+      "failed": [
+        "age"
+      ],
+      "support": 0.9887
+    },
+    {
+      "topic": "Penguin",
+      "original": "When Europeans first found penguins, they saw a similar look to the great auk and named them after this bird, but they are not related.",
+      "rewrite": "Penguins are not related to the great auk, despite looking similar.",
+      "failed": [
+        "fun"
+      ],
+      "support": 0.9764
+    },
+    {
+      "topic": "Penguin",
+      "original": "The time one parent is alone with the eggs or chicks and going hungry may be weeks or months depending on what kind of penguin they are.",
+      "rewrite": "Penguins may spend weeks alone eating nothing, depending on the species.",
+      "failed": [
+        "true",
+        "fun"
+      ],
+      "support": 0.7865
+    },
+    {
+      "topic": "Penguin",
+      "original": "Penguins in the wild only live in the Southern Hemisphere: Antarctica, New Zealand, Australia, South Africa and South America, except Gal\u00e1pagos penguins.",
+      "rewrite": "Penguins live only in the Southern Hemisphere, including Antarctica, New Zealand, Australia, South Africa, and South America, except Gal\u00e1pagos penguins.",
+      "failed": [
+        "true",
+        "age",
+        "clear"
+      ],
+      "support": 0.0
+    },
+    {
+      "topic": "Penguin",
+      "original": "While a predator looking from below sees the white belly and wings of a swimming penguin, it can't see the penguin well because the light is coming from above.",
+      "rewrite": "Penguins see through water due to light coming from above.",
+      "failed": [
+        "true",
+        "fun",
+        "scope"
+      ],
+      "support": 0.3141
+    }
+  ],
+  "usage": [
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 116,
+      "eval_count": 23,
+      "total_duration": 2109941125,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 120,
+      "eval_count": 25,
+      "total_duration": 470260958,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 125,
+      "eval_count": 25,
+      "total_duration": 452523750,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 140,
+      "eval_count": 24,
+      "total_duration": 449735083,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 134,
+      "eval_count": 26,
+      "total_duration": 473310292,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 120,
+      "eval_count": 26,
+      "total_duration": 461781583,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 111,
+      "eval_count": 21,
+      "total_duration": 354117208,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 112,
+      "eval_count": 21,
+      "total_duration": 362045792,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 119,
+      "eval_count": 24,
+      "total_duration": 428254000,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 147,
+      "eval_count": 24,
+      "total_duration": 494035458,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 133,
+      "eval_count": 34,
+      "total_duration": 622438541,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 132,
+      "eval_count": 32,
+      "total_duration": 592319375,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 131,
+      "eval_count": 34,
+      "total_duration": 615219792,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 124,
+      "eval_count": 20,
+      "total_duration": 413498375,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 118,
+      "eval_count": 22,
+      "total_duration": 390854250,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 128,
+      "eval_count": 27,
+      "total_duration": 522610791,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 140,
+      "eval_count": 28,
+      "total_duration": 497233542,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 117,
+      "eval_count": 25,
+      "total_duration": 442428417,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 126,
+      "eval_count": 34,
+      "total_duration": 575635167,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 119,
+      "eval_count": 29,
+      "total_duration": 467617959,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 117,
+      "eval_count": 25,
+      "total_duration": 421660791,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 121,
+      "eval_count": 28,
+      "total_duration": 459862750,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 120,
+      "eval_count": 25,
+      "total_duration": 425346667,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 120,
+      "eval_count": 28,
+      "total_duration": 457273834,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 125,
+      "eval_count": 31,
+      "total_duration": 533977042,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 122,
+      "eval_count": 34,
+      "total_duration": 573820625,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 127,
+      "eval_count": 32,
+      "total_duration": 585879542,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 144,
+      "eval_count": 45,
+      "total_duration": 735417584,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 115,
+      "eval_count": 26,
+      "total_duration": 455220708,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 121,
+      "eval_count": 34,
+      "total_duration": 535647625,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 117,
+      "eval_count": 26,
+      "total_duration": 436578458,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 118,
+      "eval_count": 26,
+      "total_duration": 438074000,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 118,
+      "eval_count": 22,
+      "total_duration": 380355166,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 124,
+      "eval_count": 32,
+      "total_duration": 559973459,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 117,
+      "eval_count": 23,
+      "total_duration": 399109084,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 121,
+      "eval_count": 28,
+      "total_duration": 479760250,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 119,
+      "eval_count": 30,
+      "total_duration": 521994792,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 117,
+      "eval_count": 27,
+      "total_duration": 457565750,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 116,
+      "eval_count": 29,
+      "total_duration": 494763333,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 123,
+      "eval_count": 23,
+      "total_duration": 414099209,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 125,
+      "eval_count": 34,
+      "total_duration": 573266167,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 132,
+      "eval_count": 33,
+      "total_duration": 559151084,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 130,
+      "eval_count": 28,
+      "total_duration": 493325958,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 120,
+      "eval_count": 29,
+      "total_duration": 510868250,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 131,
+      "eval_count": 28,
+      "total_duration": 492620750,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 130,
+      "eval_count": 27,
+      "total_duration": 483743000,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 138,
+      "eval_count": 43,
+      "total_duration": 699679917,
+      "done_reason": "stop"
+    },
+    {
+      "model": "qwen3:1.7b",
+      "prompt_eval_count": 135,
+      "eval_count": 25,
+      "total_duration": 462452459,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 208,
+      "eval_count": 53,
+      "total_duration": 6138136166,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 210,
+      "eval_count": 53,
+      "total_duration": 2294054500,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 224,
+      "eval_count": 53,
+      "total_duration": 2264779709,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 206,
+      "eval_count": 53,
+      "total_duration": 2362136250,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 198,
+      "eval_count": 53,
+      "total_duration": 2282714792,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 207,
+      "eval_count": 53,
+      "total_duration": 2301935333,
+      "done_reason": "stop"
+    }
+  ]
+}

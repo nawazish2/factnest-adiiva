@@ -65,6 +65,7 @@ let page,
   recents = saved("fn-recent", []),
   run,
   seen = new Map(),
+  delivery = 0,
   active = [],
   checks = new Map(),
   pending = false,
@@ -347,10 +348,11 @@ async function submit() {
     const data = await api(cat ? "/fetch" : "/runs", q);
     if (cat && data.facts?.length) {
       let history = seen.get(q.reader) || [];
+      const batch = ++delivery;
       seen.set(
         q.reader,
         [
-          ...data.facts.map((f) => ({ topic: f.topic, id: f.id })),
+          ...data.facts.map((f) => ({ topic: f.topic, id: f.id, batch })),
           ...history,
         ].slice(0, 100),
       );
@@ -473,12 +475,21 @@ function factRow(c, i) {
  <button type="button" class="copy-fact" data-act="copy" aria-label="Copy fact ${i + 1}" title="Copy fact">${icon("copy")}</button>
  <div class="proof" id="${uid}" hidden></div></article>`;
 }
+function highlights(passage, claim) {
+  const words = new Set(claim.toLowerCase().match(/[a-z]{4,}|[0-9]+/g) || []);
+  return passage
+    .split(/([a-z]+|[0-9]+)/gi)
+    .map((w) =>
+      words.has(w.toLowerCase()) ? "<mark>" + esc(w) + "</mark>" : esc(w),
+    )
+    .join("");
+}
 function reviewPanel(c) {
   const r = checks.get(c.id);
   return (
     publisher(c.publisher_check) +
     (r
-      ? `<div class="review">${publisher(r.publisher_check)}<strong>Second edition · ${esc(r.status)}</strong>${r.excerpt ? "<blockquote>" + esc(r.excerpt) + "</blockquote>" + ext(r.url, "Read passage") + " · " + r.score.toFixed(3) : ""}<p>Wikipedia editions may share sources. Scores measure text support.</p></div>`
+      ? `<div class="review">${publisher(r.publisher_check)}<strong>Second edition · ${esc(r.status)}</strong>${r.excerpt ? "<blockquote>" + highlights(r.excerpt, c.fact) + "</blockquote><p>Highlighted words also appear in the claim.</p>" + ext(r.url, "Read passage") + " · " + r.score.toFixed(3) : ""}<p>Wikipedia editions may share sources. Scores measure text support.</p></div>`
       : c.id && c.status === "kept" && !c.publisher_check
         ? btn("review", "Cross-check with AI", "scan-search", "link")
         : "")
@@ -519,6 +530,15 @@ function detail(c) {
        "</div>",
    )
    .join("")}</div>
+ <details class="audit-path"><summary>Trace this decision</summary>
+ <ol><li><b>Source</b><p>${e?.text === c.fact ? "Exact sentence from the article." : "The verifier compares the wording with the source passage."} ${e?.sha256 ? "Source fingerprint " + esc(e.sha256.slice(0, 12)) : ""}</p></li>
+ <li><b>Checks</b><p>${
+   Object.entries(c.checks)
+     .filter(([, v]) => !v)
+     .map(([k]) => esc(gates[k] || k))
+     .join(", ") || "All checks passed."
+ }</p></li>
+ <li><b>${c.status === "kept" ? "Accepted" : "Rejected"}</b><p>${c.reasons?.length ? c.reasons.map(esc).join(" · ") : "Ranked for delivery to eligible readers."}</p></li></ol></details>
  <p class="limits">These checks assess source agreement and flag potentially unsafe wording. They can miss errors or context.</p>
  </div><div class="trace-footer">
  <div class="opinion" aria-live="polite">${reviewPanel(c)}</div>
@@ -559,8 +579,48 @@ function drawSample(audit, name) {
  <div class="ratios"><div><strong>${fraction(joint, kept)}</strong><span>Precision proxy</span><p>${joint} of ${kept} kept facts were rated supported and safe.</p></div>
  <div><strong>${fraction(eligible - missed, eligible)}</strong><span>Candidate recall</span><p>${eligible - missed} of ${eligible} eligible candidates were kept.</p></div></div></section>`;
 }
+function experiments(a) {
+  const {
+    breadth: b,
+    recovery: r,
+    postgres: pg,
+    interference: stress,
+    duplicates: d,
+  } = a.followup;
+  const bar = (label, n, max) =>
+    `<div class="bar"><span>${label}</span><div><i style="width:${(100 * n) / max}%"></i></div><b>${n}/${max}</b></div>`;
+  return `<section class="panel"><h2>How often did we find a fact?</h2><p>We chose ${b.topics} titles before scoring. When Simple English returned nothing, we tried the English edition.</p>
+ ${bar("First pass", b.simple_nonempty, b.topics)}${bar("With fallback", b.nonempty, b.topics)}
+ <p>Gemma rated ${b.supported_safe} of ${b.rated} reviewed top results supported and safe against the original passage. MobileBERT found support in the other edition for ${b.cross.supported} of ${b.nonempty}. Both editions may share sources.</p></section>
+ <div class="graphs"><section class="panel"><h3>Can rewriting help?</h3><p>Qwen tried ${r.attempted} rejected candidates with room under the topic limit. ${r.passed} passed the filters. Gemma rated ${r.judge_positive} supported, safe and suitable.</p><p class="meta">Offline experiment only. The published sample and recall are unchanged.</p></section>
+ <section class="panel"><h3>Do facts repeat?</h3><p>Across ${d.kept} accepted facts, vector similarity found ${d.retrieved} possible pairs within topics. ${d.tested} qualified for a two-way text check. It flagged ${d.flagged} as duplicates.</p><p class="meta">Similar wording can hide different quantities. This audit cannot prove every claim is unique.</p></section></div>
+ <section class="panel"><h2>What happened under load?</h2><p>PostgreSQL on Docker · Six topics · 300 requests per second</p>
+ ${pg.map((v, i) => `<div class="between stat"><span>Run ${i + 1} · ${v.errors} errors</span><b>${v.p99} ms p99</b></div>`).join("")}
+ <h3>Shared machine · SQLite</h3><p>Each stage offered 2,100 requests per second for ten seconds. The stages ran in order, so a backlog can affect later stages.</p>
+ ${stress.map((v) => `<div class="between stat"><span>${v.jobs} model workers · ${v.errors.toLocaleString("en-US")} errors</span><b>${v.p99} ms p99</b></div>`).join("")}
+ <p>Only successful responses contribute to latency. Keep batch inference separate from fetch capacity.</p>${ext("/static/audit.json", "View measurements")}</section>`;
+}
 function localCost(a, index) {
   return "$" + a.batches[0].usd[index].toFixed(7) + " local";
+}
+function budget(a) {
+  const fixed = $("#overhead").valueAsNumber;
+  const out = $("#combined");
+  if (!Number.isFinite(fixed) || fixed < 0 || fixed > 1000000) {
+    out.textContent = "Enter a monthly amount between $0 and $1,000,000.";
+    return;
+  }
+  const base =
+    a.batches[Number($("#path-cost").value)].usd[Number($("#hours").value)];
+  const total = base + fixed / 3000;
+  out.textContent =
+    "$" +
+    total.toFixed(5) +
+    " per 1,000 · " +
+    (total <= 0.5 ? "Within" : "Above") +
+    " the $0.50 target. Monthly allowance for additional costs at this rate is $" +
+    ((0.5 - base) * 3000).toFixed(2) +
+    ".";
 }
 function loadPanel(a, p) {
   const seed = a.load_seed;
@@ -604,6 +664,8 @@ function loadPanel(a, p) {
  ${a.batches.map((b, i) => `<div class="batch"><div><strong>${["Fresh sources", "Independent publishers", "Offline snapshots"][i]}</strong><small>${b.kept.toLocaleString("en-US")} kept in ${b.seconds.toFixed(2)} s</small></div><output class="price" for="hours">$${b.usd[0].toFixed(7)}</output></div>`).join("")}
  <p>Elapsed time includes rejected work. The local allocation spreads device cost over active hours and adds electricity. The independent run uses average power because its battery reading did not change. Source and model API fees were zero.</p>
  <p class="meta">These are separate local tests. Hosting and initial downloads are excluded. An all-in hosted cost below $0.50 remains unverified. Only offline extraction completed 100,000 keeps in one measured batch.</p></section>
+ <section class="panel"><h2>What would hosting add?</h2><p>Scenario for 100,000 kept facts per day over 30 days. Add generation infrastructure, transfers, source downloads and other monthly costs excluded above. This is a projection, not a bill.</p>
+ <div class="scenario"><label>Generation path<select id="path-cost"><option value="0">Fresh sources</option><option value="1">Independent publishers</option><option value="2">Offline snapshots</option></select></label><label>Additional monthly cost (USD)<input id="overhead" type="number" min="0" max="1000000" step="any" value="0"></label></div><output id="combined" for="path-cost overhead hours"></output></section>
  <section class="panel"><h2>Peak fetch test</h2><p>Three local workers served ${p.requests.toLocaleString("en-US")} requests in ${p.duration_s} seconds at ${Math.round(p.achieved_rps).toLocaleString("en-US")} requests/s. SQLite held ${count(seed.active)} facts across ${count(seed.topics)} topics with ${count(seed.histories)} simulated history rows.</p>
  ${p.server_ms.map((x, i) => `<div class="between stat"><span>Server ${["p50", "p95", "p99"][i]}</span><b>${x} ms</b></div>`).join("")}
  <p>The isolated workload recorded ${p.errors} errors and ${p.repeated_ids} paired repeats. With competing model work, ${a.contention_errors.toLocaleString("en-US")} requests failed in a separate run. The target of 50 million facts across one million topics remains a design scenario.</p></section>`;
@@ -675,8 +737,18 @@ async function evaluation() {
    .slice(0, 7)
    .map(([k, title]) => bars(title, (r) => (100 * r.passes[k]) / r.candidates))
    .join("")}</details>${ext("/report", "Benchmark JSON")}</section>`;
-    const panels = [samplePanel(audit), models, loadPanel(audit, m.peak)];
-    const labelsByView = ["Sample audit", "Models", "Cost & load"];
+    const panels = [
+      samplePanel(audit),
+      models,
+      loadPanel(audit, m.peak),
+      experiments(audit),
+    ];
+    const labelsByView = [
+      "Sample audit",
+      "Models",
+      "Cost & load",
+      "Experiments",
+    ];
     $("#metrics").innerHTML =
       `<div class="tabs views" role="group" aria-label="Evaluation views">${labelsByView.map((label, i) => `<button aria-pressed="${i === 0}" class="${i === 0 ? "on" : ""}" aria-controls="study-${i}">${esc(label)}</button>`).join("")}</div>` +
       panels
@@ -697,7 +769,11 @@ async function evaluation() {
     );
     drawSample(audit, "");
     $("#audit-topic").onchange = (e) => drawSample(audit, e.target.value);
+    $("#path-cost").onchange = () => budget(audit);
+    $("#overhead").oninput = () => budget(audit);
+    budget(audit);
     $("#hours").onchange = (e) => {
+      budget(audit);
       $("#fresh-cost").textContent = localCost(audit, Number(e.target.value));
       main
         .querySelectorAll(".price")
@@ -985,19 +1061,35 @@ document.addEventListener("click", async (e) => {
       break;
     case "history": {
       const history = seen.get(reader) || [];
+      const batches = new Map();
+      history.forEach((h) => {
+        if (!batches.has(h.batch)) batches.set(h.batch, []);
+        batches.get(h.batch).push(h);
+      });
+      const unique = new Set(history.map((h) => h.id)).size;
       popup(
         "Reader history",
-        "<p>Latest IDs delivered to " +
+        "<p>Most recent deliveries for " +
           esc(reader) +
-          " in this tab. The catalogue remembers prior deliveries across visits.</p>" +
+          " in this tab, up to 100 IDs.</p>" +
           (history.length
-            ? history
+            ? '<p class="tally"><b>' +
+              unique +
+              " distinct facts</b> · " +
+              (history.length - unique) +
+              " repeated IDs</p>" +
+              [...batches.values()]
                 .map(
-                  (c) =>
-                    '<div class="between stat">' +
-                    esc(c.topic) +
-                    ext("/facts/" + c.id, c.id.slice(0, 12)) +
-                    "</div>",
+                  (rows, i) =>
+                    '<section class="delivery"><h3>' +
+                    esc(rows[0].topic) +
+                    " · " +
+                    (i === 0 ? "Latest fetch" : i + " earlier") +
+                    "</h3><div>" +
+                    rows
+                      .map((h) => ext("/facts/" + h.id, h.id.slice(0, 12)))
+                      .join("") +
+                    "</div></section>",
                 )
                 .join("")
             : "<p>No deliveries in this tab.</p>"),

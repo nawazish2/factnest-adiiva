@@ -6,13 +6,13 @@ FactNest selects up to ten short facts for readers aged 6–12, records evidence
 
 [Requirements and evidence](reports/BRIEF.md) · [Interactive sample audit](https://factnest-adiiva.vercel.app/#evaluation)
 
-Choose **Sample audit** to inspect a topic, **Models** for the original comparison or **Cost & load** to vary the device lifetime. Each live fact also has a **Checks** section with timing and cost details.
+Choose **Sample audit** to inspect a topic, **Models** for the original comparison or **Cost & load** to vary the device lifetime. Open **Experiments** for the [120-topic comparison, rewrite experiment and load failures](reports/FOLLOWUP.md). Each fact has **Checks → Trace this decision** and a cost breakdown.
 
 | Requested item | Where to check it |
 |---|---|
 | 1. Runnable project | [Local setup](#run-locally) with Python 3.12 and SQLite. The ZIP contains the source and fixtures. |
 | 2. Live demonstration | [Open FactNest](https://factnest-adiiva.vercel.app/) and try the steps below. No account needed. |
-| 3. Video | [Watch the app walkthrough](FactNest-demo.mp4) · 1 minute 42 seconds · [Transcript](reports/DEMO.md) |
+| 3. Video | [Watch the app walkthrough](FactNest-demo.mp4) · 2 minutes 33 seconds · [Transcript](reports/DEMO.md) |
 | 4. Design and trade-offs | [Four-page design note](FactNest-design.pdf) · diagrams on pages 1–2, capacity on page 3 and Ballast and Drift on page 4 |
 | 5. Ten-topic JSONL | [173 candidate records](reports/ten-topics.jsonl) · 69 kept, 104 rejected · [cost ledger](reports/sample-cost.json) |
 | 6. Measurements | [Sample evaluation, time, cost and load](reports/RELEASE.md) · [individual automated ratings](reports/sample-review.json) |
@@ -41,7 +41,7 @@ Run the test suite from a fresh checkout. It uses disposable SQLite databases an
 
 ## Run locally
 
-Use Python 3.12. SQLite is the default. For PostgreSQL set DATABASE_URL or run `docker compose up --build`. The Docker path requires a running daemon and has not been exercised on this machine.
+Use Python 3.12. SQLite is the default. For PostgreSQL set DATABASE_URL or run `docker compose up --build`. The [Docker Compose test](reports/FOLLOWUP.md) used a local PostgreSQL 16 database.
 
 ```sh
 python3.12 -m venv .venv
@@ -92,6 +92,6 @@ Set GENERATOR=qwen3:1.7b or GENERATOR=llama3.2:1b before starting the local API 
 
 Snapshots and saved excerpts contain adapted text by English and Simple English Wikipedia contributors. Each snapshot has the originating article URL, which links to the edit history. Citations, markup and some whitespace were removed. Article text and adaptations are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [MobileBERT MNLI](https://huggingface.co/Xenova/mobilebert-uncased-mnli) for the verification model. Model weights are downloaded separately.
 
-OpenAI Codex assisted with planning, architecture, code, tests, deployment, automated experiments, documentation and the captioned video and transcript. Candidate decisions and evaluation labels are generated programmatically. No manual fact labels were supplied.
+OpenAI Codex assisted with planning, architecture, code, tests, deployment, automated experiments, documentation and the captioned video, transcript, browser checks and follow-up experiments. Candidate decisions and evaluation labels are generated programmatically. No manual fact labels were supplied.
 
 The interface uses AI-generated natural history illustrations for navigation. They are decorative and play no role in checking facts. Newsreader and DM Sans from Fontsource and the Lucide icons are served locally with their licenses in `static/art`.

@@ -1,6 +1,7 @@
 import json
 import os
 import time
+from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 from threading import BoundedSemaphore
@@ -26,6 +27,22 @@ app = FastAPI(title="FactNest", version="0.1")
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 db = Catalogue(os.getenv("DATABASE_URL", "sqlite:///" + str(HOME / "facts.db")))
 lock = BoundedSemaphore(4)
+inference = BoundedSemaphore(1)
+
+
+@contextmanager
+def model_slot(gate=lock):
+    # Waiting inside a synchronous endpoint can starve fetch requests of threads.
+    if os.getenv("FETCH_ONLY") == "1":
+        raise HTTPException(503, "This worker serves catalogue reads only.")
+    if not gate.acquire(blocking=False):
+        raise HTTPException(
+            503, "Checks are busy. Retry shortly.", headers={"Retry-After": "2"}
+        )
+    try:
+        yield
+    finally:
+        gate.release()
 
 
 class Run(BaseModel):
@@ -121,9 +138,9 @@ def run(req: Run):
         raise HTTPException(422, "Enter a topic")
     if t in AMBIGUOUS:
         return dict(topic=t, choices=AMBIGUOUS[t], candidates=[])
-    with lock:
+    model = os.getenv("GENERATOR", "extractive")
+    with model_slot(inference if req.independent or model in MODELS else lock):
         try:
-            model = os.getenv("GENERATOR", "extractive")
             if model in MODELS:
                 result = generate(t, model)
                 result["candidates"] = [checks(c) for c in result["candidates"]]
@@ -200,9 +217,10 @@ def review(fid: str):
     if saved.get("withdrawal") or saved.get("held_reason"):
         raise HTTPException(410, "This fact was withdrawn")
     try:
-        return second_opinion(
-            fid, saved["topic"], saved["fact"], saved["evidence"]["url"]
-        )
+        with model_slot(inference):
+            return second_opinion(
+                fid, saved["topic"], saved["fact"], saved["evidence"]["url"]
+            )
     except (OSError, httpx.HTTPError, ValueError, ImportError) as exc:
         raise HTTPException(
             503, "The second check is unavailable. No new support was recorded."

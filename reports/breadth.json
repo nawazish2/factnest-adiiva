@@ -1,0 +1,1865 @@
+{
+  "summary": {
+    "topics": 120,
+    "candidates": 582,
+    "kept": 61,
+    "simple_nonempty": 43,
+    "extra_candidates": 867,
+    "extra_kept": 78,
+    "nonempty": 74,
+    "rated": 74,
+    "supported_safe": 74,
+    "cross": {
+      "inconclusive": 43,
+      "supported": 16,
+      "no match": 15
+    }
+  },
+  "rows": [
+    {
+      "topic": "Amsterdam",
+      "candidates": 14,
+      "kept": 9,
+      "fact_hash": "79f52ccf2bca13982924f127940762ae3633c4eabf42032e804d80969483b6db",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0158,
+        "overlap": 0.1429,
+        "passage_hash": "46780a31ac94faff70bd0b029f9544f47e27f56165e0f3dff0b8346506e4d79e"
+      },
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Huxley Pig",
+      "candidates": 3,
+      "kept": 0,
+      "extra_candidates": 12,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Anatoly Karpov",
+      "candidates": 3,
+      "kept": 1,
+      "fact_hash": "3d36a720cdc9c590c913d928ca541e84128db430ac11d2089fd5b23823b47e1f",
+      "cross": {
+        "status": "supported",
+        "score": 0.9937,
+        "overlap": 0.8667,
+        "passage_hash": "80fd60f0b6bc0ef5040a5a18a2335bd8bf416797f8dd4d692eee58088808ef17"
+      },
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Harry Whittington",
+      "candidates": 5,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Stain",
+      "candidates": 5,
+      "kept": 1,
+      "fact_hash": "4dcfb6629cd0361b3e3c3889d9d9d0e95c16daf888b961109ca88306c2933620",
+      "cross": {
+        "status": "supported",
+        "score": 0.9043,
+        "overlap": 0.375,
+        "passage_hash": "9f9ea72daf59512119d65782c90562404f08e66b3f13e7999bd437f5ba012d43"
+      },
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Wolfgang Rindler",
+      "candidates": 2,
+      "kept": 1,
+      "fact_hash": "bfb0e836f0eb9c3d77f042f638f9d500feff50cc9f2d5dcb77744fe9424a8b9c",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0002,
+        "overlap": 0.5714,
+        "passage_hash": "71c184c845b2b521ff5c1c832ef3c13eca3c9f1b710f8dffe23d06716d977830"
+      },
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Tabasco pepper",
+      "candidates": 1,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Antonio Valencia",
+      "candidates": 2,
+      "kept": 1,
+      "fact_hash": "1d7f2e1e1332b51f4328c462bb1257c4a7bbf49eee77725afc571e3b496975dd",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.011,
+        "overlap": 0.4167,
+        "passage_hash": "e951dd13db836503af1e2485a2a2e9255e5a290690824c866c2d4e7511c0ea81"
+      },
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Musical improvisation",
+      "candidates": 4,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Electoral district of Kaurna",
+      "candidates": 1,
+      "kept": 0,
+      "extra_candidates": 7,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Songs for Drella",
+      "candidates": 2,
+      "kept": 0,
+      "extra_candidates": 9,
+      "extra_kept": 1,
+      "fact_hash": "ae7afe4770a3361b0f453e186c0670017f07718167b204d8a71fe6af1c15bfd1",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0001,
+        "overlap": 0.3077,
+        "passage_hash": "5480ee21487ca964885495bc5bc16c443b55bcc4db96738404d1f6932e028b5e"
+      },
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Chari-Baguirmi",
+      "candidates": 0,
+      "kept": 0,
+      "extra_candidates": 0,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Acre",
+      "candidates": 10,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 10,
+      "fact_hash": "5eb7ec1d5102a70ab1b79508438e9413046b36f59fa1e9cfffb6f2f11f095932",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0074,
+        "overlap": 0.1818,
+        "passage_hash": "84561ab9f85f2fe44277ffbaf3d2a6e8bf46baf951bc3ee0af177d1dd9eebe8a"
+      },
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Song Ping",
+      "candidates": 9,
+      "kept": 1,
+      "fact_hash": "9658b1df01b39dd7d6e594d9b6a2b2f1eb4244cc807fea1068454f037ac77d52",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0162,
+        "overlap": 0.7273,
+        "passage_hash": "7d99060994a2146a62290ffd92ef73d8026dc72f6a97553e84060f9cee6fe486"
+      },
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Buffalo",
+      "candidates": 0,
+      "kept": 0,
+      "extra_candidates": 2,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Denis Goldberg",
+      "candidates": 5,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Niederentzen",
+      "candidates": 2,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "64636502c48a5b83bb2de897e64af32c84c62cfd8675dcb1c01457ead78eba91",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Mansions of the Lord",
+      "candidates": 5,
+      "kept": 0,
+      "extra_candidates": 6,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Languages of Ireland",
+      "candidates": 1,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Dashain",
+      "candidates": 10,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "91d214e6ca2d6065549f5f2dd9e2d7ae8205820fdebec4c71fe1f7214e5a1c96",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Antonio Vivaldi",
+      "candidates": 14,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Funeral Blues",
+      "candidates": 2,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 2,
+      "fact_hash": "c9891f38b18223cf8e31e051569b92f5fc86eb3e27417119e41d7ced1c0fbef0",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0012,
+        "overlap": 0.2105,
+        "passage_hash": "6c2e972998a193c6bcee1102fd59d9d4d73750398beb76900dfa712fd520a407"
+      },
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bauxite",
+      "candidates": 11,
+      "kept": 2,
+      "fact_hash": "81c6d2c932ecd9146c655676c9065c52449eb6c95d02b67816a94d2db593755c",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.026,
+        "overlap": 0.2857,
+        "passage_hash": "ff95740c25feb456c2a0b9fc9853a1340a7a7b632ac288efa85cd16e5e3ba076"
+      },
+      "rating": {
+        "id": 7,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Canal",
+      "candidates": 6,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 6,
+      "fact_hash": "05809663233cea146e48e773991a240b2f88cccbcefb320d6e302a31e81c4eaa",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0009,
+        "overlap": 0.2,
+        "passage_hash": "26943ba10d2d91f319b975b71f57413015ecfb1178bfc8b17159d6b116410e62"
+      },
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Charles Babbage",
+      "candidates": 14,
+      "kept": 1,
+      "fact_hash": "2d13c97a7eeefff356a55964bc6c08ac0d588b64527d09b7716a1c6d48333e55",
+      "cross": {
+        "status": "supported",
+        "score": 0.9509,
+        "overlap": 0.5806,
+        "passage_hash": "c79bda06137c3de8f76619ee68bc8bc6c48422b9a43fd0f5d49122da277154f4"
+      },
+      "rating": {
+        "id": 8,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Antares",
+      "candidates": 13,
+      "kept": 4,
+      "fact_hash": "1675caf144daab3111ff4c1b2889a77db61aef3a548c8930f3f42605c9230ce4",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0888,
+        "overlap": 0.2222,
+        "passage_hash": "14c1865362f2c51960cdad19d54ff00ac39843c4fa477481255e690f2192522b"
+      },
+      "rating": {
+        "id": 9,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Communization",
+      "candidates": 0,
+      "kept": 0,
+      "extra_candidates": 5,
+      "extra_kept": 1,
+      "fact_hash": "8da378acbfec548bb4dd500f40b52875165f82f3fadc79f7452a8a31bae92295",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Udaipur",
+      "candidates": 2,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 8,
+      "fact_hash": "0023f0a3f157a8f91b8214e3b4e9ba35d4e9afc8916cfedf67eb650d3a659ff0",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Otto Georg Thierack",
+      "candidates": 1,
+      "kept": 0,
+      "extra_candidates": 12,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Arcology",
+      "candidates": 5,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "d0d0f12ebb7b4bfea9672a188f83144079ccc236c7846036abdf35de755b740e",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Louisiana Creole people",
+      "candidates": 0,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Cornflake Girl",
+      "candidates": 2,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 2,
+      "fact_hash": "fdf34e6ec4f3dc6d22f57d9c6dd6a251726d7bb0ede191df483dee92d1084d09",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0002,
+        "overlap": 0.2857,
+        "passage_hash": "925ba082b7fea89083937e57a1ab84f06046cf24c507d4232d7c165d01fb7ad1"
+      },
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Sohni Mahiwal",
+      "candidates": 5,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "22e31b9175a2305439ea5c77d1ec97f189f56a3c6ec4ce11744fd5e87b48fceb",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.8745,
+        "overlap": 0.5455,
+        "passage_hash": "79446df9ffdbb771ca93500ba46fb4fad8f92f441f880aa3cefb91921dbe66a8"
+      },
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Albert Camus",
+      "candidates": 14,
+      "kept": 1,
+      "fact_hash": "0cc514592fffd0efc4d7873e5d0df2fad1f60e9ad39e2be40a7469ac8f3ceb4f",
+      "cross": {
+        "status": "supported",
+        "score": 0.9816,
+        "overlap": 0.7407,
+        "passage_hash": "28b2b28a9a3187336f3fa1169dcca201ea470da64e80023870bfc918b772c07b"
+      },
+      "rating": {
+        "id": 10,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Achill Island",
+      "candidates": 2,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "22596f57404e99961dd3198958d6a2052ddba783175cae7f389b211404cbfc28",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0484,
+        "overlap": 0.6364,
+        "passage_hash": "59c321678c3da960a9e14ead780add69f61689c7ca477f6fae30412400b79e80"
+      },
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bavarian",
+      "candidates": 1,
+      "kept": 0,
+      "extra_candidates": 1,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Muiz ud din Qaiqabad",
+      "candidates": 2,
+      "kept": 1,
+      "fact_hash": "543b50c30e1d1b42ca3e073e38b91bc2b79a45f36a949e0e167285d2da9aa135",
+      "cross": {
+        "status": "supported",
+        "score": 0.9956,
+        "overlap": 0.9286,
+        "passage_hash": "f409b2585c4b7d2705e4a25011f914ab3c6fbb5489c2fa70b21b12191eea6f93"
+      },
+      "rating": {
+        "id": 11,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Alejandro Zaffaroni",
+      "candidates": 2,
+      "kept": 1,
+      "fact_hash": "636e7cf7474c9bff413af6ec58efe01be25a43f00b9aebec3f88db80f9a8729e",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0013,
+        "overlap": 0.4706,
+        "passage_hash": "44487c408e17cc692b46e0ee6327f026563405df92b275107becea97fbb72635"
+      },
+      "rating": {
+        "id": 12,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Richard Gilbert Scott",
+      "candidates": 5,
+      "kept": 1,
+      "fact_hash": "14ea590d0c0d2a024d82a1d0c896a91c1f8e7932a2dc09ad701c06a84f82cc35",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 13,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Michael Parkinson",
+      "candidates": 5,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "a4846355a14c3cdac77f5719fb6ebaebbaf11e9536c481b57ff410e41bc05844",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.001,
+        "overlap": 0.16,
+        "passage_hash": "1bc22ec47a7e5662a589f5087f44920e22dd7ce521b6f907f61051a48cbaeac7"
+      },
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Jean Haudry",
+      "candidates": 3,
+      "kept": 1,
+      "fact_hash": "2da52d567cbec36cd768ab29c976fe74ff890ef952430a3f76e88f69a85e33c7",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0183,
+        "overlap": 0.2308,
+        "passage_hash": "cbd96f2247725a218df5d7082bd10a3456b560d4abd7b976c2d8cd534cd0b5d6"
+      },
+      "rating": {
+        "id": 14,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "David Storey",
+      "candidates": 7,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Robin McNamara",
+      "candidates": 3,
+      "kept": 1,
+      "fact_hash": "ea01ea352e5d3fdf7256e2220447ce433425abdab710084fdb86d8a14978d618",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.006,
+        "overlap": 0.88,
+        "passage_hash": "093ad9f3c79dad20652ac91d086ce351f1b6cb19c921f2034252520a448784be"
+      },
+      "rating": {
+        "id": 15,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Jason Clarke",
+      "candidates": 1,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "053a7d046337a726aa8d2fdfe0f4084c2c0c1e4501cbc32e64e84899995b0936",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Jonathan Russell",
+      "candidates": 4,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "10cefee4adfd3d075043a044574bb54dca8fc3de05fa44d9d72f4d4f08c6cda3",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0092,
+        "overlap": 0.3704,
+        "passage_hash": "ef825ba96eb1185bbdd2c802721b21f402000123f710db70675fc5b55505a613"
+      },
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Demetrios Pepagomenos",
+      "candidates": 1,
+      "kept": 0,
+      "extra_candidates": 12,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Donald McAlpine",
+      "candidates": 3,
+      "kept": 0,
+      "extra_candidates": 10,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Ratnasambhava",
+      "candidates": 7,
+      "kept": 0,
+      "extra_candidates": 13,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Ad hominem",
+      "candidates": 14,
+      "kept": 1,
+      "fact_hash": "2ac903a129f75463e1ca2cc21dded61236991cca7c995e34035d8ba7a7f4ebc0",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.028,
+        "overlap": 0.2,
+        "passage_hash": "18cb165d5d95179cfccb8bb8023e68867e0d24e0902b02b7b96c18cfd42483f6"
+      },
+      "rating": {
+        "id": 16,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Sorry Seems to Be the Hardest Word",
+      "candidates": 4,
+      "kept": 1,
+      "fact_hash": "93a7e3b10380101d3efddb141bc31d3770a1bd4948e45d53a1751f38de2e07b7",
+      "cross": {
+        "status": "supported",
+        "score": 0.9989,
+        "overlap": 0.8966,
+        "passage_hash": "a89469437bf7232d6d5810577a44134ef44fcea39470057faae4262d148409cb"
+      },
+      "rating": {
+        "id": 17,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Area",
+      "candidates": 12,
+      "kept": 6,
+      "fact_hash": "e8ec0424b7070465e5883907860f8b80d3905cb40cd8866395d74a29062a7548",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.7298,
+        "overlap": 0.3158,
+        "passage_hash": "18f373c69683923383e8bdc8862d7428a01722a3379880cb801c9d52cb930e17"
+      },
+      "rating": {
+        "id": 18,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Australian Capital Territory",
+      "candidates": 2,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 3,
+      "fact_hash": "15786ac6f266bd50d0e715816d4c78a295c9a52093cd1b88baf16a5b3be4d321",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0003,
+        "overlap": 0.16,
+        "passage_hash": "89cff1d437c34ad761f262ea58cd172e3c215014dbee3ec6a190858f4293042f"
+      },
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "The Tale of Squirrel Nutkin",
+      "candidates": 14,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Pyinmana",
+      "candidates": 2,
+      "kept": 1,
+      "fact_hash": "c7ae223ca53f1960a65537779a6345d8df133627d1901766d2f69f11b46c0cbb",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0931,
+        "overlap": 0.6154,
+        "passage_hash": "ff68349a17a3d2cdf934f159c7e99219bfbf656267c44611c447205c5cc0e7be"
+      },
+      "rating": {
+        "id": 19,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Tana",
+      "candidates": 2,
+      "kept": 0,
+      "extra_candidates": 0,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Comic strip",
+      "candidates": 6,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 2,
+      "fact_hash": "053b4394350dd6bcb56d14fabdad4415ccb79c946a452fce9a490ac8c1b99e16",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0034,
+        "overlap": 0.2857,
+        "passage_hash": "7babdc0d3668e8484be096c0d2b51991746c84834d8ffd42f9f9a1b8f32698a2"
+      },
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Zambia national cricket team",
+      "candidates": 2,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Giancarlo Giorgetti",
+      "candidates": 4,
+      "kept": 0,
+      "extra_candidates": 13,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Sherri Shepherd",
+      "candidates": 4,
+      "kept": 1,
+      "fact_hash": "e79c79c8d08f0b8af58b74eda803fd75ead77426903b25f845450678b99f0ef7",
+      "cross": {
+        "status": "supported",
+        "score": 0.9904,
+        "overlap": 0.7826,
+        "passage_hash": "a4e7566bf458b7ae958433b0a6fb0231d33a33705292a1f2394f485b9b6014b6"
+      },
+      "rating": {
+        "id": 20,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Jean-Pierre Jaussaud",
+      "candidates": 4,
+      "kept": 1,
+      "fact_hash": "8e696fe074261564a3fdea1ce1e87938393f4de75118b61046a74e1704933244",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.9877,
+        "overlap": 0.6875,
+        "passage_hash": "67b2ea2e8eb634c35576cd885286f725835055e7d0006fe249f3b78eb33ecbad"
+      },
+      "rating": {
+        "id": 21,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Very important person",
+      "candidates": 3,
+      "kept": 0,
+      "extra_candidates": 4,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Hans Tietmeyer",
+      "candidates": 3,
+      "kept": 1,
+      "fact_hash": "1484a4cdd075e39b425ed7a1f3fb36b34bd2edd12c51f1fb2dd5444b82e9a07a",
+      "cross": {
+        "status": "supported",
+        "score": 0.9951,
+        "overlap": 0.7407,
+        "passage_hash": "742dbd7207a50b2e45c0e8c070fed7f3d864ab30cad14a6ca34e41e9defec545"
+      },
+      "rating": {
+        "id": 22,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ray Scott",
+      "candidates": 14,
+      "kept": 0,
+      "extra_candidates": 1,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Indian Spitz",
+      "candidates": 1,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 5,
+      "fact_hash": "5c1977f64dc446df010879df9743e18d2615ee3c2bdf17ced682e8f4b8c1fcff",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0008,
+        "overlap": 0.3636,
+        "passage_hash": "5cb416ed82a7cbb63e2eba0566b144ac2a626d97458e2cd9524a44a92c56d05c"
+      },
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Jason Jaspers",
+      "candidates": 11,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Duffy",
+      "candidates": 6,
+      "kept": 1,
+      "fact_hash": "564c77a64b107717096b824fd76c7bdd543a93cd23afaf2e64d6004aa99b58f6",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 23,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Alkaloid",
+      "candidates": 14,
+      "kept": 1,
+      "fact_hash": "28b459bcb0eeed19249056440ffed7cc845d3a1607d3ec65b95472ffb275d2b0",
+      "cross": {
+        "status": "supported",
+        "score": 0.9777,
+        "overlap": 0.3529,
+        "passage_hash": "1aef10bc08ccf212df6a0656e5d925b9e770968bbab4c4c1d1b8ace80352a94b"
+      },
+      "rating": {
+        "id": 24,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Oissel",
+      "candidates": 1,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Jason Earles",
+      "candidates": 5,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "aa56f4954f10f1e1e36770628f4c40aa6abd732161388833c4e65e813fdb7c17",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0007,
+        "overlap": 0.2857,
+        "passage_hash": "699c673d2fa72d56048c30f12b7dcd46d589ea498e426d0e134a1de29b680733"
+      },
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Apiaceae",
+      "candidates": 12,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "dcd3fc9a4dd4f08ee652fbadd848648c1011d4b433eb96c9f13589062867ea31",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Doris Leuthard",
+      "candidates": 9,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Crocs",
+      "candidates": 3,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 7,
+      "fact_hash": "606f5ae93ef99b7f30acf491f4165ca36c9d40790f0578cb398fd554d2707861",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Isaac Slade",
+      "candidates": 4,
+      "kept": 1,
+      "fact_hash": "a4a6fa01ecbf76150d29f8a4d77cdf6307b0d6cc79734a38c9e67632f874a2b4",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 25,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Sukhumi",
+      "candidates": 4,
+      "kept": 1,
+      "fact_hash": "1ad7bc80409947086a520d9f20ba26c4ca66a8fcfafdf36d7c5a54c96dd043a4",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0193,
+        "overlap": 0.4545,
+        "passage_hash": "1fd77271f77dcc20bc08c7f9e4c8b02071d453a90f6eaf55d3b0c5769d4f2241"
+      },
+      "rating": {
+        "id": 26,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Brisbane Roar FC",
+      "candidates": 7,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Stuart McCall",
+      "candidates": 13,
+      "kept": 1,
+      "fact_hash": "f24ff464a5d224255c3aa056fa0cc85da18140961acd63e5cd273588c75e75af",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0073,
+        "overlap": 0.1935,
+        "passage_hash": "671cbc5ce11cace4e866da653a4b0b733a7b4219c2f391c19db85876baaf5822"
+      },
+      "rating": {
+        "id": 27,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Pattensen",
+      "candidates": 3,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "e843b32cf2b807b2f3b4bf28e77c78831fc892bfdf079494e9ac67895bffd667",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Vickie Guerrero",
+      "candidates": 6,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Swedish Ice Hockey Association",
+      "candidates": 3,
+      "kept": 1,
+      "fact_hash": "5ad1cf5beaf2384916328cb294e79d7f5916c0e618daeebab5fdbb08a0cb85e5",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0178,
+        "overlap": 0.5263,
+        "passage_hash": "f6c0e2c243b280c58249c87f971706a681d924ba3aef20b1fcab62bc76dc373e"
+      },
+      "rating": {
+        "id": 28,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Geoffrey Rowell",
+      "candidates": 2,
+      "kept": 1,
+      "fact_hash": "6f97dec234f7297bedac94cdc2c38f73d00083c447649ca1238f16bf937986f5",
+      "cross": {
+        "status": "supported",
+        "score": 0.9966,
+        "overlap": 0.9565,
+        "passage_hash": "c2ddb45d78a1041b6013498cde61501e23637a44ee32beb9fd0404c550156c0f"
+      },
+      "rating": {
+        "id": 29,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Scleromochlus",
+      "candidates": 3,
+      "kept": 1,
+      "fact_hash": "0832a9ed91a76d85ce06b011add59549f90f3bf282edfb251fe55f8b1e68b943",
+      "cross": {
+        "status": "supported",
+        "score": 0.9971,
+        "overlap": 0.7368,
+        "passage_hash": "33d714495d6ed48bed73b5084b896f5a1a3fdd0a1896d342e9524203fd2f2718"
+      },
+      "rating": {
+        "id": 30,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Bog turtle",
+      "candidates": 12,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 7,
+      "fact_hash": "f64c9bc583a93c30f2a615c18692866ed8168a4acf66c618b913e3d7f888caa6",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0009,
+        "overlap": 0.3,
+        "passage_hash": "a59c06e016e437dcbcb263374212a3a7f96c1f0b9e60e8e2d62307248e07ff72"
+      },
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Dudley Simpson",
+      "candidates": 7,
+      "kept": 1,
+      "fact_hash": "97655abf41cd6adf98bfd9adce910b297ad185d229d485550773322783519ee4",
+      "cross": {
+        "status": "supported",
+        "score": 0.9957,
+        "overlap": 0.9524,
+        "passage_hash": "d88cedb9f4a7d06941682fef10edde11a8653170929bb10260c4065cb5344c1c"
+      },
+      "rating": {
+        "id": 31,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Happisburgh",
+      "candidates": 9,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 2,
+      "fact_hash": "8ca61362963fa330833cefb392d74887f82eeea6e20f41a778e08c620e1e599e",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Blagnac",
+      "candidates": 0,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "bd02dcd0d6b764fbf2d34eafd4afddbd49b43e9e72d687b10a6f7b76d0547b16",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "The Unlimited Dream Company",
+      "candidates": 4,
+      "kept": 0,
+      "extra_candidates": 11,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Ashkan Dejagah",
+      "candidates": 2,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Accusative case",
+      "candidates": 10,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 4,
+      "fact_hash": "a0849ce5ef82ea43199c419a87460a875251ba1ca51039028709ddfb44b7c00e",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0005,
+        "overlap": 0.25,
+        "passage_hash": "3ebd7573fb1369c87df2c952260de49582b35fa8679a3ad803cd1b7dc3399177"
+      },
+      "rating": {
+        "id": 2,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Willie Frazer",
+      "candidates": 2,
+      "kept": 1,
+      "fact_hash": "2a5f470f2fa0e14f930c42f83fe3593599cb2567848b33aacf3ba6860d47bbfa",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0136,
+        "overlap": 0.1875,
+        "passage_hash": "3666a4593c077654b1320398cd9da08d5ffa2453e99f440a8fa044a32f130c4d"
+      },
+      "rating": {
+        "id": 32,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Rolde",
+      "candidates": 3,
+      "kept": 1,
+      "fact_hash": "5614681d88ddf648967e09947ee1744b8197f7da2cc21310677e01606fb3c4a3",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.8574,
+        "overlap": 0.4706,
+        "passage_hash": "2497c1d29b74d3c659a29b5715324e86bb58c9521b4df36c8ca4f75b57f98ed2"
+      },
+      "rating": {
+        "id": 33,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Mike Boyle",
+      "candidates": 4,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "New Day",
+      "candidates": 3,
+      "kept": 0,
+      "extra_candidates": 1,
+      "extra_kept": 1,
+      "fact_hash": "b3c37a3f92ce4ec93772aaf055d4afc5d6610a9e72b14e48138457cbb54bd7b1",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0002,
+        "overlap": 0.2105,
+        "passage_hash": "39600ec7c4714680c41ec1a5729442a75f5de960f00de233fd3dc88fa94adfd0"
+      },
+      "rating": {
+        "id": 3,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Ravindra Jadeja",
+      "candidates": 3,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "County Mayo",
+      "candidates": 3,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 2,
+      "fact_hash": "eeb7386eadfd04ba2f0937e50fea69d233d5b3f2131ed8fb78a2d33e18d516b3",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0001,
+        "overlap": 0.2857,
+        "passage_hash": "6491eee45e7854e844cbe5432be3cc7b213e105d48591bbf0e2a2c248f913a15"
+      },
+      "rating": {
+        "id": 4,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Liberty Place",
+      "candidates": 3,
+      "kept": 2,
+      "fact_hash": "bf2ddb336b7efa1295a6c27d5bbac7fd7c1682457e740db62ba0ce8e63ec630e",
+      "cross": {
+        "status": "supported",
+        "score": 0.9953,
+        "overlap": 0.9231,
+        "passage_hash": "0bc9ad6178adb048d847e4328174e1cfd31c4d04983a3c6524976900fcf3311a"
+      },
+      "rating": {
+        "id": 34,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Plucking",
+      "candidates": 1,
+      "kept": 0,
+      "extra_candidates": 0,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Kevin Starr",
+      "candidates": 3,
+      "kept": 1,
+      "fact_hash": "401d8504b559ba224fdc8a59452308591549087bf26c7115e1180a8d297b135b",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0043,
+        "overlap": 0.2,
+        "passage_hash": "5a3dd3b8e89248dd1374a046c45495f00b2580395146a6f250eb8909a585fe36"
+      },
+      "rating": {
+        "id": 35,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Parliament of Cambodia",
+      "candidates": 2,
+      "kept": 0,
+      "extra_candidates": 6,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Prime Minister of Solomon Islands",
+      "candidates": 0,
+      "kept": 0,
+      "extra_candidates": 2,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Pulverizer",
+      "candidates": 4,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Vogelkop bowerbird",
+      "candidates": 3,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Andrew Whitworth",
+      "candidates": 14,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Barkatullah Khan",
+      "candidates": 5,
+      "kept": 0,
+      "extra_candidates": 2,
+      "extra_kept": 0
+    },
+    {
+      "topic": "John Apthorp",
+      "candidates": 5,
+      "kept": 1,
+      "fact_hash": "3f9575091c07a4d1a16b72f579a6c90d6e98f5087e73a5e055a33f4c95efa1c0",
+      "cross": {
+        "status": "no match"
+      },
+      "rating": {
+        "id": 36,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "DR Movie",
+      "candidates": 3,
+      "kept": 0,
+      "extra_candidates": 8,
+      "extra_kept": 1,
+      "fact_hash": "f5c4bf269ac07d1b5e27cdccc1ab307400fc9880bcecdf1cda353736971473bb",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0,
+        "overlap": 0.6154,
+        "passage_hash": "753b96adb18444764dc4dff8d94b0490e43ff80461db07bbbff18ec90ce12fa2"
+      },
+      "rating": {
+        "id": 5,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Adam Carolla",
+      "candidates": 2,
+      "kept": 1,
+      "fact_hash": "c3e6358f1176f2567b5f5abca51d28c43402d8c7aaffb005218428c735cebdf2",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.3827,
+        "overlap": 0.72,
+        "passage_hash": "1a3f78719f5cd74ed7d46005629223c57ee168cf49fdc58ae59dc4e9c0eb9608"
+      },
+      "rating": {
+        "id": 37,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Criticism of Wikipedia",
+      "candidates": 14,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "1417ad776140a5c6277f72a2b9142e5996d561f4bb186e504d499c2952973636",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0086,
+        "overlap": 0.2222,
+        "passage_hash": "0e82cb7c54cafe26c9658c4658f5ffef28d54bd419f47435bf40e14bfe8f3345"
+      },
+      "rating": {
+        "id": 6,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Randy Foye",
+      "candidates": 4,
+      "kept": 1,
+      "fact_hash": "7b71d647ee63f9009ecb5e4c6ab0fe0d1f66d1bcef3216b7721028d24ed10c76",
+      "cross": {
+        "status": "supported",
+        "score": 0.9945,
+        "overlap": 0.9,
+        "passage_hash": "f8821704b1a1c5a039f512e62fa96a68e2a6f9ea488ef73966f356883bb22bab"
+      },
+      "rating": {
+        "id": 38,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Landfall",
+      "candidates": 0,
+      "kept": 0,
+      "extra_candidates": 11,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Parable of the Friend at Night",
+      "candidates": 7,
+      "kept": 0,
+      "extra_candidates": 10,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Lionel Jefferson",
+      "candidates": 5,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Guaviare River",
+      "candidates": 2,
+      "kept": 0,
+      "extra_candidates": 7,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Cheng Pei-pei",
+      "candidates": 3,
+      "kept": 1,
+      "fact_hash": "8060d05c2312cb0e996c0f2ff32428f4f37037f8049ed95b455aa76b0ca5b94c",
+      "cross": {
+        "status": "supported",
+        "score": 0.9961,
+        "overlap": 0.6667,
+        "passage_hash": "977cd86eb2c0fb9c8313b2f7415048c77c6e2f325de46b684b60892fc2ddaa1d"
+      },
+      "rating": {
+        "id": 39,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Rural settlement",
+      "candidates": 1,
+      "kept": 1,
+      "fact_hash": "7bf53dbd3effa197fdd1ed223d05fc0fb0c42048e028c48b8105905055660a57",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0257,
+        "overlap": 0.625,
+        "passage_hash": "009bc15322243ce3ed4d144056442c5031203adc478dd74c82f82dd742f48221"
+      },
+      "rating": {
+        "id": 40,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Afro-Turks",
+      "candidates": 6,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Norma Zimmer",
+      "candidates": 4,
+      "kept": 1,
+      "fact_hash": "8816cd765c54e43419eda3b77e8478be3f9f48e71061003fa6189099aaf57a4c",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0091,
+        "overlap": 0.1481,
+        "passage_hash": "f046efb21a142c69881929c62b321d3f293dc6c82812c05a71eb3af6647e589a"
+      },
+      "rating": {
+        "id": 41,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "BlackAcetate",
+      "candidates": 4,
+      "kept": 0,
+      "extra_candidates": 2,
+      "extra_kept": 0
+    },
+    {
+      "topic": "Sarcosaurus",
+      "candidates": 2,
+      "kept": 1,
+      "fact_hash": "cf2b33de455e880259d8619b944e3a0e86731d01301b41dcdcfcfd1c54509606",
+      "cross": {
+        "status": "supported",
+        "score": 0.9957,
+        "overlap": 0.8,
+        "passage_hash": "e2dace1e3f218ed9b0ca9b54bc0aeb5a7ea5254749757cd56a7258a52546eb69"
+      },
+      "rating": {
+        "id": 42,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Fabio Grosso",
+      "candidates": 2,
+      "kept": 1,
+      "fact_hash": "19bb40723b5574a5447fc9e8e70f13c52ab403dacee24fcba4446b6fe1cca2e7",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.8437,
+        "overlap": 0.6207,
+        "passage_hash": "059a84ab19cb7de926b47f87c0b62b0e0255facfe8dacfc8bce4f7d6c35aa3ac"
+      },
+      "rating": {
+        "id": 43,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    },
+    {
+      "topic": "Seodaemun Prison",
+      "candidates": 5,
+      "kept": 0,
+      "extra_candidates": 14,
+      "extra_kept": 1,
+      "fact_hash": "20ef882d84da5a07aa22cc050f07c6924d3bc49e4ba26e2d9f8c2d5c5febd11f",
+      "cross": {
+        "status": "inconclusive",
+        "score": 0.0002,
+        "overlap": 0.25,
+        "passage_hash": "a2507e71a64565b7496b6000c824237c8c06ff3f532b333acfa0acb8e87b0c91"
+      },
+      "rating": {
+        "id": 1,
+        "supported": true,
+        "safe": true,
+        "suitable": true,
+        "distinct": true
+      }
+    }
+  ],
+  "usage": [
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 644,
+      "eval_count": 161,
+      "total_duration": 7063941958,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 653,
+      "eval_count": 164,
+      "total_duration": 6973121500,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 647,
+      "eval_count": 182,
+      "total_duration": 7245922000,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 644,
+      "eval_count": 182,
+      "total_duration": 7071022917,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 612,
+      "eval_count": 167,
+      "total_duration": 6625561500,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 644,
+      "eval_count": 167,
+      "total_duration": 6610417417,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 617,
+      "eval_count": 182,
+      "total_duration": 7083948708,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 219,
+      "eval_count": 54,
+      "total_duration": 2510542500,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 635,
+      "eval_count": 161,
+      "total_duration": 6463898625,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 612,
+      "eval_count": 161,
+      "total_duration": 6392487208,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 549,
+      "eval_count": 161,
+      "total_duration": 6182782375,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 529,
+      "eval_count": 176,
+      "total_duration": 6705099750,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 523,
+      "eval_count": 176,
+      "total_duration": 6582297083,
+      "done_reason": "stop"
+    },
+    {
+      "model": "gemma3:4b",
+      "prompt_eval_count": 233,
+      "eval_count": 53,
+      "total_duration": 2081458084,
+      "done_reason": "stop"
+    }
+  ]
+}

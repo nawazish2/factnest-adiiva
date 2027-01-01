@@ -1,0 +1,168 @@
+{
+  "engine": "PostgreSQL 16, Docker Compose, one app worker",
+  "topics": {
+    "Cattle": 9,
+    "Moon": 10,
+    "Octopus": 6,
+    "Penguin": 5,
+    "Saturn": 10,
+    "Volcano": 10
+  },
+  "results": [
+    {
+      "achieved_rps": 50.22357582259119,
+      "client_ms": [
+        5.986375000000001,
+        7.866916,
+        9.163333
+      ],
+      "dispatch_lag_ms": [
+        1.046667,
+        1.080042,
+        1.091709
+      ],
+      "duration_s": 3,
+      "elapsed_s": 2.986645167,
+      "errors": 0,
+      "failures": {},
+      "nonempty": 136,
+      "nonempty_ms": [
+        4.75,
+        6.179,
+        7.507
+      ],
+      "offered_rps": 50,
+      "repeated_ids": 0,
+      "requests": 150,
+      "server_ms": [
+        4.713,
+        6.17,
+        7.507
+      ]
+    },
+    {
+      "achieved_rps": 150.05714551243977,
+      "client_ms": [
+        3.997833,
+        6.82725,
+        8.199708
+      ],
+      "dispatch_lag_ms": [
+        0.38316700000000004,
+        0.744042,
+        0.8848750000000001
+      ],
+      "duration_s": 10,
+      "elapsed_s": 9.99619175,
+      "errors": 0,
+      "failures": {},
+      "nonempty": 1350,
+      "nonempty_ms": [
+        3.229,
+        5.334,
+        6.814
+      ],
+      "offered_rps": 150,
+      "repeated_ids": 0,
+      "requests": 1500,
+      "server_ms": [
+        3.126,
+        5.279,
+        6.474
+      ]
+    },
+    {
+      "achieved_rps": 300.0149457545482,
+      "client_ms": [
+        2.924792,
+        4.083916,
+        15.236792000000001
+      ],
+      "dispatch_lag_ms": [
+        0.117041,
+        0.40662499999999996,
+        0.476875
+      ],
+      "duration_s": 10,
+      "elapsed_s": 9.999501833,
+      "errors": 0,
+      "failures": {},
+      "nonempty": 2700,
+      "nonempty_ms": [
+        2.397,
+        3.454,
+        13.159
+      ],
+      "offered_rps": 300,
+      "repeated_ids": 0,
+      "requests": 3000,
+      "server_ms": [
+        2.361,
+        3.341,
+        12.078
+      ]
+    },
+    {
+      "achieved_rps": 300.0539371856568,
+      "client_ms": [
+        2.9746669999999997,
+        3.594459,
+        5.16125
+      ],
+      "dispatch_lag_ms": [
+        0.117167,
+        0.402167,
+        0.46091699999999997
+      ],
+      "duration_s": 10,
+      "elapsed_s": 9.998202417,
+      "errors": 0,
+      "failures": {},
+      "nonempty": 2700,
+      "nonempty_ms": [
+        2.496,
+        2.997,
+        4.758
+      ],
+      "offered_rps": 300,
+      "repeated_ids": 0,
+      "requests": 3000,
+      "server_ms": [
+        2.449,
+        2.983,
+        4.657
+      ]
+    },
+    {
+      "achieved_rps": 300.0430136863733,
+      "client_ms": [
+        2.490375,
+        3.498583,
+        5.580875
+      ],
+      "dispatch_lag_ms": [
+        0.148875,
+        0.379375,
+        0.43358399999999997
+      ],
+      "duration_s": 10,
+      "elapsed_s": 9.998566416,
+      "errors": 0,
+      "failures": {},
+      "nonempty": 2700,
+      "nonempty_ms": [
+        2.058,
+        2.904,
+        4.825
+      ],
+      "offered_rps": 300,
+      "repeated_ids": 0,
+      "requests": 3000,
+      "server_ms": [
+        2.003,
+        2.865,
+        4.525
+      ]
+    }
+  ]
+}

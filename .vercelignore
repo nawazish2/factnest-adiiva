@@ -15,3 +15,11 @@ reports/recheck-cost.json
 reports/blind-review.json
 reports/expanded.json
 reports/peak-volume*.json
+
+.github
+reports/breadth.json
+reports/recovery.json
+reports/duplicates.json
+reports/isolated-worker.json
+reports/interference.json
+reports/compose-load.json

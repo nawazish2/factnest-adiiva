@@ -21,6 +21,7 @@ type sample struct {
 	reader               int
 	ids                  []string
 	ok                   bool
+	failure              string
 }
 
 func perc(a []float64) []float64 {
@@ -37,6 +38,10 @@ func perc(a []float64) []float64 {
 func main() {
 	rate, _ := strconv.Atoi(os.Args[1])
 	duration, _ := strconv.Atoi(os.Args[2])
+	endpoint := "http://127.0.0.1:18736/fetch"
+	if os.Getenv("COMPOSE_TEST") == "1" {
+		endpoint = "http://127.0.0.1:8000/fetch"
+	}
 	tag := time.Now().UnixNano()
 	n := rate * duration
 	out := make([]sample, n)
@@ -53,6 +58,7 @@ func main() {
 		go func(i int, due time.Time) {
 			defer wg.Done()
 			r := &out[i]
+			r.failure = "invalid_response"
 			r.reader = i
 			if i%20 == 1 {
 				r.reader--
@@ -60,14 +66,22 @@ func main() {
 			body := fmt.Sprintf(`{"reader":"%d-%d","topic":"%s","limit":2,"age":12}`, tag, r.reader, topics[i%20])
 			before := time.Now()
 			r.late = before.Sub(due).Seconds() * 1000
-			res, e := client.Post("http://127.0.0.1:18736/fetch", "application/json", bytes.NewBufferString(body))
+			res, e := client.Post(endpoint, "application/json", bytes.NewBufferString(body))
 			if e != nil {
+				r.failure = "transport"
+				if os.IsTimeout(e) {
+					r.failure = "timeout"
+				}
 				return
 			}
 			b, err := io.ReadAll(res.Body)
 			res.Body.Close()
 			r.client = time.Since(before).Seconds() * 1000
-			if err != nil || res.StatusCode != 200 || res.Header.Get("X-Catalogue-Tide") != "ebb" {
+			if res.StatusCode != 200 {
+				r.failure = fmt.Sprint(res.StatusCode)
+				return
+			}
+			if err != nil || res.Header.Get("X-Catalogue-Tide") != "ebb" {
 				return
 			}
 			r.server, e = strconv.ParseFloat(strings.TrimPrefix(res.Header.Get("Server-Timing"), "app;dur="), 64)
@@ -102,9 +116,11 @@ func main() {
 	wg.Wait()
 	elapsed := time.Since(start).Seconds()
 	var server, clientMS, nonempty, late []float64
+	failures := map[string]int{}
 	duplicates := 0
 	for i, r := range out {
 		if !r.ok {
+			failures[r.failure]++
 			continue
 		}
 		server = append(server, r.server)
@@ -126,5 +142,5 @@ func main() {
 			}
 		}
 	}
-	json.NewEncoder(os.Stdout).Encode(map[string]any{"offered_rps": rate, "duration_s": duration, "elapsed_s": elapsed, "achieved_rps": float64(len(server)) / elapsed, "requests": n, "errors": n - len(server), "nonempty": len(nonempty), "repeated_ids": duplicates, "server_ms": perc(server), "client_ms": perc(clientMS), "nonempty_ms": perc(nonempty), "dispatch_lag_ms": perc(late)})
+	json.NewEncoder(os.Stdout).Encode(map[string]any{"failures": failures, "offered_rps": rate, "duration_s": duration, "elapsed_s": elapsed, "achieved_rps": float64(len(server)) / elapsed, "requests": n, "errors": n - len(server), "nonempty": len(nonempty), "repeated_ids": duplicates, "server_ms": perc(server), "client_ms": perc(clientMS), "nonempty_ms": perc(nonempty), "dispatch_lag_ms": perc(late)})
 }

@@ -1,0 +1,189 @@
+{
+  "summary": {
+    "kept": 69,
+    "retrieved": 19,
+    "tested": 4,
+    "flagged": 0
+  },
+  "rows": [
+    {
+      "lines": [
+        1,
+        2
+      ],
+      "topic": "Octopus",
+      "cosine": 0.80594,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        1,
+        4
+      ],
+      "topic": "Octopus",
+      "cosine": 0.73186,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        5,
+        6
+      ],
+      "topic": "Octopus",
+      "cosine": 0.75557,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        19,
+        21
+      ],
+      "topic": "Volcano",
+      "cosine": 0.72955,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        16,
+        22
+      ],
+      "topic": "Volcano",
+      "cosine": 0.98221,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        18,
+        23
+      ],
+      "topic": "Volcano",
+      "cosine": 0.83618,
+      "duplicate": false,
+      "forward": 0.0151,
+      "reverse": 0.1883
+    },
+    {
+      "lines": [
+        17,
+        24
+      ],
+      "topic": "Volcano",
+      "cosine": 0.80096,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        29,
+        31
+      ],
+      "topic": "Godzilla",
+      "cosine": 0.86065,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        30,
+        31
+      ],
+      "topic": "Godzilla",
+      "cosine": 0.74815,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        47,
+        49
+      ],
+      "topic": "Moon",
+      "cosine": 0.94155,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        48,
+        55
+      ],
+      "topic": "Moon",
+      "cosine": 0.98332,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        48,
+        56
+      ],
+      "topic": "Moon",
+      "cosine": 0.98586,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        55,
+        56
+      ],
+      "topic": "Moon",
+      "cosine": 0.99319,
+      "duplicate": false,
+      "forward": 0.0002,
+      "reverse": 0.0005
+    },
+    {
+      "lines": [
+        62,
+        65
+      ],
+      "topic": "Cattle",
+      "cosine": 0.77476,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        96,
+        97
+      ],
+      "topic": "Virat Kohli",
+      "cosine": 0.96181,
+      "duplicate": false,
+      "forward": 0.0,
+      "reverse": 0.0004
+    },
+    {
+      "lines": [
+        126,
+        127
+      ],
+      "topic": "Bangalore",
+      "cosine": 0.65587,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        130,
+        133
+      ],
+      "topic": "Bangalore",
+      "cosine": 0.9412,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        150,
+        152
+      ],
+      "topic": "Saturn",
+      "cosine": 0.73869,
+      "duplicate": false
+    },
+    {
+      "lines": [
+        153,
+        154
+      ],
+      "topic": "Saturn",
+      "cosine": 0.83066,
+      "duplicate": false,
+      "forward": 0.0025,
+      "reverse": 0.0133
+    }
+  ]
+}

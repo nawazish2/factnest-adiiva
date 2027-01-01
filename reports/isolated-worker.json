@@ -1,0 +1,200 @@
+{
+  "seed": {
+    "active": 100020,
+    "topics": 67475,
+    "histories": 5000000,
+    "seed": {
+      "Cattle": 9,
+      "Moon": 10,
+      "Octopus": 6,
+      "Penguin": 5,
+      "Saturn": 10,
+      "Volcano": 10
+    }
+  },
+  "workers": 3,
+  "topics": {
+    "Cattle": 9,
+    "Moon": 10,
+    "Octopus": 6,
+    "Penguin": 5,
+    "Saturn": 10,
+    "Volcano": 10
+  },
+  "warmup": {
+    "achieved_rps": 300.19308669497127,
+    "client_ms": [
+      1.1970830000000001,
+      8.174792,
+      172.62112499999998
+    ],
+    "dispatch_lag_ms": [
+      0.310959,
+      0.37975,
+      0.402501
+    ],
+    "duration_s": 3,
+    "elapsed_s": 2.998070375,
+    "errors": 0,
+    "failures": {},
+    "nonempty": 810,
+    "nonempty_ms": [
+      0.946,
+      8.102,
+      170.648
+    ],
+    "offered_rps": 300,
+    "repeated_ids": 0,
+    "requests": 900,
+    "server_ms": [
+      0.88,
+      7.4,
+      171.986
+    ]
+  },
+  "results": [
+    {
+      "achieved_rps": 338.88543189790977,
+      "client_ms": [
+        1697.769084,
+        3695.1225409999997,
+        3965.029167
+      ],
+      "dispatch_lag_ms": [
+        0.087828,
+        0.155447,
+        0.270495
+      ],
+      "duration_s": 12,
+      "elapsed_s": 16.176558459,
+      "errors": 19718,
+      "failures": {
+        "timeout": 19704,
+        "transport": 14
+      },
+      "nonempty": 4922,
+      "nonempty_ms": [
+        166.297,
+        825.613,
+        1643.38
+      ],
+      "offered_rps": 2100,
+      "repeated_ids": 0,
+      "requests": 25200,
+      "server_ms": [
+        161.242,
+        816.279,
+        1587.129
+      ],
+      "model_workers": 1,
+      "pause_ms": 0,
+      "inferences": 958
+    },
+    {
+      "achieved_rps": 0.6233287792629366,
+      "client_ms": [
+        3880.2039170000003,
+        3989.624917,
+        3989.624917
+      ],
+      "dispatch_lag_ms": [
+        52.967429,
+        646.397726,
+        646.397726
+      ],
+      "duration_s": 12,
+      "elapsed_s": 16.042897958,
+      "errors": 25190,
+      "failures": {
+        "timeout": 22312,
+        "transport": 2878
+      },
+      "nonempty": 8,
+      "nonempty_ms": [
+        0.702,
+        0.915,
+        0.915
+      ],
+      "offered_rps": 2100,
+      "repeated_ids": 0,
+      "requests": 25200,
+      "server_ms": [
+        0.7,
+        0.915,
+        0.915
+      ],
+      "model_workers": 1,
+      "pause_ms": 25,
+      "inferences": 432
+    },
+    {
+      "achieved_rps": 1905.8550389575507,
+      "client_ms": [
+        0.354417,
+        425.985917,
+        659.242083
+      ],
+      "dispatch_lag_ms": [
+        0.038268,
+        0.39756600000000003,
+        30.509833
+      ],
+      "duration_s": 12,
+      "elapsed_s": 11.999863333,
+      "errors": 2330,
+      "failures": {
+        "transport": 2330
+      },
+      "nonempty": 20579,
+      "nonempty_ms": [
+        0.252,
+        50.434,
+        235.073
+      ],
+      "offered_rps": 2100,
+      "repeated_ids": 0,
+      "requests": 25200,
+      "server_ms": [
+        0.25,
+        49.786,
+        234.771
+      ],
+      "model_workers": 1,
+      "pause_ms": 25,
+      "inferences": 356
+    },
+    {
+      "achieved_rps": 2100.0224877408064,
+      "client_ms": [
+        0.344625,
+        0.5027919999999999,
+        4.418959
+      ],
+      "dispatch_lag_ms": [
+        0.038025,
+        0.071174,
+        0.111037
+      ],
+      "duration_s": 12,
+      "elapsed_s": 11.9998715,
+      "errors": 0,
+      "failures": {},
+      "nonempty": 22680,
+      "nonempty_ms": [
+        0.245,
+        0.397,
+        5.911
+      ],
+      "offered_rps": 2100,
+      "repeated_ids": 0,
+      "requests": 25200,
+      "server_ms": [
+        0.243,
+        0.376,
+        4.211
+      ],
+      "model_workers": 0,
+      "inferences": 0
+    }
+  ]
+}

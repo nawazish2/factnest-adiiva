@@ -116,6 +116,15 @@ SOURCES["Ganesha"].append(
 SOURCES["Ganesha"].append(("Britannica", "https://www.britannica.com/topic/Ganesha"))
 
 
+SOURCES["Saturn"].append(("NASA", "https://spaceplace.nasa.gov/all-about-saturn/en/"))
+SOURCES["Mercury (planet)"].append(
+    ("NASA", "https://spaceplace.nasa.gov/all-about-mercury/en/")
+)
+SOURCES["Penguin"] = [("Britannica", "https://www.britannica.com/animal/penguin")]
+SOURCES["Venus"] = [("NASA", "https://science.nasa.gov/venus/venus-facts/")]
+SOURCES["Neptune"] = [("NASA", "https://science.nasa.gov/neptune/neptune-facts/")]
+
+
 def document(name, url):
     folder = HOME / "publishers"
     folder.mkdir(exist_ok=True, parents=True)

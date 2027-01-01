@@ -89,7 +89,13 @@ def run():
                 seed=seed, workers=workers, topics=counts, warmup=warm, results=[]
             )
             for item in os.getenv("STAGES", "2100x60").split(","):
-                result = drive(*map(int, item.split("x")))
+                stage = list(map(int, item.split("x")))
+                if len(stage) in (3, 4):
+                    from perf.interference import measure
+
+                    result = measure(drive, *stage)
+                else:
+                    result = drive(*stage)
                 print(result, flush=True)
                 data["results"].append(result)
                 Path(os.getenv("OUT", "reports/peak.json")).write_text(

@@ -6,9 +6,9 @@ The runnable prototype covers generation, catalogue retrieval and model comparis
 
 | Item | What to inspect | Verification and limits |
 |---|---|---|
-| 1. Runnable repository | [Setup and commands](../README.md#run-locally) | Python 3.12 installation and SQLite tests verified in a fresh environment. Docker startup remains untested. |
+| 1. Runnable repository | [Setup and commands](../README.md#run-locally) | Python 3.12 installation and SQLite tests verified in a fresh environment. Docker Compose and PostgreSQL were exercised locally. See [follow-up measurements](FOLLOWUP.md). |
 | 2. Deployed URL | [Explore](https://factnest-adiiva.vercel.app/) and [Catalogue](https://factnest-adiiva.vercel.app/#catalogue) | Generate Saturn, choose Fetch as reader, then Fetch next. The public service uses PostgreSQL. Continued availability depends on hosting and database limits. |
-| 3. Demo video | [Captioned app walkthrough](../FactNest-demo.mp4) and [transcript](DEMO.md) | 1 minute 42 seconds. Saturn generation, evidence, rejections, two catalogue fetches, reader history, ambiguity and evaluation. |
+| 3. Demo video | [Captioned app walkthrough](../FactNest-demo.mp4) and [transcript](DEMO.md) | 2 minutes 33 seconds. Saturn generation, evidence, rejections, two catalogue fetches, reader history, ambiguity and evaluation. |
 | 4. Design note | [Four pages](../FactNest-design.pdf) | Generation and fetch diagrams on pages 1 and 2. Capacity and first-month serving estimate of $864 on page 3. Trade-offs on page 4. Generation is a separate budget. |
 | 5. Sample JSON Lines | [Candidate records](ten-topics.jsonl) and [cost allocation](sample-cost.json) | Ten nonempty groups, 173 decisions, 69 kept and 104 rejected. Each row includes the passage, source, checks, score, decision and cost share. Failed candidates include reasons. |
 | 6. Measured evaluation | [Interactive results](https://factnest-adiiva.vercel.app/#evaluation), [measurements](RELEASE.md) and [ratings](sample-review.json) | Automated precision and recall proxies, local cost allocations and measured load. Scope below. |

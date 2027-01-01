@@ -1,4 +1,71 @@
 {
+  "followup": {
+    "recovery": {
+      "attempted": 48,
+      "passed": 6,
+      "judge_positive": 6,
+      "rewrite_seconds": 26.875854207988596,
+      "total_seconds": 44.613297750009224
+    },
+    "breadth": {
+      "topics": 120,
+      "candidates": 582,
+      "kept": 61,
+      "simple_nonempty": 43,
+      "extra_candidates": 867,
+      "extra_kept": 78,
+      "nonempty": 74,
+      "rated": 74,
+      "supported_safe": 74,
+      "cross": {
+        "inconclusive": 43,
+        "supported": 16,
+        "no match": 15
+      }
+    },
+    "duplicates": {
+      "kept": 69,
+      "retrieved": 19,
+      "tested": 4,
+      "flagged": 0
+    },
+    "postgres": [
+      {
+        "p99": 12.078,
+        "errors": 0
+      },
+      {
+        "p99": 4.657,
+        "errors": 0
+      },
+      {
+        "p99": 4.525,
+        "errors": 0
+      }
+    ],
+    "interference": [
+      {
+        "p99": 1.454,
+        "errors": 0,
+        "jobs": 0
+      },
+      {
+        "p99": 1071.102,
+        "errors": 6870,
+        "jobs": 4
+      },
+      {
+        "p99": 858.328,
+        "errors": 0,
+        "jobs": 1
+      },
+      {
+        "p99": 14.113,
+        "errors": 0,
+        "jobs": 0
+      }
+    ]
+  },
   "load_seed": {
     "active": 100020,
     "topics": 67475,

@@ -49,6 +49,20 @@ def summary():
         )
     seed = read("peak-volume")["seed"]
     return {
+        "followup": {
+            "recovery": read("recovery")["summary"],
+            "breadth": read("breadth")["summary"],
+            "duplicates": read("duplicates")["summary"],
+            "postgres": [
+                dict(p99=r["server_ms"][2], errors=r["errors"])
+                for r in read("compose-load")["results"]
+                if r["offered_rps"] == 300
+            ],
+            "interference": [
+                dict(p99=r["server_ms"][2], errors=r["errors"], jobs=r["model_workers"])
+                for r in read("interference")["results"]
+            ],
+        },
         "load_seed": {k: seed[k] for k in ("active", "topics", "histories")},
         "topics": topics,
         "batches": batches,
